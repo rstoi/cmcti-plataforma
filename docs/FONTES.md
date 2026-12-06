@@ -23,7 +23,7 @@ Levantamento feito em 05/12/2026 pela operadora técnica (Baita Aceleradora), co
 
 ## Lacunas conhecidas (ver relatório da skill `cmcti-relatorio`)
 - Atas das 84ª, 85ª e 90ª reuniões; PECTI 2026-2028 (documento final); plano de ação do Programa ELI; regimento interno; textos integrais das leis.
-- Alguns anexos dos grupos não puderam ser baixados (mídia expirada no mensageiro). Devem ser pedidos à secretaria executiva do CMCTI (SMDETI) ou via Lei de Acesso à Informação.
+- Alguns anexos dos grupos não puderam ser baixados (mídia indisponível no mensageiro e ausente do cache local). **Pedido formal enviado à secretaria executiva do CMCTI em 05/12/2026** (modelo em [PEDIDO_DE_DOCUMENTOS.md](PEDIDO_DE_DOCUMENTOS.md)). Os documentos serão publicados quando chegarem.
 
 ## Achado de LGPD durante o levantamento
 Os arquivos oficiais das atas de 2026 traziam **CPF e nome de servidor nos metadados** (campo "Author" de PDF e "creator/lastModifiedBy" de DOCX). Por isso a plataforma limpa e verifica metadados automaticamente antes de publicar qualquer documento. Recomendação à secretaria executiva: limpar os metadados ao exportar documentos oficiais (no Word: Arquivo › Informações › Inspecionar documento).
