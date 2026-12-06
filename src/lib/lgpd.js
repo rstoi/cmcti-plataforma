@@ -71,7 +71,7 @@ const REGRAS_PII = [
   {
     tipo: 'dado_sensivel',
     rotulo: 'dado pessoal sensível (art. 5º, II)',
-    re: /\b(?:diagn[oó]stico|CID[\s-]?\d|laudo m[eé]dico|licen[çc]a m[eé]dica|religi[aã]o|filia[çc][aã]o partid[aá]ria|orienta[çc][aã]o sexual|biometria|origem racial|etnia)\b/gi,
+    re: /\b(?:diagn[oó]stico (?:m[eé]dico|cl[ií]nico|de (?:c[aâ]ncer|hiv|aids|depress[aã]o|autismo|tdah|doen[çc]a))|CID[\s-]?\d+|laudo m[eé]dico|licen[çc]a m[eé]dica|religi[aã]o|filia[çc][aã]o partid[aá]ria|orienta[çc][aã]o sexual|biometria|origem racial|etnia)\b/gi,
   },
 ];
 

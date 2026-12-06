@@ -57,3 +57,10 @@ test('verificarObjeto ignora campos técnicos e aponta o campo', () => {
   assert.equal(r.problemas[0].campo, 'descricao');
   assert.match(lgpd.explicar(r.problemas), /pública e aberta/);
 });
+
+test('"diagnóstico" institucional não é dado sensível; diagnóstico médico é', () => {
+  const { verificarTexto } = require('../src/lib/lgpd');
+  for (const t of ['Diagnóstico (SWOT)', 'análise do diagnóstico do ecossistema', 'Diagnóstico área rural e políticas públicas']) assert.equal(verificarTexto(t).ok, true, t);
+  assert.equal(verificarTexto('apresentou diagnóstico médico de afastamento').ok, false);
+  assert.equal(verificarTexto('CID 10 F32').ok, false);
+});
