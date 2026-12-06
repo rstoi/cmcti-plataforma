@@ -35,11 +35,15 @@ if [ ! -f /etc/letsencrypt/live/$DOMINIO/fullchain.pem ]; then
   certbot certonly --webroot -w /var/www/certbot -d "$DOMINIO" --non-interactive --agree-tos --register-unsafely-without-email
 fi
 # Ativa o site só se a configuração do nginx inteira continuar válida (o nginx é compartilhado com outros sites do host).
+INC=/etc/nginx/cmcti-proxy.inc
 [ -f "$SITE" ] && cp "$SITE" "$SITE.anterior"
+[ -f "$INC" ] && cp "$INC" "$INC.anterior"
+install -m 644 "$BASE/app/deploy/nginx/cmcti-proxy.inc" "$INC"
 sed "s/DOMINIO/$DOMINIO/g" "$BASE/app/deploy/nginx/cmcti.conf" > "$SITE"
 ln -sf "$SITE" /etc/nginx/sites-enabled/cmcti.conf
 if ! nginx -t; then
   echo "ERRO: configuração do nginx inválida; revertendo o site cmcti." >&2
+  if [ -f "$INC.anterior" ]; then mv "$INC.anterior" "$INC"; fi
   if [ -f "$SITE.anterior" ]; then mv "$SITE.anterior" "$SITE"; else rm -f /etc/nginx/sites-enabled/cmcti.conf; fi
   nginx -t && exit 1
 fi

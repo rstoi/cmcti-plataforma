@@ -27,6 +27,9 @@ services:
     mem_limit: 256m
     cpus: 0.5
     pids_limit: 100
+    ulimits:
+      nofile: { soft: 4096, hard: 4096 }
+    stop_grace_period: 10s
     networks: [cmcti]
     logging:
       driver: json-file

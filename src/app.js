@@ -66,13 +66,23 @@ function lerSkills() {
 function criarApp(opcoes = {}) {
   const cfg = { ...configurar(opcoes.env || process.env), ...(opcoes.cfg || {}) };
   const db = opcoes.db || abrir(cfg.banco);
-  const repo = new Repositorio(db, { chaveDados: cfg.chaveDados, chaveHmac: cfg.segredo + ':contatos', raiz: RAIZ });
+  const repo = new Repositorio(db, { chaveDados: cfg.chaveDados, chaveHmac: cfg.segredo + ':contatos', chaveSelo: cfg.segredo + ':auditoria', raiz: RAIZ });
   const resumoCarga = repo.carregarAcervo(path.join(RAIZ, 'data'));
   repo.expurgar();
   const skills = lerSkills();
   const limGeral = new web.Limitador({ janelaMs: 60e3, maximo: 300 });
   const limEnvio = new web.Limitador({ janelaMs: 10 * 60e3, maximo: 10 });
   const limLogin = new web.Limitador({ janelaMs: 15 * 60e3, maximo: 8 });
+  // Teto global de envios (todas as origens somadas) e tamanho máximo das filas de curadoria:
+  // uma rede de robôs com muitos IPs não consegue lotar o banco nem soterrar a curadoria.
+  const limEnvioGlobal = new web.Limitador({ janelaMs: 60 * 60e3, maximo: Number((opcoes.env || process.env).CMCTI_ENVIOS_HORA || 300) });
+  const FILA_MAX = Number((opcoes.env || process.env).CMCTI_FILA_MAX || 2000);
+  const filaCheia = (tabela, cond) => db.prepare(`SELECT COUNT(*) n FROM ${tabela} WHERE ${cond}`).get().n >= FILA_MAX;
+  const podeEnviar = (ctx, grupo, tabela, cond) => {
+    if (!limEnvio.permitir(ctx.ip, grupo)) return 'Muitos envios em pouco tempo. Tente novamente em alguns minutos.';
+    if (!limEnvioGlobal.permitir('todos', grupo) || filaCheia(tabela, cond)) return 'A plataforma recebeu envios demais nesta hora. Tente novamente mais tarde ou use /suporte.';
+    return null;
+  };
   const docLgpd = (nome) => fs.readFileSync(path.join(RAIZ, 'docs', 'lgpd', nome), 'utf8');
 
   const pagina = (res, ctx, titulo, conteudo, status = 200, descricao) =>
@@ -340,7 +350,8 @@ ${campos[tipo]}<input class="armadilha" name="website" tabindex="-1" autocomplet
   const dtLocal = (s) => (s ? (s.length === 16 ? s + '-03:00' : s) : undefined);
 
   post(/^\/participar$/, async (req, res, ctx) => {
-    if (!limEnvio.permitir(ctx.ip, 'participar')) return erroPagina(res, ctx, 429, 'Muitos envios em pouco tempo. Tente novamente em alguns minutos.');
+    const bloqueio = podeEnviar(ctx, 'participar', 'contribuicoes', "estado = 'pendente'");
+    if (bloqueio) return erroPagina(res, ctx, 429, bloqueio);
     const c = await web.lerCorpo(req);
     const tipo = ['evento', 'instituicao', 'documento', 'proposta', 'correcao'].includes(c.tipo) ? c.tipo : 'evento';
     if (c.website) return pagina(res, ctx, 'Participar', h`<section class="bloco"><p>Recebido.</p></section>`); // armadilha anti-robô
@@ -372,7 +383,8 @@ ${campoContato(true, 'chamado')}<button class="botao">Abrir chamado</button></fo
 
   get(/^\/suporte$/, (req, res, ctx) => pagina(res, ctx, 'Suporte', formSuporte()));
   post(/^\/suporte$/, async (req, res, ctx) => {
-    if (!limEnvio.permitir(ctx.ip, 'suporte')) return erroPagina(res, ctx, 429, 'Muitos envios em pouco tempo. Tente novamente em alguns minutos.');
+    const bloqueio = podeEnviar(ctx, 'suporte', 'chamados', "estado <> 'resolvido'");
+    if (bloqueio) return erroPagina(res, ctx, 429, bloqueio);
     const c = await web.lerCorpo(req);
     if (c.website) return pagina(res, ctx, 'Suporte', h`<section class="bloco"><p>Recebido.</p></section>`);
     const r = repo.abrirChamado({ categoria: c.categoria, assunto: c.assunto, descricao: c.descricao, contato: { nome: c.contato_nome, email: c.contato_email } });
@@ -405,7 +417,8 @@ ${erro ? h`<div class="erro" role="alert"><p>${erro}</p></div>` : ''}
 ${campoContato(true, 'titular')}<button class="botao">Enviar solicitação</button></form></section>`;
   get(/^\/privacidade\/titular$/, (req, res, ctx) => pagina(res, ctx, 'Seus direitos (LGPD)', formTitular()));
   post(/^\/privacidade\/titular$/, async (req, res, ctx) => {
-    if (!limEnvio.permitir(ctx.ip, 'titular')) return erroPagina(res, ctx, 429, 'Muitos envios em pouco tempo. Tente novamente em alguns minutos.');
+    const bloqueio = podeEnviar(ctx, 'titular', 'solicitacoes_titular', 'concluido IS NULL');
+    if (bloqueio) return erroPagina(res, ctx, 429, bloqueio);
     const c = await web.lerCorpo(req);
     if (c.website) return pagina(res, ctx, 'Recebido', h`<section class="bloco"><p>Recebido.</p></section>`);
     const r = repo.registrarSolicitacaoTitular({ direito: c.direito, detalhes: c.detalhes, contato: { nome: c.contato_nome, email: c.contato_email } });
@@ -446,6 +459,9 @@ ${campoContato(true, 'titular')}<button class="botao">Enviar solicitação</butt
     const ok = repo.listar('documentos').some((d) => d.situacao === 'publicado' && d.arquivo === `acervo/${rel}`);
     if (!ok || !servirArquivo(res, path.join(RAIZ, 'acervo'), rel, true)) erroPagina(res, ctx, 404, 'Documento não encontrado no acervo.');
   });
+  // RFC 9116: canal oficial para reportar vulnerabilidades (evita que relatos se percam ou virem issue pública).
+  const securityTxt = () => `Contact: https://github.com/rstoi/cmcti-plataforma/security/advisories/new\nContact: ${cfg.urlPublica}/suporte\nExpires: ${new Date(Date.now() + 180 * 864e5).toISOString().slice(0, 10)}T00:00:00.000Z\nPreferred-Languages: pt, en\nPolicy: https://github.com/rstoi/cmcti-plataforma/blob/main/SECURITY.md\nCanonical: ${cfg.urlPublica}/.well-known/security.txt\n`;
+  get(/^\/\.well-known\/security\.txt$/, (req, res) => web.enviar(res, 200, securityTxt(), 'text/plain; charset=utf-8'));
   get(/^\/robots\.txt$/, (req, res) => web.enviar(res, 200, 'User-agent: *\nDisallow: /admin\nAllow: /\n', 'text/plain; charset=utf-8'));
 
   // ------------------------------------------------------------ API
@@ -516,7 +532,9 @@ ${campoContato(true, 'titular')}<button class="botao">Enviar solicitação</butt
     if (!limLogin.permitir(ctx.ip, 'login')) return erroPagina(res, ctx, 429, 'Muitas tentativas. Aguarde 15 minutos.');
     const c = await web.lerCorpo(req);
     const hash = cripto.sha256(c.token || '');
-    const cur = cfg.curadores.find((x) => x.apelido === c.apelido && cripto.igualSeguro(x.hash, hash));
+    // Compara com todos os curadores, sem atalho, para o tempo não revelar se o apelido existe.
+    let cur = null;
+    for (const x of cfg.curadores) if (cripto.igualSeguro(x.hash, hash) & cripto.igualSeguro(x.apelido, String(c.apelido || ''))) cur = x;
     if (!cur) {
       repo.auditar(String(c.apelido || '?').slice(0, 40), 'login.falha', null, null);
       return erroPagina(res, ctx, 401, 'Apelido ou token inválido.');
@@ -527,6 +545,8 @@ ${campoContato(true, 'titular')}<button class="botao">Enviar solicitação</butt
   });
 
   post(/^\/admin\/sair$/, async (req, res, ctx) => {
+    // Encerra a sessão de fato: o cookie fica inválido no servidor, mesmo se alguém o tiver copiado.
+    if (ctx.sessao) { repo.revogarSessao(ctx.sessao.nonce, ctx.sessao.expira); repo.auditar(ctx.sessao.apelido, 'logout', null, null); }
     res.setHeader('Set-Cookie', web.cookieSessao('', cfg.cookieSeguro, true));
     web.redirecionar(res, '/');
   });
@@ -606,21 +626,51 @@ ${r.pacote ? h`<h2>Pacote de dados do titular (enviar ao titular em formato leg�
   });
 
   // ------------------------------------------------------------ despacho
+  const cache = new web.MicroCache({ ttlMs: 30e3 });
+  // fora do cache: curadoria, consulta de protocolo, saúde, transparência ao vivo e arquivos (já leves)
+  const SEM_CACHE = /^\/(admin|protocolo|saude|transparencia|static\/|acervo\/)/;
   async function tratar(req, res) {
     const inicio = Date.now();
-    web.cabecalhosSeguranca(res);
-    const url = new URL(req.url, 'http://local');
+    web.cabecalhosSeguranca(res, { hsts: cfg.cookieSeguro });
+    let url;
+    try {
+      // Só aceita alvo na forma de caminho ("/..."); formas absolutas, "*" e URLs malformadas são recusadas.
+      if (typeof req.url !== 'string' || req.url[0] !== '/' || req.url.startsWith('//')) throw new Error('alvo');
+      url = new URL(req.url, 'http://local');
+    } catch {
+      return web.enviar(res, 400, 'Requisição inválida.', 'text/plain; charset=utf-8', { Connection: 'close' });
+    }
     const ip = cfg.confiarProxy ? String(req.headers['x-real-ip'] || req.socket.remoteAddress) : req.socket.remoteAddress;
-    const ctx = { caminho: url.pathname, q: url.searchParams, ip, sessao: web.lerSessao(cfg.segredo, req) };
-    if (ctx.caminho.startsWith('/admin')) res.setHeader('Cache-Control', 'no-store');
+    const ctx = { caminho: url.pathname, q: url.searchParams, ip, sessao: web.lerSessao(cfg.segredo, req, { seguro: cfg.cookieSeguro, revogada: (n) => repo.sessaoRevogada(n) }) };
+    // Páginas de curadoria e qualquer página vista com sessão (carrega o token CSRF) nunca vão para cache.
+    if (ctx.caminho.startsWith('/admin') || ctx.sessao) res.setHeader('Cache-Control', 'no-store');
     try {
       if (!ctx.caminho.startsWith('/static/') && !limGeral.permitir(ip)) return web.enviar(res, 429, 'Muitas requisições.', 'text/plain; charset=utf-8', { 'Retry-After': '60' });
       if (req.method === 'POST') {
         const origem = req.headers.origin;
-        if (origem && origem !== 'null' && new URL(origem).host !== req.headers.host && origem !== cfg.urlPublica)
+        let hostOrigem = null;
+        try { hostOrigem = origem ? new URL(origem).host : null; } catch { /* Origin malformado: tratado como estranho */ }
+        // Sec-Fetch-Site é preenchido pelo próprio navegador e não pode ser forjado por uma página:
+        // quando presente, só "same-origin" (e "none", digitado pelo usuário) passa. Isso cobre também o
+        // Origin "null" de iframes em sandbox, que chega como cross-site. Atenção: com Referrer-Policy
+        // no-referrer, o Chrome envia Origin "null" mesmo em formulários da própria origem, então "null"
+        // sozinho não é motivo de recusa. Sem Sec-Fetch-Site (navegador antigo ou cliente não navegador),
+        // vale a comparação de Origin.
+        const site = String(req.headers['sec-fetch-site'] || '');
+        const origemEstranha = origem && origem !== 'null' && hostOrigem !== req.headers.host && origem !== cfg.urlPublica;
+        if (site ? !['same-origin', 'none'].includes(site) || origemEstranha : origemEstranha)
           return erroPagina(res, ctx, 403, 'Origem da requisição não permitida.');
       }
       const metodo = req.method === 'HEAD' ? 'GET' : req.method;
+      // Ações de curadoria (as únicas que mudam páginas públicas) invalidam o cache; envios anônimos não,
+      // para que ninguém consiga esvaziá-lo de propósito. Páginas públicas anônimas saem do cache.
+      if (metodo === 'POST' && ctx.sessao) cache.limpar();
+      const chaveCache = metodo === 'GET' && !ctx.sessao && !req.headers.cookie && url.search.length <= 200 && !SEM_CACHE.test(ctx.caminho) ? ctx.caminho + url.search : null;
+      if (chaveCache) {
+        const e = cache.obter(chaveCache);
+        if (e) return web.enviar(res, 200, e.corpo, e.tipo, { ...e.extra, 'X-Cache': 'HIT' });
+        res.guardarNoCache = (v) => cache.guardar(chaveCache, v);
+      }
       for (const r of rotas) {
         if (r.m !== metodo) continue;
         const m = ctx.caminho.match(r.re);

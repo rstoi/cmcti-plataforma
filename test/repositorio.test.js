@@ -36,7 +36,7 @@ test('contribuição exige ciência, valida esquema e filtra LGPD', () => {
 test('fluxo completo: contribuição com contato cifrado → aprovação → publicação → auditoria', () => {
   const { repo, db } = novo();
   const { protocolo } = repo.registrarContribuicao({ tipo: 'evento', dados: evento, ciente: true, contato: { nome: 'Ana', email: 'ana@exemplo.org' } });
-  assert.match(protocolo, /^CTB-\d{8}-[0-9A-F]{6}$/);
+  assert.match(protocolo, /^CTB-\d{8}-[0-9A-F]{10}$/);
   const bruto = db.prepare('SELECT * FROM contatos').get();
   assert.doesNotMatch(JSON.stringify(bruto), /ana@exemplo|Ana/);
   assert.equal(repo.lerContato(bruto.id).email, 'ana@exemplo.org');

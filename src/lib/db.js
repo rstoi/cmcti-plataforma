@@ -76,6 +76,11 @@ const MIGRACOES = [
   );
   CREATE TABLE meta (chave TEXT PRIMARY KEY, valor TEXT);
   `,
+  // 2 — segurança: sessões encerradas antes do prazo e selo HMAC da trilha de auditoria
+  `
+  CREATE TABLE sessoes_revogadas (nonce TEXT PRIMARY KEY, expira INTEGER NOT NULL);
+  ALTER TABLE auditoria ADD COLUMN selo TEXT;
+  `,
 ];
 
 function abrir(arquivo) {

@@ -2,7 +2,7 @@
 FROM node:24-alpine
 ENV NODE_ENV=production CMCTI_DADOS_DIR=/dados CMCTI_PORTA=8700
 WORKDIR /app
-RUN addgroup -S -g 10001 cmcti && adduser -S -u 10001 -G cmcti cmcti && apk add --no-cache poppler-utils
+RUN addgroup -S -g 10001 cmcti && adduser -S -u 10001 -G cmcti cmcti && apk upgrade --no-cache && apk add --no-cache poppler-utils && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /opt/yarn* /usr/local/bin/yarn*
 COPY package.json ./
 COPY src ./src
 COPY public ./public

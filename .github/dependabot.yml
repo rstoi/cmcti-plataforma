@@ -1,0 +1,9 @@
+# Atualizações automáticas das actions do CI e da imagem base do Docker (o código não tem dependências npm).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+  - package-ecosystem: docker
+    directory: /
+    schedule: { interval: weekly }

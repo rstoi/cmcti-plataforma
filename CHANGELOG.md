@@ -1,5 +1,31 @@
 # Histórico de versões
 
+## 1.4.0 — 06/12/2026 · Endurecimento de segurança
+- **Corrigido (crítico):** uma única requisição com URL malformada derrubava o servidor. Agora toda requisição inválida recebe 400 e nenhuma falha encerra o processo.
+- **Corrigido:**
+  - JSON com tipos inesperados (`null`, arrays, objetos, `__proto__`) gerava erro 500. Todo corpo agora vira um objeto sem protótipo, só com campos de texto.
+  - O cookie da curadoria continuava valendo depois de "Sair". Agora a sessão é revogada no servidor.
+- **Sessão:**
+  - com HTTPS, o cookie usa o prefixo `__Host-`;
+  - cookies duplicados ou fora do formato são ignorados;
+  - o login compara em tempo constante.
+- **CSRF:** a origem é decidida por `Sec-Fetch-Site`, com `Origin` como reserva. Recusa outras origens, iframes em sandbox e subdomínios. Os formulários do Chrome com `Origin: null` continuam aceitos.
+- **DDoS:**
+  - no nginx: limites por IP para páginas, envios e login; teto de conexões; tempos curtos contra conexões lentas; só GET, HEAD e POST;
+  - no servidor: verificação de conexões a cada 2 s e limites de cabeçalho;
+  - na aplicação: microcache de páginas públicas, teto global de envios e das filas de curadoria, limitador que não zera sob inundação e que agrupa IPv6 por /64.
+- **Falsificação:** trilha de auditoria selada com HMAC (quem obtém só o banco não consegue reescrevê-la). Protocolos com 40 bits aleatórios.
+- **Cabeçalhos e TLS:** HSTS de 2 anos, cifras modernas, CSP ampliada, `X-Permitted-Cross-Domain-Policies`, `Origin-Agent-Cluster` e `no-store` em páginas com sessão.
+- **Divulgação:** `/.well-known/security.txt` publicado.
+- **Cadeia de suprimentos:**
+  - actions do CI fixadas por SHA;
+  - CodeQL e Dependabot;
+  - imagem com pacotes atualizados e sem npm.
+- **Testes:**
+  - `test/seguranca.test.js` (13 testes);
+  - `scripts/sondar-seguranca.js`, uma sonda de ataque com modo seguro para produção e modo completo para instâncias locais;
+  - documentação em `docs/SEGURANCA.md`.
+
 ## 1.3.1 — 06/12/2026 · Teste completo de navegação
 - **Verificado:** 178 endereços e 112 páginas, todos os itens de menu (desktop e celular, com e sem JavaScript), rodapé, trilhas, abas e seções expansíveis, todas as opções de cada filtro, a busca, o teclado, todos os formulários de envio (válidos, vazios, com dado pessoal e com armadilha anti-robô), a consulta de protocolo e a curadoria. Total de 749 verificações, sem erro de console nem de CSP.
 - **Corrigido:** Privacidade e Termos ganharam título principal (h1); o filtro da Memória mantém o termo como foi digitado; a consulta de protocolo mostra o número consultado; arquivos estáticos não contam mais no limite de requisições, que bloqueava quem navegava rápido.

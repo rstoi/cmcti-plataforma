@@ -38,7 +38,7 @@ function igualSeguro(a, b) {
 
 function protocolo(prefixo) {
   const data = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-  return `${prefixo}-${data}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+  return `${prefixo}-${data}-${crypto.randomBytes(5).toString('hex').toUpperCase()}`;
 }
 
 module.exports = { carregarChave, cifrar, decifrar, sha256, hmac, igualSeguro, protocolo };

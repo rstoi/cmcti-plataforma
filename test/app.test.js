@@ -95,7 +95,7 @@ test('participar: bloqueia dado pessoal, exige ciência e gera protocolo', async
   assert.equal(semCiencia.status, 422);
   const ok = await form('/participar', { ...dados, contato_email: 'pessoa@exemplo.org' });
   assert.equal(ok.status, 201);
-  const prot = (await ok.text()).match(/CTB-\d{8}-[0-9A-F]{6}/)[0];
+  const prot = (await ok.text()).match(/CTB-\d{8}-[0-9A-F]{10}/)[0];
   const consulta = await (await get('/protocolo?p=' + prot)).text();
   assert.match(consulta, /Pendente/);
   // nada do e-mail aparece em páginas ou APIs públicas
@@ -126,7 +126,7 @@ test('curadoria: login, CSRF, aprovação publica, auditoria e logout', async ()
   assert.match(login.headers.get('set-cookie'), /HttpOnly; SameSite=Strict/);
   const painel = await (await get('/admin', { headers: { Cookie: cookie } })).text();
   const csrf = painel.match(/name="csrf" value="([^"]+)"/)[1];
-  const prot = painel.match(/CTB-\d{8}-[0-9A-F]{6}/)[0];
+  const prot = painel.match(/CTB-\d{8}-[0-9A-F]{10}/)[0];
   assert.equal((await form(`/admin/contribuicoes/${prot}`, { acao: 'aprovar', csrf: 'falso' }, cookie)).status, 403);
   assert.equal((await form(`/admin/contribuicoes/${prot}`, { acao: 'aprovar', motivo: 'ok', csrf }, cookie)).status, 303);
   const eventos = await (await get('/api/v1/eventos.json')).json();

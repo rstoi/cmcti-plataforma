@@ -28,7 +28,10 @@ const DIREITOS = {
 const agora = () => new Date().toISOString();
 
 class Repositorio {
-  constructor(db, { chaveDados, chaveHmac, raiz }) {
+  constructor(db, { chaveDados, chaveHmac, chaveSelo, raiz }) {
+    // Selo da auditoria: HMAC com segredo do servidor. Quem só tem acesso ao banco não consegue
+    // reescrever a trilha e recalcular a cadeia sem ser detectado.
+    this.chaveSelo = chaveSelo || chaveHmac + ':auditoria';
     this.db = db;
     this.chave = chaveDados; // Buffer(32)
     this.chaveHmac = chaveHmac;
@@ -144,6 +147,7 @@ class Repositorio {
 
   /** Expurgo por prazo de retenção (executado diariamente). */
   expurgar(referencia = new Date()) {
+    this.db.prepare('DELETE FROM sessoes_revogadas WHERE expira <= ?').run(referencia.getTime());
     const r = this.db.prepare('DELETE FROM contatos WHERE expira <= ?').run(referencia.toISOString());
     const n = Number(r.changes);
     if (n) this.auditar('sistema', 'retencao.expurgo', 'contatos', `${n} contato(s) eliminado(s) por prazo`);
@@ -294,24 +298,55 @@ class Repositorio {
 
   // ---------- auditoria encadeada ----------
   auditar(ator, acao, alvo, detalhe) {
+    this.legadoAuditoria();
     const ult = this.db.prepare('SELECT hash FROM auditoria ORDER BY seq DESC LIMIT 1').get();
     const hashAnt = ult ? ult.hash : '0'.repeat(64);
     const quando = agora();
     const hash = cripto.sha256([hashAnt, quando, ator, acao, alvo || '', detalhe || ''].join('|'));
     this.db
-      .prepare('INSERT INTO auditoria (quando, ator, acao, alvo, detalhe, hash_ant, hash) VALUES (?, ?, ?, ?, ?, ?, ?)')
-      .run(quando, String(ator), acao, alvo || null, detalhe ? lgpd.mascarar(detalhe) : null, hashAnt, hash);
+      .prepare('INSERT INTO auditoria (quando, ator, acao, alvo, detalhe, hash_ant, hash, selo) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+      .run(quando, String(ator), acao, alvo || null, detalhe ? lgpd.mascarar(detalhe) : null, hashAnt, hash, cripto.hmac(this.chaveSelo, hash));
+  }
+
+  // Marco da selagem: último seq sem selo, gravado uma única vez e protegido por HMAC.
+  // Retorna null se o marco sumiu depois de já existirem registros selados (adulteração).
+  legadoAuditoria() {
+    const m = this.db.prepare("SELECT valor FROM meta WHERE chave = 'auditoria_legado'").get();
+    if (!m) {
+      if (this.db.prepare('SELECT 1 FROM auditoria WHERE selo IS NOT NULL LIMIT 1').get()) return null;
+      const n = this.db.prepare('SELECT COALESCE(MAX(seq), 0) n FROM auditoria').get().n;
+      this.db.prepare("INSERT INTO meta (chave, valor) VALUES ('auditoria_legado', ?)").run(`${n}.${cripto.hmac(this.chaveSelo, 'legado:' + n)}`);
+      return Number(n);
+    }
+    const [n, sel] = String(m.valor).split('.');
+    return sel && cripto.igualSeguro(sel, cripto.hmac(this.chaveSelo, 'legado:' + n)) ? Number(n) : null;
+  }
+
+  // ---------- sessões de curadoria encerradas ----------
+  revogarSessao(nonce, expira) {
+    this.db.prepare('INSERT OR IGNORE INTO sessoes_revogadas (nonce, expira) VALUES (?, ?)').run(String(nonce), Number(expira) || Date.now() + 8 * 3600e3);
+  }
+  sessaoRevogada(nonce) {
+    return !!this.db.prepare('SELECT 1 FROM sessoes_revogadas WHERE nonce = ?').get(String(nonce));
   }
 
   verificarAuditoria() {
     let ant = '0'.repeat(64);
     const linhas = this.db.prepare('SELECT * FROM auditoria ORDER BY seq').all();
+    const legado = this.legadoAuditoria();
+    if (legado === null) return { integra: false, quebra_em: 0, motivo: 'marco de selagem ausente ou adulterado' };
+    let selados = 0;
     for (const l of linhas) {
       const h = cripto.sha256([ant, l.quando, l.ator, l.acao, l.alvo || '', l.detalhe || ''].join('|'));
       if (l.hash_ant !== ant || l.hash !== h) return { integra: false, quebra_em: l.seq };
+      // Só os registros anteriores à selagem (versão 1.4) podem não ter selo.
+      if (l.seq > legado || l.selo) {
+        if (!l.selo || !cripto.igualSeguro(l.selo, cripto.hmac(this.chaveSelo, l.hash))) return { integra: false, quebra_em: l.seq };
+        selados++;
+      }
       ant = l.hash;
     }
-    return { integra: true, registros: linhas.length };
+    return { integra: true, registros: linhas.length, selados };
   }
 
   listarAuditoria(limite = 200) {
