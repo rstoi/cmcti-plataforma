@@ -22,7 +22,7 @@ Levantamento feito em 05/12/2026 pela operadora técnica (Baita Aceleradora), co
 - Convite da cerimônia de posse 2026-2028.
 
 ## Lacunas conhecidas (ver relatório da skill `cmcti-relatorio`)
-- Atas das 84ª, 85ª e 90ª reuniões; PECTI 2026-2028 (documento final); plano de ação do Programa ELI; regimento interno; textos integrais das leis.
+- Atas das 84ª e 85ª reuniões; Plano de Recomendações final do Programa ELI (lançamento em 10/12/2026); regimento interno; textos integrais das leis. (A ata da 90ª e o PECTI 2026-2028 foram incorporados em 06/12/2026.)
 - Alguns anexos dos grupos não puderam ser baixados (mídia indisponível no mensageiro e ausente do cache local). **Pedido formal enviado à secretaria executiva do CMCTI em 05/12/2026** (modelo em [PEDIDO_DE_DOCUMENTOS.md](PEDIDO_DE_DOCUMENTOS.md)). Os documentos serão publicados quando chegarem.
 
 ## Achado de LGPD durante o levantamento
@@ -43,3 +43,4 @@ Foram listados só os **documentos** dos dois grupos. O WhatsApp Web mostra apen
 - **Indisponível:** "Apresentação - Projetos Estratégicos PECTI 2026-2028 _ ELI.pdf" (o arquivo não está mais no celular).
 - **Fora do escopo:** artigos e jornais de terceiros, documentos da Baita e o guia da Lei do Bem (link público do gov.br).
 - **Ainda ausentes:** atas da 84ª e 85ª (anteriores a 05/09/2026) e o regimento interno.
+- **Atualização (06/12/2026):** consegui carregar o histórico do grupo de conselheiros até 12/05/2026 pelo WhatsApp Web. Publiquei o **PECTI 2026-2028 (documento de lançamento, 01/06/2026)**. Os estudos de 24/05/2026 foram enviados pela própria Baita, não são documentos oficiais do CMCTI e não foram publicados. As atas da 84ª e 85ª não foram compartilhadas no grupo nesse período.
