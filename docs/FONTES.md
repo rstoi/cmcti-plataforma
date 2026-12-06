@@ -52,3 +52,12 @@ Foram listados só os **documentos** dos dois grupos. O WhatsApp Web mostra apen
   - 31 eventos reais da agenda pública (ITAL e CIESP, conferidos nas fontes em 04/12/2026), importados pelo iCal público com `skills/cmcti-agenda importar-ics`;
   - a identidade visual: logotipo do CMCTI, paleta azul-tinta e tipografia.
 - **Não integrado:** contas, tutor de IA, mentoria, credenciamento e dados de usuários. Esses módulos tratam dados pessoais (inclusive de menores) num backend proprietário e continuam no protótipo, sob o RIPD próprio que ainda está pendente.
+
+## Identidade visual (06/12/2026)
+Os elementos vêm da apresentação oficial de lançamento do PECTI 2026-2028 (`PECTI 2026-2028_LANÇAMENTO.pptx`, compartilhada no grupo de conselheiros em 01/06/2026):
+- assinatura "Secretaria de Desenvolvimento Econômico, Tecnologia e Inovação · Prefeitura de Campinas";
+- logotipo do CMCTI com fundo transparente;
+- capa do PECTI e os infográficos dos 6 eixos e dos 15 projetos estratégicos;
+- paleta azul-noite (#121424, #24253D, #D6DCE2) e as fontes Manrope e Space Grotesk.
+
+Ficou de fora a foto de banco de imagens da apresentação, que pode ter licença restrita. As marcas seguem as regras de `LICENSE-DADOS.md` (fora da CC BY).

@@ -215,10 +215,17 @@ ${d.motivo ? h`<p class="nota"><strong>Observação:</strong> ${d.motivo}</p>` :
     const gts = repo.listar('gts');
     const projetos = repo.listar('projetos');
     pagina(res, ctx, 'PECTI 2026-2028 e GTs', h`
+<figure class="capa-pecti"><img src="/static/pecti-capa.jpg" alt="Capa do PECTI 2026-2028: Plano Estratégico de Ciência, Tecnologia e Inovação de Campinas" width="1400" height="788"></figure>
 <section class="bloco"><h1>PECTI 2026-2028 e Grupos de Trabalho</h1>
 <p>O Plano Estratégico (bienal) de Ciência, Tecnologia e Inovação de Campinas 2026-2028 foi construído de forma participativa no Workshop de 13/03/2026 e na 84ª reunião, aprovado na 86ª reunião (22/05/2026) e lançado na Semana de Negócios e Empreendedorismo (01/06/2026).
 O método partiu da avaliação do plano 2023-2025 e seguiu com matriz SWOT, visão de futuro, objetivo de impacto, objetivo central e seis objetivos específicos. Cada objetivo virou um Grupo de Trabalho com projetos estratégicos.</p>
-<p>Desde agosto de 2026 os projetos estão sendo realinhados com o <strong>Programa ELI</strong> (Ecossistema Local de Inovação, com o Sebrae-SP), sem criar frentes paralelas.</p></section>
+<p>Desde agosto de 2026 os projetos estão sendo realinhados com o <strong>Programa ELI</strong> (Ecossistema Local de Inovação, com o Sebrae-SP), sem criar frentes paralelas.</p>
+<p><a href="/documentos/pecti-2026-2028-lancamento">Documento de lançamento do PECTI (PDF)</a></p></section>
+<div class="colunas figuras">
+<figure class="bloco"><img src="/static/pecti-6-eixos.jpg" alt="Infográfico com os seis objetivos específicos prioritários do PECTI: engajamento e pertencimento, visibilidade global, talentos do futuro, integração em rede, governança eficaz e empreendedorismo deeptech" width="1400" height="933" loading="lazy"><figcaption>Os 6 eixos (objetivos específicos) do PECTI 2026-2028.</figcaption></figure>
+<figure class="bloco"><img src="/static/pecti-15-projetos.jpg" alt="Infográfico com os 15 projetos estratégicos do PECTI distribuídos pelos seis eixos" width="1400" height="933" loading="lazy"><figcaption>Os 15 projetos estratégicos, por eixo.</figcaption></figure>
+</div>
+<p class="nota">Imagens da apresentação de lançamento do PECTI 2026-2028 (01/06/2026), da Prefeitura de Campinas/SMDETI e do CMCTI.</p>
 ${gts.map((g) => h`<section class="bloco gt" id="${g.id}"><h2>${g.nome}</h2><p>${g.objetivo || ''}</p>
 <div class="cartoes">${projetos.filter((p) => p.gt === g.id).map((p) => h`<article class="cartao" id="${p.id}"><h3>${p.titulo}</h3><p class="selo-estado estado-${p.situacao}">${rotulo(p.situacao)}</p>${p.descricao ? h`<p>${p.descricao}</p>` : ''}${p.marcos ? h`<ul>${p.marcos.map((m) => h`<li>${m}</li>`)}</ul>` : ''}<p class="meta">Atualizado em ${fmtData(p.atualizado)} · ${p.fonte || ''}</p></article>`)}</div></section>`)}
 <section class="bloco"><p>Para propor ou atualizar um projeto estratégico, use o modelo da skill <a href="/skills/cmcti-projeto-estrategico">cmcti-projeto-estrategico</a> e envie em <a href="/participar?tipo=correcao">Participar</a>.</p></section>`);

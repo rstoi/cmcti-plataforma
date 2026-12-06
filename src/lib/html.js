@@ -47,7 +47,7 @@ function layout({ titulo, conteudo, caminho = '/', descricao, csrf }) {
 <title>${esc(titulo)} · CMCTI Campinas — plataforma aberta</title>
 <meta name="description" content="${esc(descricao || 'Plataforma aberta do Conselho Municipal de Ciência, Tecnologia e Inovação de Campinas: reuniões, atas, PECTI, agenda e dados abertos.')}">
 <link rel="stylesheet" href="/static/estilo.css">
-<meta name="theme-color" content="#13244f">
+<meta name="theme-color" content="#121424">
 <meta property="og:image" content="/static/cmcti-logo.png">
 <link rel="apple-touch-icon" href="/static/cmcti-logo.png">
 <link rel="icon" href="/static/icone.svg" type="image/svg+xml">
@@ -55,12 +55,11 @@ ${csrf ? `<meta name="csrf" content="${esc(csrf)}">` : ''}
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<div class="barra-pmc">
-  <span>Prefeitura Municipal de Campinas · Secretaria de Desenvolvimento Econômico, Ciência, Tecnologia e Inovação</span>
-  <a href="https://portal.campinas.sp.gov.br/">Portal da Prefeitura</a>
-</div>
 <header class="topo">
+  <div class="topo-interno">
   <a class="marca" href="/"><img class="selo" src="/static/cmcti-marca.png" alt="CMCTI" width="120" height="34"><span>Conselho Municipal de Ciência, Tecnologia e Inovação<small>Campinas · plataforma aberta do ecossistema de inovação</small></span></a>
+  <a class="assinatura-pmc" href="https://portal.campinas.sp.gov.br/" title="Portal da Prefeitura de Campinas"><img src="/static/pmc-smdeti.png" alt="Secretaria de Desenvolvimento Econômico, Tecnologia e Inovação · Prefeitura de Campinas" width="359" height="63"></a>
+  </div>
 </header>
 <div class="faixa" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav class="menu" aria-label="Principal">${nav.join('')}</nav>
@@ -74,6 +73,7 @@ ${conteudo}
 </main>
 <footer class="rodape">
   <div>
+    <p class="assinaturas"><img src="/static/cmcti-logo-transparente.png" alt="CMCTI Campinas" width="96" height="85"><img src="/static/pmc-smdeti.png" alt="Secretaria de Desenvolvimento Econômico, Tecnologia e Inovação · Prefeitura de Campinas" width="300" height="53"></p>
     <p><strong>Conselho Municipal de Ciência, Tecnologia e Inovação de Campinas</strong>. Esta plataforma é uma contribuição pública e aberta da Baita Aceleradora no âmbito do CMCTI. Não é o portal oficial da Prefeitura Municipal de Campinas.</p>
     <p>Código sob licença <a href="https://opensource.org/license/mit">MIT</a>. Dados e textos sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">CC BY 4.0</a>. Atos oficiais são de domínio público.
     Código-fonte: <a href="https://github.com/rstoi/cmcti-plataforma">github.com/rstoi/cmcti-plataforma</a></p>

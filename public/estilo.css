@@ -1,11 +1,11 @@
 /* CMCTI Campinas — plataforma aberta. Sem fontes/recursos de terceiros. Contraste AA. */
 :root {
   /* Identidade: azul institucional da PMC, azul-marinho do CMCTI e as cores do brasão de Campinas (azul, ouro, verde). */
-  --pmc: #005d9c; --pmc-escuro: #00466f; --cmcti: #13244f; --cmcti-ciano: #2f9be8; --cmcti-azul: #1f4f9c; --ouro: #f2c200; --verde: #2e7d4f; --azul-brasao: #233a8f;
+  --pmc: #005d9c; --pmc-escuro: #00466f; --cmcti: #121424; --cmcti-2: #24253d; --nevoa: #d6dce2; --cmcti-ciano: #2f9be8; --cmcti-azul: #1f4f9c; --ouro: #f2c200; --verde: #2e7d4f; --azul-brasao: #233a8f;
   --tinta: #0a2342; --texto: #1f2937; --suave: #4b5563; --linha: #dfe3ea; --fundo: #f4f6f9; --papel: #ffffff;
   --primaria: var(--pmc); --primaria-escura: var(--pmc-escuro); --acento: #b45309; --ok: #1f7a45; --alerta: #92400e; --falha: #b91c1c;
   --raio: 8px; --sombra: 0 1px 2px rgba(10,35,66,.08), 0 4px 14px rgba(10,35,66,.06);
-  font-family: "IBM Plex Sans", Roboto, "Helvetica Neue", system-ui, -apple-system, "Segoe UI", Ubuntu, "Noto Sans", sans-serif;
+  font-family: Manrope, "IBM Plex Sans", Roboto, "Helvetica Neue", system-ui, -apple-system, "Segoe UI", Ubuntu, "Noto Sans", sans-serif;
   color: var(--texto); background: var(--fundo); line-height: 1.55;
 }
 @media (prefers-color-scheme: dark) {
@@ -21,7 +21,14 @@ a:hover { color: var(--primaria-escura); }
 .aviso-publico a { color: #7c2d12; }
 .barra-pmc { background: #fff; color: #33415c; border-bottom: 1px solid #e1e1e1; padding: 6px 20px; font-size: .82rem; display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; }
 .barra-pmc a { color: #005d9c; font-weight: 600; text-decoration: none; }
-.topo { background: linear-gradient(100deg, #050b18 0%, var(--cmcti) 55%, #1d4b8f 100%); color: #fff; padding: 14px 20px; }
+.topo { background: linear-gradient(100deg, #0a0b16 0%, var(--cmcti) 45%, var(--cmcti-2) 100%); color: #fff; padding: 14px 20px; }
+.topo-interno { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+.topo-interno .marca { margin: 0; }
+.assinatura-pmc img { height: 58px; width: auto; display: block; }
+.assinaturas { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+.assinaturas img { height: 56px; width: auto; }
+.capa-pecti { margin: 0 0 20px; } .capa-pecti img { width: 100%; height: auto; border-radius: 12px; display: block; }
+.figuras figure { margin: 0; } .figuras img { width: 100%; height: auto; border-radius: 8px; display: block; } .figuras figcaption { color: var(--suave); font-size: .9rem; margin-top: 8px; }
 .marca { display: flex; gap: 14px; align-items: center; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.12rem; max-width: 1120px; margin: 0 auto; }
 .marca:hover { color: #fff; }
 .marca small { display: block; font-weight: 400; color: #b9cbe4; font-size: .85rem; }
@@ -40,7 +47,7 @@ h3 { font-size: 1.05rem; margin: .2em 0; }
 .bloco.estreito { max-width: 480px; margin-inline: auto; }
 .bloco.destaque { border-left: 5px solid var(--acento); }
 .heroi { position: relative; margin: 0 0 8px; padding: 36px 32px; border-radius: 12px; color: #f2f6fc; background-color: var(--cmcti);
-  background-image: linear-gradient(to right, rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(135deg, #0b1838 0%, #1f3f86 60%, #1f5ca8 100%);
+  background-image: linear-gradient(to right, rgba(214,220,226,.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(214,220,226,.06) 1px, transparent 1px), linear-gradient(135deg, #0a0b16 0%, #121424 45%, #24253d 75%, #1d4b8f 100%);
   background-size: 48px 48px, 48px 48px, auto; }
 .heroi h1 { font-size: 2.5rem; max-width: 22ch; color: #fff; }
 .heroi p { font-size: 1.1rem; max-width: 70ch; } .heroi a:not(.botao) { color: #bfe3ff; }
@@ -48,7 +55,7 @@ h3 { font-size: 1.05rem; margin: .2em 0; }
 .heroi .botao { background: #fff; color: var(--cmcti); } .heroi .botao:hover { background: #e6eefb; color: var(--cmcti); }
 .heroi .botao.secundario { background: transparent; color: #fff; border-color: rgba(255,255,255,.7); }
 .sobretitulo { text-transform: uppercase; letter-spacing: .14em; font-size: .78rem !important; font-weight: 600; opacity: .85; margin: 18px 0 4px; }
-h1, h2, h3, .marca { font-family: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif; letter-spacing: -.01em; }
+h1, h2, h3, .marca { font-family: "Space Grotesk", Manrope, "Segoe UI", system-ui, sans-serif; letter-spacing: -.01em; }
 .experience { border-top: 4px solid var(--cmcti-ciano); }
 .experience .sobretitulo { color: var(--primaria); margin-top: 0; }
 .frentes { list-style: none; counter-reset: f; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
@@ -108,7 +115,7 @@ pre { overflow-x: auto; background: var(--fundo); padding: 12px; border-radius: 
 .rodape { background: var(--cmcti); border-top: 5px solid var(--ouro); color: #e5ecf6; padding: 24px 20px; display: grid; grid-template-columns: 2fr 1fr; gap: 24px; font-size: .92rem; }
 .rodape a { color: #bfe3ff; } .rodape nav { display: flex; flex-direction: column; gap: 6px; }
 @media (max-width: 720px) { .rodape { grid-template-columns: 1fr; } .heroi h1 { font-size: 1.8rem; } .ficha { grid-template-columns: 1fr; } }
-@media print { .aviso-publico, .menu, .barra-pmc, .faixa, .abas, .rodape nav, .acoes { display: none; } .bloco { box-shadow: none; } }
+@media print { .aviso-publico, .menu, .assinatura-pmc, .faixa, .abas, .rodape nav, .acoes { display: none; } .bloco { box-shadow: none; } }
 /* Central LGPD */
 .painel-lgpd { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 16px; }
 .cartao-link { display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px solid var(--linha); border-top: 4px solid var(--pmc); border-radius: var(--raio); text-decoration: none; color: var(--texto); background: var(--papel); }
