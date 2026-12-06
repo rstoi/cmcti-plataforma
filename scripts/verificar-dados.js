@@ -20,7 +20,7 @@ for (const c of COLECOES) {
     for (const e of validar(c, it)) falha(`${c}/${it.id}: ${e}`);
     if (ids.has(it.id)) falha(`${c}/${it.id}: id duplicado`);
     ids.add(it.id);
-    const v = lgpd.verificarObjeto(it, ['id', 'url', 'site', 'arquivo', 'sha256']);
+    const v = lgpd.verificarObjeto(it, ['id', 'url', 'site', 'arquivo', 'sha256', 'lgpd_permitidos']);
     for (const p of v.problemas) falha(`${c}/${it.id}.${p.campo}: possível ${p.rotulo} (${lgpd.mascarar(p.trecho)})`);
     for (const k of ['pauta', 'encaminhamentos', 'escopo', 'indicadores', 'marcos']) {
       for (const s of it[k] || []) for (const p of [...lgpd.verificarTexto(s).pessoais, ...lgpd.verificarTexto(s).sigilo]) falha(`${c}/${it.id}.${k}: possível ${p.rotulo}`);

@@ -61,3 +61,14 @@ Os elementos vêm da apresentação oficial de lançamento do PECTI 2026-2028 (`
 - paleta azul-noite (#121424, #24253D, #D6DCE2) e as fontes Manrope e Space Grotesk.
 
 Ficou de fora a foto de banco de imagens da apresentação, que pode ter licença restrita. As marcas seguem as regras de `LICENSE-DADOS.md` (fora da CC BY).
+
+## Protótipo de uso interno (06/12/2026)
+Por decisão do conselheiro responsável, a plataforma passou a ser tratada como protótipo de uso interno do CMCTI, com acesso aberto. Saíram as restrições editoriais e ficou só o piso legal da LGPD. Com isso, foram publicados:
+- plano de ação preliminar do Programa ELI;
+- avaliação detalhada dos projetos do PBCTI 2023-2025;
+- ofício do Centro Paula Souza sobre o CONECTA CPS 2026 (o PABX institucional foi liberado como contato de órgão público).
+
+Os projetos estratégicos foram alinhados aos **15 do lançamento do PECTI**:
+- os quatro projetos de Integração em Rede viraram componentes da "Plataforma Integrada da Inteligência e Conexão";
+- a Rede Neural passou a usar o nome oficial;
+- Sandbox Regulatório e Distrito de Inovação ficaram como iniciativas acompanhadas, fora dos 15.

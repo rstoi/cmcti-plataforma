@@ -72,6 +72,8 @@ const ESQUEMAS = {
       resumo: TEXTO(2000),
       motivo: TEXTO(500),
       fonte: TEXTO(300),
+      // Contatos institucionais (ex.: PABX de órgão público) conferidos pela curadoria e liberados neste documento.
+      lgpd_permitidos: LISTA(80),
     },
   },
   eventos: {

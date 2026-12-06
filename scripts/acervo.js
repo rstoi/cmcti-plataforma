@@ -61,7 +61,7 @@ function verificar() {
       if (txt) {
         const r = lgpd.verificarTexto(txt);
         // No conteúdo dos atos oficiais só bloqueamos identificadores fortes (CPF, RG, cartão, e-mail nominal, telefone, dado sensível).
-        for (const p of r.pessoais) falha(`${rel}: conteúdo com ${p.rotulo}: ${lgpd.mascarar(p.trecho)}`);
+        for (const p of r.pessoais.filter((x) => !(['telefone', 'email'].includes(x.tipo) && (d.lgpd_permitidos || []).includes(x.trecho.trim())))) falha(`${rel}: conteúdo com ${p.rotulo}: ${lgpd.mascarar(p.trecho)}`);
       }
     }
     porArquivo.delete(rel);

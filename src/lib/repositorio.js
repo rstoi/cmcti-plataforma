@@ -160,7 +160,7 @@ class Repositorio {
       if (colecao === 'documentos' && dados.situacao !== 'somente_link')
         return { erro: 'Contribuições de documentos são aceitas apenas como link público (situacao = somente_link).' };
     }
-    const v = lgpd.verificarObjeto(dados, ['id', 'url', 'site', 'arquivo', 'sha256', 'fonte_url']);
+    const v = lgpd.verificarObjeto(dados, ['id', 'url', 'site', 'arquivo', 'sha256', 'lgpd_permitidos', 'fonte_url']);
     if (!v.ok) return { erro: lgpd.explicar(v.problemas), problemas: v.problemas.map((p) => ({ campo: p.campo, tipo: p.rotulo })) };
     const protocolo = cripto.protocolo('CTB');
     transacao(this.db, () => {
@@ -191,7 +191,7 @@ class Repositorio {
         const colecao = { evento: 'eventos', instituicao: 'instituicoes', documento: 'documentos' }[c.tipo];
         if (colecao) {
           // Revalida no momento da publicação (defesa em profundidade).
-          const v = lgpd.verificarObjeto(dados, ['id', 'url', 'site', 'arquivo', 'sha256', 'fonte_url']);
+          const v = lgpd.verificarObjeto(dados, ['id', 'url', 'site', 'arquivo', 'sha256', 'lgpd_permitidos', 'fonte_url']);
           if (!v.ok) throw new Error(lgpd.explicar(v.problemas));
           this.db
             .prepare("INSERT OR REPLACE INTO registros (colecao, id, dados, origem, atualizado) VALUES (?, ?, ?, 'contribuicao', ?)")

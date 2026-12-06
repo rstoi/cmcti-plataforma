@@ -10,10 +10,13 @@
 | **Comunidade** | qualquer pessoa | contribui com dados públicos, código, skills e correções |
 
 ## Regras de conteúdo
-1. Só informação **pública**. Na dúvida, não publique, ou publique só o link para a fonte oficial.
-2. Pessoas aparecem pelo **cargo ou instituição**. Nomes só quando constam de ato oficial público e na função pública.
-3. Nenhum dado pessoal de contato, sensível ou de menores.
-4. Nada proprietário, sigiloso, de uso interno, sob NDA ou de terceiros sem licença aberta.
+A plataforma é um **protótipo de uso interno do CMCTI**, com acesso aberto. Por decisão do conselheiro responsável (06/12/2026), não há restrição editorial ao material de trabalho do conselho: documentos preliminares, apresentações, estudos e materiais compartilhados nos canais do CMCTI podem ser publicados. Cada um é sinalizado como preliminar quando for o caso.
+
+Continua valendo o **piso legal da LGPD**, que não depende da finalidade:
+1. Nenhum CPF, RG, dado sensível ou contato pessoal (telefone, e-mail ou endereço de pessoa física).
+2. Contatos institucionais (PABX, e-mail genérico de órgão) podem ser liberados documento a documento (`lgpd_permitidos`, opção `--permitir` da skill de acervo).
+3. Pessoas aparecem pelo cargo ou instituição, ou pelo nome quando atuam na função pública.
+4. Metadados de arquivos são sempre limpos antes da publicação.
 5. Toda informação tem **fonte**.
 
 ## Decisões técnicas

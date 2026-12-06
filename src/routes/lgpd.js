@@ -66,7 +66,7 @@ function registrarLgpd({ get, pagina, repo, cfg, raiz, web, docLgpd, formTitular
     for (const c of COLECOES) {
       for (const it of repo.listar(c)) {
         registros++;
-        const v = lgpd.verificarObjeto(it, ['id', 'url', 'site', 'arquivo', 'sha256', 'fonte_url']);
+        const v = lgpd.verificarObjeto(it, ['id', 'url', 'site', 'arquivo', 'sha256', 'lgpd_permitidos', 'fonte_url']);
         for (const p of v.problemas) problemasDados.push(`${c}/${it.id}.${p.campo}: ${p.rotulo}`);
       }
     }

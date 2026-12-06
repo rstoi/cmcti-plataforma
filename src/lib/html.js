@@ -57,7 +57,7 @@ ${csrf ? `<meta name="csrf" content="${esc(csrf)}">` : ''}
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
   <div class="topo-interno">
-  <a class="marca" href="/"><img class="selo" src="/static/cmcti-marca.png" alt="CMCTI" width="120" height="34"><span>Conselho Municipal de Ciência, Tecnologia e Inovação<small>Campinas · plataforma aberta do ecossistema de inovação</small></span></a>
+  <a class="marca" href="/"><img class="selo" src="/static/cmcti-marca.png" alt="CMCTI" width="120" height="34"><span>Conselho Municipal de Ciência, Tecnologia e Inovação<small>Campinas · protótipo de uso interno do CMCTI</small></span></a>
   <a class="assinatura-pmc" href="https://portal.campinas.sp.gov.br/" title="Portal da Prefeitura de Campinas"><img src="/static/pmc-smdeti.png" alt="Secretaria de Desenvolvimento Econômico, Tecnologia e Inovação · Prefeitura de Campinas" width="359" height="63"></a>
   </div>
 </header>
@@ -74,7 +74,7 @@ ${conteudo}
 <footer class="rodape">
   <div>
     <p class="assinaturas"><img src="/static/cmcti-logo-transparente.png" alt="CMCTI Campinas" width="96" height="85"><img src="/static/pmc-smdeti.png" alt="Secretaria de Desenvolvimento Econômico, Tecnologia e Inovação · Prefeitura de Campinas" width="300" height="53"></p>
-    <p><strong>Conselho Municipal de Ciência, Tecnologia e Inovação de Campinas</strong>. Esta plataforma é uma contribuição pública e aberta da Baita Aceleradora no âmbito do CMCTI. Não é o portal oficial da Prefeitura Municipal de Campinas.</p>
+    <p><strong>Conselho Municipal de Ciência, Tecnologia e Inovação de Campinas</strong>. Protótipo de uso interno do CMCTI, com acesso aberto, desenvolvido pela Baita Aceleradora como contribuição ao conselho. Não é o portal oficial da Prefeitura Municipal de Campinas.</p>
     <p>Código sob licença <a href="https://opensource.org/license/mit">MIT</a>. Dados e textos sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">CC BY 4.0</a>. Atos oficiais são de domínio público.
     Código-fonte: <a href="https://github.com/rstoi/cmcti-plataforma">github.com/rstoi/cmcti-plataforma</a></p>
   </div>

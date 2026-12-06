@@ -86,6 +86,13 @@
       "fonte": {
         "type": "string",
         "maxLength": 300
+      },
+      "lgpd_permitidos": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 80
+        }
       }
     }
   }
