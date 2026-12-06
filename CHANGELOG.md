@@ -1,5 +1,15 @@
 # Histórico de versões
 
+## 1.2.0 — 06/12/2026 · Revisão visual, responsividade e busca
+- **Novo:** busca geral em `/busca` (reuniões, deliberações, propostas, documentos, projetos, agenda e ecossistema), com campo na página inicial e item no menu.
+- **Celular:** menu recolhível (botão "Menu"; sem JavaScript o menu continua aberto) e cabeçalho compacto. O conteúdo agora começa na primeira tela.
+- **Correção:** formulários de `/participar` estouravam a largura no celular (campos de data).
+- **Correção:** filtros passavam da borda no celular; botões de filtro ganharam estilo.
+- **Correção:** contraste AA dos botões no modo escuro.
+- **Correção:** a classe `.selo` do logotipo conflitava com a etiqueta da memória institucional.
+- **Correção:** títulos de 1 caractere geravam id inválido no envio de contribuições.
+- **Acessibilidade:** `/documentacao` ganhou título principal (h1); indicadores em duas colunas no celular.
+
 ## 1.1.0 — 06/12/2026 · Gestão do conselho
 - **Novo:** painel de indicadores (PDCA), com versão em JSON.
 - **Novo:** deliberações, informes e encaminhamentos das atas da 83ª à 90ª reunião, com quadro por situação e atraso calculado pelo prazo.

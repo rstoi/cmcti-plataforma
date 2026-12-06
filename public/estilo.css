@@ -83,8 +83,9 @@ th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--lin
 th { background: var(--fundo); color: var(--tinta); }
 .filtros { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 12px 0 16px; }
 .filtros label { display: flex; flex-direction: column; font-size: .9rem; gap: 4px; }
-input, select, textarea { font: inherit; padding: 8px 10px; border: 1px solid var(--linha); border-radius: 6px; background: var(--papel); color: var(--texto); }
+input, select, textarea { max-width: 100%; min-width: 0; box-sizing: border-box; font: inherit; padding: 8px 10px; border: 1px solid var(--linha); border-radius: 6px; background: var(--papel); color: var(--texto); }
 .formulario { display: grid; gap: 14px; max-width: 720px; }
+.formulario > *, .formulario label { min-width: 0; }
 .formulario label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
 .formulario label:has(input[type=checkbox]) { flex-direction: row; font-weight: 400; gap: 8px; align-items: flex-start; }
 fieldset.contato { border: 1px dashed var(--linha); border-radius: 8px; padding: 12px 16px; display: grid; gap: 10px; }
@@ -152,8 +153,48 @@ pre { overflow-x: auto; background: var(--fundo); padding: 12px; border-radius: 
 .linha-tempo h3 { text-transform: capitalize; font-size: .95rem; color: var(--suave); margin: 10px 0 4px; }
 .linha-tempo ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
 .linha-tempo time { font-variant-numeric: tabular-nums; color: var(--suave); font-size: .88rem; }
-.selo { font-size: .75rem; border-radius: 99px; padding: 1px 8px; background: var(--nevoa); color: #121424; }
-.mem-decisao .selo { background: var(--verde); color: #fff; } .mem-reuniao .selo { background: var(--pmc); color: #fff; } .mem-marco .selo { background: var(--ouro); }
+.tag-mem { font-size: .75rem; border-radius: 99px; padding: 1px 8px; background: var(--nevoa); color: #121424; }
+.mem-decisao .tag-mem { background: var(--verde); color: #fff; } .mem-reuniao .tag-mem { background: var(--pmc); color: #fff; } .mem-marco .tag-mem { background: var(--ouro); }
 .barras { list-style: none; padding: 0; display: grid; gap: 4px; }
 .barras li { display: grid; grid-template-columns: 9em 1fr 2em; gap: 8px; align-items: center; font-size: .9rem; }
 .barras meter { width: 100%; height: 12px; }
+/* Menu recolhível no celular (aprimoramento progressivo: sem JS, o menu fica sempre aberto). */
+.abre-menu { display: none; }
+@media (max-width: 720px) {
+  .topo { padding: 10px 14px; }
+  .topo-interno { gap: 8px 12px; }
+  .marca { font-size: .98rem; gap: 10px; }
+  .marca small { font-size: .78rem; }
+  .selo { height: 32px; }
+  .assinatura-pmc img { height: 36px; }
+  .js .abre-menu { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.5); border-radius: 6px; padding: 8px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+  .js .menu:not(.aberto) { display: none; }
+  .menu { flex-direction: column; padding: 4px 0; }
+  .menu a { padding: 12px 18px; border-bottom: 1px solid rgba(255,255,255,.12); border-left: 4px solid transparent; }
+  .menu a[aria-current="page"] { border-bottom-color: rgba(255,255,255,.12); border-left-color: var(--ouro); }
+  .aviso-publico { font-size: .8rem; padding: 6px 12px; text-align: left; }
+  .abas a { padding: 9px 14px; }
+}
+/* Botões de filtro/consulta com o mesmo visual dos demais; campos de filtro nunca passam da largura. */
+.filtros label { min-width: 0; max-width: 100%; }
+form button:not(.botao) { background: var(--primaria); color: #fff; border: 0; border-radius: 6px; padding: 9px 16px; font: inherit; font-weight: 600; cursor: pointer; }
+form button:not(.botao):hover { background: var(--primaria-escura); }
+@media (max-width: 720px) {
+  .numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .numeros a, .numeros.estaticos > div { padding: 12px; }
+  .numeros strong, .numeros.estaticos strong { font-size: 1.6rem; }
+  .filtros { display: grid; grid-template-columns: 1fr; align-items: stretch; }
+}
+/* Busca geral */
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.busca { display: flex; gap: 8px; margin: 12px 0 18px; max-width: 640px; }
+.busca input { flex: 1; }
+.heroi .busca input { border-color: rgba(255,255,255,.6); }
+/* Contraste AA dos botões no modo escuro (fundo azul-claro pede texto escuro). */
+@media (prefers-color-scheme: dark) {
+  .botao, form button:not(.botao), .abas a[aria-current="page"] { color: #0d1420; }
+  .botao:hover, form button:not(.botao):hover { color: #0d1420; }
+  .botao.secundario { color: var(--primaria); }
+}
+/* Menu numa linha também em telas médias. */
+@media (min-width: 721px) and (max-width: 1220px) { .menu a { padding: 8px 7px; font-size: .86rem; } }

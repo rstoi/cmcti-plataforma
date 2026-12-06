@@ -63,3 +63,21 @@ test('proposta pública entra como rascunho, com ciência e filtro LGPD', async 
   const pend = app.repo ? app.repo.listarContribuicoes() : null;
   if (pend) assert.ok(pend.some((c) => c.tipo === 'proposta' && c.dados.situacao === 'rascunho'));
 });
+
+test('busca geral encontra itens de várias coleções e escapa a consulta', async () => {
+  const t = await (await get('/busca?q=sandbox')).text();
+  assert.match(t, /Projetos do PECTI/);
+  assert.match(t, /href="\/pecti#sandbox-regulatorio"/);
+  assert.match(await (await get('/busca?q=xyzinexistente')).text(), /Nada encontrado/);
+  const x = await (await get('/busca?q=%3Cscript%3Ealert(1)%3C%2Fscript%3E')).text();
+  assert.ok(!x.includes('<script>alert(1)'));
+  assert.match(await (await get('/')).text(), /action="\/busca"/);
+});
+
+test('cabeçalho tem menu recolhível e documentação tem título principal', async () => {
+  const t = await (await get('/documentacao')).text();
+  assert.match(t, /<h1>Documentação da plataforma<\/h1>/);
+  assert.match(t, /class="abre-menu"[^>]*aria-controls="menu-principal"/);
+  assert.match(t, /<script src="\/static\/menu\.js\?v=/);
+  assert.equal((await get('/static/menu.js')).status, 200);
+});

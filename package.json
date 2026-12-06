@@ -1,12 +1,17 @@
 {
   "name": "cmcti-plataforma",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Plataforma aberta do Conselho Municipal de Ciência, Tecnologia e Inovação de Campinas (CMCTI): reuniões, atas, PECTI, agenda, ecossistema, dados abertos, skills e LGPD por padrão.",
   "license": "MIT",
   "private": false,
   "author": "Baita Aceleradora — contribuição pública no âmbito do CMCTI",
-  "repository": { "type": "git", "url": "https://github.com/rstoi/cmcti-plataforma.git" },
-  "engines": { "node": ">=22.13" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rstoi/cmcti-plataforma.git"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",

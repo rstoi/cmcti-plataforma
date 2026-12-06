@@ -20,9 +20,13 @@ function h(partes, ...vals) {
   return seguro(out);
 }
 
-// Muda a cada alteração do CSS, para o navegador não usar cópia antiga em cache.
+// Muda a cada alteração do CSS ou do JS, para o navegador não usar cópia antiga em cache.
 const VERSAO_CSS = (() => {
-  try { return require('node:crypto').createHash('sha256').update(require('node:fs').readFileSync(require('node:path').join(__dirname, '../../public/estilo.css'))).digest('hex').slice(0, 10); } catch { return '0'; }
+  const hash = require('node:crypto').createHash('sha256');
+  for (const f of ['estilo.css', 'menu.js']) {
+    try { hash.update(require('node:fs').readFileSync(require('node:path').join(__dirname, '../../public', f))); } catch { /* cópia isolada sem public/ */ }
+  }
+  return hash.digest('hex').slice(0, 10);
 })();
 
 const MENU = [
@@ -40,6 +44,7 @@ const MENU = [
   ['/participar', 'Participar'],
   ['/suporte', 'Suporte'],
   ['/lgpd', 'LGPD'],
+  ['/busca', 'Buscar'],
 ];
 
 function layout({ titulo, conteudo, caminho = '/', descricao, csrf }) {
@@ -58,6 +63,7 @@ function layout({ titulo, conteudo, caminho = '/', descricao, csrf }) {
 <meta property="og:image" content="/static/cmcti-logo.png">
 <link rel="apple-touch-icon" href="/static/cmcti-logo.png">
 <link rel="icon" href="/static/icone.svg" type="image/svg+xml">
+<script src="/static/menu.js?v=${VERSAO_CSS}"></script>
 ${csrf ? `<meta name="csrf" content="${esc(csrf)}">` : ''}
 </head>
 <body>
@@ -66,10 +72,11 @@ ${csrf ? `<meta name="csrf" content="${esc(csrf)}">` : ''}
   <div class="topo-interno">
   <a class="marca" href="/"><img class="selo" src="/static/cmcti-marca.png" alt="CMCTI" width="120" height="34"><span>Conselho Municipal de Ciência, Tecnologia e Inovação<small>Campinas · protótipo de uso interno do CMCTI</small></span></a>
   <a class="assinatura-pmc" href="https://portal.campinas.sp.gov.br/" title="Portal da Prefeitura de Campinas"><img src="/static/pmc-smdeti.png" alt="Secretaria de Desenvolvimento Econômico, Tecnologia e Inovação · Prefeitura de Campinas" width="359" height="63"></a>
+  <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu-principal">☰ Menu</button>
   </div>
 </header>
 <div class="faixa" aria-hidden="true"><i></i><i></i><i></i></div>
-<nav class="menu" aria-label="Principal">${nav.join('')}</nav>
+<nav class="menu" id="menu-principal" aria-label="Principal">${nav.join('')}</nav>
 <div class="aviso-publico" role="note">
   <strong>Plataforma pública e aberta.</strong> Tudo o que é publicado aqui fica disponível para qualquer pessoa, sob licença aberta.
   <strong>Não envie</strong> dados pessoais nem informações proprietárias, sigilosas ou protegidas.

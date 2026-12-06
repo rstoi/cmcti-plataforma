@@ -148,3 +148,8 @@ test('produção exige chaves', () => {
   assert.throws(() => configurar({ NODE_ENV: 'production' }), /CMCTI_CHAVE_DADOS/);
   assert.throws(() => configurar({ NODE_ENV: 'production', CMCTI_CHAVE_DADOS: 'ab'.repeat(32), CMCTI_SEGREDO_SESSAO: 'curto' }), /SEGREDO/);
 });
+
+test('participar: título de 1 caractere ainda gera id válido', async () => {
+  const r = await form('/participar', { tipo: 'proposta', titulo: 'T', proponente: 'GT', problema: 'p', descricao: 'd', impacto: 'i', ciente: '1' });
+  assert.equal(r.status, 201);
+});

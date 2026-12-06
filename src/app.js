@@ -109,6 +109,7 @@ function criarApp(opcoes = {}) {
   <h1>Ecossistema de inovação de Campinas, em aberto</h1>
   <p>Reuniões, atas, o Plano Estratégico de CT&amp;I (PECTI 2026-2028), a agenda e o mapa do ecossistema, com dados abertos e código livre.
   Plataforma do <strong>Conselho Municipal de Ciência, Tecnologia e Inovação de Campinas</strong> (CMCTI) para o conselho, a Prefeitura, os conselheiros e as organizações parceiras.</p>
+  <form class="busca" method="get" action="/busca" role="search"><label for="busca-inicio" class="so-leitor">Buscar na plataforma</label><input id="busca-inicio" type="search" name="q" maxlength="100" placeholder="Buscar reuniões, atas, projetos, eventos..."><button>Buscar</button></form>
   <div class="acoes"><a class="botao" href="/reunioes">Ver reuniões e atas</a><a class="botao secundario" href="/participar">Contribuir</a><a class="botao secundario" href="/dados">Baixar dados abertos</a></div>
 </section>
 <section class="numeros" aria-label="Números da plataforma">
@@ -334,7 +335,8 @@ ${campos[tipo]}<input class="armadilha" name="website" tabindex="-1" autocomplet
     pagina(res, ctx, 'Participar', formularioParticipar(tipo));
   });
 
-  const slug = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'item';
+  const slugBase = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60).replace(/-$/, '');
+  const slug = (s) => { const r = slugBase(s); return r.length >= 2 ? r : (r ? r + '-item' : 'item'); };
   const dtLocal = (s) => (s ? (s.length === 16 ? s + '-03:00' : s) : undefined);
 
   post(/^\/participar$/, async (req, res, ctx) => {

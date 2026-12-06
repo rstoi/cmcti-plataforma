@@ -178,7 +178,7 @@ ${rel.length ? h`<h2>Deliberações relacionadas</h2><ul class="lista">${rel.map
 <label>Buscar <input name="q" value="${q}" maxlength="100"></label><button>Filtrar</button></form>
 <p class="meta">${itens.length} registro(s)</p>
 <div class="linha-tempo">${Object.keys(anos).sort().reverse().map((a) => h`<details${seguro(a === Object.keys(anos).sort().reverse()[0] ? ' open' : '')}><summary>${a}</summary>
-${Object.entries(anos[a]).map(([m, lista]) => h`<h3>${m}</h3><ul>${lista.map((i) => h`<li class="mem-${i.categoria}"><time datetime="${i.data}">${fmtData(i.data)}</time> <span class="selo">${CAT_MEMORIA[i.categoria]}</span> <a href="${i.href}">${i.titulo}</a>${i.detalhe ? h`<span class="meta"> · ${i.detalhe}</span>` : ''}</li>`)}</ul>`)}</details>`)}</div>
+${Object.entries(anos[a]).map(([m, lista]) => h`<h3>${m}</h3><ul>${lista.map((i) => h`<li class="mem-${i.categoria}"><time datetime="${i.data}">${fmtData(i.data)}</time> <span class="tag-mem">${CAT_MEMORIA[i.categoria]}</span> <a href="${i.href}">${i.titulo}</a>${i.detalhe ? h`<span class="meta"> · ${i.detalhe}</span>` : ''}</li>`)}</ul>`)}</details>`)}</div>
 <p><a href="/memoria.json">Baixar a linha do tempo (JSON)</a></p></section>`);
   });
   get(/^\/memoria\.json$/, (req, res) => web.json(res, 200, { gerado: new Date().toISOString(), licenca: 'CC BY 4.0', itens: memoria(repo) }));
@@ -210,9 +210,38 @@ ${Object.entries(anos[a]).map(([m, lista]) => h`<h3>${m}</h3><ul>${lista.map((i)
 <section class="bloco"><p>Veja também: <a href="/memoria">Memória institucional</a> · <a href="/propostas">Propostas</a> · <a href="/deliberacoes">Deliberações</a> · <a href="/painel.json">indicadores em JSON</a></p></section>`);
   });
 
+  // Busca geral em todas as coleções públicas (sem índice externo: os dados cabem em memória).
+  const BUSCA = [
+    ['reunioes', 'Reuniões', (x) => `/reunioes/${x.id}`, (x) => x.data],
+    ['deliberacoes', 'Deliberações e encaminhamentos', (x) => `/deliberacoes#${x.id}`, (x) => (repo.obter('reunioes', x.reuniao) || {}).data],
+    ['propostas', 'Propostas', (x) => `/propostas/${x.id}`, (x) => x.atualizado],
+    ['documentos', 'Documentos', (x) => `/documentos/${x.id}`, (x) => x.data],
+    ['projetos', 'Projetos do PECTI', (x) => `/pecti#${x.id}`, (x) => x.atualizado],
+    ['eventos', 'Agenda', (x) => `/agenda#${x.id}`, (x) => x.inicio],
+    ['instituicoes', 'Ecossistema', (x) => `/ecossistema?q=${encodeURIComponent(x.sigla || x.nome)}`, () => ''],
+  ];
+  const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  get(/^\/busca$/, (req, res, ctx) => {
+    const q = (ctx.q.get('q') || '').trim().slice(0, 100);
+    const termos = norm(q).split(/\s+/).filter((t) => t.length > 1);
+    const grupos = termos.length ? BUSCA.map(([c, titulo, href, data]) => {
+      let itens = [];
+      try { itens = repo.listar(c); } catch { /* coleção ausente */ }
+      const achados = itens.filter((x) => { const t = norm(Object.values(x).map((v) => (typeof v === 'object' ? JSON.stringify(v) : v)).join(' ')); return termos.every((p) => t.includes(p)); });
+      return { titulo, total: achados.length, itens: achados.slice(0, 15).map((x) => ({ href: href(x), rotulo: x.titulo || x.nome || x.id, data: data(x) })) };
+    }).filter((g) => g.total) : [];
+    const total = grupos.reduce((s, g) => s + g.total, 0);
+    pagina(res, ctx, q ? `Busca: ${q}` : 'Busca', h`<section class="bloco"><h1>Buscar na plataforma</h1>
+<form class="busca" method="get" action="/busca" role="search"><label for="campo-busca" class="so-leitor">Termos da busca</label><input id="campo-busca" type="search" name="q" value="${q}" maxlength="100" placeholder="Ex.: PECTI, ata 89, Sandbox, CIW"><button>Buscar</button></form>
+${q ? (total ? h`<p class="meta">${total} resultado(s) para “${q}”.</p>${grupos.map((g) => h`<h2>${g.titulo} <span class="contador">${g.total}</span></h2><ul class="lista">${g.itens.map((i) => h`<li><a href="${i.href}">${i.rotulo}</a>${i.data ? h`<span class="meta">${fmtData(i.data)}</span>` : ''}</li>`)}</ul>${g.total > g.itens.length ? h`<p class="meta">Mostrando ${g.itens.length} de ${g.total}. Refine os termos.</p>` : ''}`)}`
+  : h`<p>Nada encontrado para “${q}”. Tente outros termos ou consulte a <a href="/memoria">memória institucional</a>.</p>`) : h`<p>Busca em reuniões, deliberações, propostas, documentos, projetos, agenda e ecossistema.</p>`}
+</section>`);
+  });
+
   get(/^\/documentacao$/, (req, res, ctx) => {
     const ler = (f) => { try { return fs.readFileSync(path.join(raiz, f), 'utf8'); } catch { return ''; } };
-    pagina(res, ctx, 'Documentação', h`<section class="bloco md">${seguro(markdown(ler('docs/MODULOS.md')))}</section>
+    const modulos = ler('docs/MODULOS.md').replace(/^#\s+.*\r?\n/, '');
+    pagina(res, ctx, 'Documentação', h`<section class="bloco md"><h1>Documentação da plataforma</h1>${seguro(markdown(modulos))}</section>
 <section class="bloco md" id="versoes">${seguro(markdown(ler('CHANGELOG.md')))}</section>`);
   });
 }
