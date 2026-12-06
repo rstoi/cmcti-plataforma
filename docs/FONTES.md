@@ -27,3 +27,10 @@ Levantamento feito em 05/12/2026 pela operadora técnica (Baita Aceleradora), co
 
 ## Achado de LGPD durante o levantamento
 Os arquivos oficiais das atas de 2026 traziam **CPF e nome de servidor nos metadados** (campo "Author" de PDF e "creator/lastModifiedBy" de DOCX). Por isso a plataforma limpa e verifica metadados automaticamente antes de publicar qualquer documento. Recomendação à secretaria executiva: limpar os metadados ao exportar documentos oficiais (no Word: Arquivo › Informações › Inspecionar documento).
+
+## Busca ampliada (06/12/2026): Prefeitura, Diário Oficial, Sebrae e imprensa
+- **Portal da PMC:** publica só as atas 10ª, 17ª, 28ª, 29ª, 62ª e 64ª, todas já no acervo.
+- **Diário Oficial do Município:** publica as convocações das reuniões (ex.: 84ª, em 23/03/2026) e as portarias de nomeação. **Não publica as atas**. Edições integrais entram só como link (contêm dados pessoais de terceiros).
+- **Sebrae-SP (Programa ELI):** lançamento em 06/05/2026; 1º Encontro do ELI de Campinas com o lançamento do Plano de Recomendações em 10/12/2026 (CNPEM). O plano em si ainda não foi publicado.
+- **Imprensa:** lançamento do Plano Estratégico de CT&I 2026-2028 na SNE (01/06/2026), com 15 projetos estratégicos. Não há PDF público do plano.
+- **Regimento interno e texto da Lei nº 14.739/2013:** não localizados em fontes abertas.
