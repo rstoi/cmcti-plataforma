@@ -55,3 +55,7 @@ Alternativas sem Docker: `node src/server.js` com as mesmas variáveis de ambien
 | `CMCTI_CONFIAR_PROXY` | não | `1` atrás do nginx (usa X-Real-IP só para limitar taxa) |
 | `CMCTI_COOKIE_SEGURO` | não | `1` em HTTPS |
 | `CMCTI_LOG_ACESSO` | não | `1` registra acessos sem IP |
+| `CMCTI_ENCARREGADO` | não | identificação pública do encarregado de dados (LGPD art. 41) |
+
+## Central LGPD (`/lgpd`)
+Declarações, atendimento ao titular, checklist automático (também em `/lgpd/checklist.json`), relatório (`/lgpd/relatorio.json`) e trilha de auditoria verificável (`/lgpd/auditoria.json`). Quando o CMCTI ou a PMC designarem o encarregado, defina `CMCTI_ENCARREGADO` no `.env` (ex.: "Nome — cargo — canal oficial") e rode `instalar.sh`: o item correspondente do checklist passa a conforme.

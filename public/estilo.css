@@ -1,13 +1,15 @@
 /* CMCTI Campinas — plataforma aberta. Sem fontes/recursos de terceiros. Contraste AA. */
 :root {
-  --tinta: #14213d; --texto: #1f2937; --suave: #4b5563; --linha: #d6dbe4; --fundo: #f6f7fb; --papel: #ffffff;
-  --primaria: #0b5d8f; --primaria-escura: #084568; --acento: #c2410c; --ok: #166534; --alerta: #92400e;
-  --raio: 10px; --sombra: 0 1px 2px rgba(20,33,61,.08), 0 4px 16px rgba(20,33,61,.06);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Noto Sans", sans-serif;
+  /* Identidade: azul institucional da PMC, azul-marinho do CMCTI e as cores do brasão de Campinas (azul, ouro, verde). */
+  --pmc: #005d9c; --pmc-escuro: #00466f; --cmcti: #0a2342; --ouro: #f2c200; --verde: #2e7d4f; --azul-brasao: #233a8f;
+  --tinta: #0a2342; --texto: #1f2937; --suave: #4b5563; --linha: #dfe3ea; --fundo: #f4f6f9; --papel: #ffffff;
+  --primaria: var(--pmc); --primaria-escura: var(--pmc-escuro); --acento: #b45309; --ok: #1f7a45; --alerta: #92400e; --falha: #b91c1c;
+  --raio: 8px; --sombra: 0 1px 2px rgba(10,35,66,.08), 0 4px 14px rgba(10,35,66,.06);
+  font-family: Roboto, "Helvetica Neue", system-ui, -apple-system, "Segoe UI", Ubuntu, "Noto Sans", sans-serif;
   color: var(--texto); background: var(--fundo); line-height: 1.55;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --tinta: #e5ecf6; --texto: #dbe2ec; --suave: #a7b1c2; --linha: #2d3748; --fundo: #0f1520; --papel: #161e2b; --primaria: #5fb3e6; --primaria-escura: #8fcbf0; --acento: #f59e5b; }
+  :root { --tinta: #e5ecf6; --texto: #dbe2ec; --suave: #a7b1c2; --linha: #2d3748; --fundo: #0d1420; --papel: #151e2c; --primaria: #6cb8ea; --primaria-escura: #9fd0f2; --acento: #f59e5b; --ok: #4ade80; --alerta: #fbbf24; --falha: #f87171; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
@@ -17,13 +19,19 @@ a:hover { color: var(--primaria-escura); }
 .pular { position: absolute; left: -999px; } .pular:focus { left: 8px; top: 8px; background: var(--papel); padding: 8px; z-index: 9; }
 .aviso-publico { background: #fff4e5; color: #5b2c06; border-bottom: 1px solid #f3c58f; padding: 8px 16px; font-size: .92rem; text-align: center; }
 .aviso-publico a { color: #7c2d12; }
-.topo { background: var(--papel); border-bottom: 1px solid var(--linha); padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
-.marca { display: flex; gap: 10px; align-items: center; color: var(--tinta); text-decoration: none; font-weight: 700; }
-.marca small { display: block; font-weight: 400; color: var(--suave); font-size: .8rem; }
-.selo { background: var(--primaria); color: #fff; border-radius: 8px; padding: 6px 8px; font-size: .8rem; letter-spacing: .02em; }
-.topo nav { display: flex; flex-wrap: wrap; gap: 4px; }
-.topo nav a { padding: 6px 10px; border-radius: 6px; text-decoration: none; color: var(--texto); font-size: .95rem; }
-.topo nav a[aria-current="page"], .topo nav a:hover { background: var(--fundo); color: var(--primaria); }
+.barra-pmc { background: #fff; color: #33415c; border-bottom: 1px solid #e1e1e1; padding: 6px 20px; font-size: .82rem; display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; }
+.barra-pmc a { color: #005d9c; font-weight: 600; text-decoration: none; }
+.topo { background: var(--cmcti); color: #fff; padding: 14px 20px; }
+.marca { display: flex; gap: 14px; align-items: center; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.12rem; max-width: 1120px; margin: 0 auto; }
+.marca:hover { color: #fff; }
+.marca small { display: block; font-weight: 400; color: #b9cbe4; font-size: .85rem; }
+.selo { background: #fff; color: var(--cmcti); border-radius: 6px; padding: 7px 10px; font-size: 1rem; font-weight: 900; letter-spacing: .06em; border-bottom: 4px solid var(--ouro); }
+.faixa { display: grid; grid-template-columns: 2fr 1fr 1fr; height: 5px; }
+.faixa i:nth-child(1) { background: var(--azul-brasao); } .faixa i:nth-child(2) { background: var(--ouro); } .faixa i:nth-child(3) { background: var(--verde); }
+.menu { background: var(--pmc); display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; padding: 4px 12px; }
+.menu a { color: #fff; text-decoration: none; padding: 8px 10px; font-size: .92rem; font-weight: 500; border-bottom: 3px solid transparent; }
+.menu a:hover { background: var(--pmc-escuro); color: #fff; }
+.menu a[aria-current="page"] { border-bottom-color: var(--ouro); background: var(--pmc-escuro); color: #fff; }
 main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
 h1 { color: var(--tinta); font-size: 1.9rem; line-height: 1.2; margin: .2em 0 .5em; }
 h2 { color: var(--tinta); font-size: 1.3rem; margin-top: 1.4em; }
@@ -84,7 +92,19 @@ fieldset.contato { border: 1px dashed var(--linha); border-radius: 8px; padding:
 .protocolo { font-family: ui-monospace, Consolas, monospace; font-size: 1.2rem; }
 pre { overflow-x: auto; background: var(--fundo); padding: 12px; border-radius: 8px; }
 .md h2 { border-bottom: 1px solid var(--linha); padding-bottom: 4px; }
-.rodape { background: var(--tinta); color: #e5ecf6; padding: 24px 20px; display: grid; grid-template-columns: 2fr 1fr; gap: 24px; font-size: .92rem; }
+.rodape { background: var(--cmcti); border-top: 5px solid var(--ouro); color: #e5ecf6; padding: 24px 20px; display: grid; grid-template-columns: 2fr 1fr; gap: 24px; font-size: .92rem; }
 .rodape a { color: #bfe3ff; } .rodape nav { display: flex; flex-direction: column; gap: 6px; }
 @media (max-width: 720px) { .rodape { grid-template-columns: 1fr; } .heroi h1 { font-size: 1.8rem; } .ficha { grid-template-columns: 1fr; } }
-@media print { .aviso-publico, .topo nav, .rodape nav, .acoes { display: none; } .bloco { box-shadow: none; } }
+@media print { .aviso-publico, .menu, .barra-pmc, .faixa, .abas, .rodape nav, .acoes { display: none; } .bloco { box-shadow: none; } }
+/* Central LGPD */
+.painel-lgpd { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 16px; }
+.cartao-link { display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px solid var(--linha); border-top: 4px solid var(--pmc); border-radius: var(--raio); text-decoration: none; color: var(--texto); background: var(--papel); }
+.cartao-link:hover { border-top-color: var(--ouro); color: var(--texto); box-shadow: var(--sombra); }
+.cartao-link strong { color: var(--tinta); font-size: 1.05rem; } .cartao-link .numero { font-size: 1.6rem; font-weight: 700; color: var(--primaria); }
+.declaracao { border-left: 4px solid var(--pmc); padding: 2px 0 2px 16px; margin: 16px 0; } .declaracao h2 { margin-top: 0; font-size: 1.1rem; }
+.checklist { list-style: none; padding: 0; margin: 0; } .checklist li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--linha); }
+.checklist .selo-estado { flex: 0 0 auto; min-width: 104px; text-align: center; }
+.conf-ok { color: var(--ok); border-color: var(--ok); } .conf-pendente { color: var(--alerta); border-color: var(--alerta); } .conf-falha { color: var(--falha); border-color: var(--falha); font-weight: 700; }
+.placar { font-size: 1.05rem; background: var(--fundo); padding: 10px 14px; border-radius: var(--raio); }
+.numeros.estaticos > div { background: var(--papel); border: 1px solid var(--linha); border-radius: var(--raio); padding: 16px; }
+.numeros.estaticos strong { display: block; font-size: 2rem; color: var(--primaria); }

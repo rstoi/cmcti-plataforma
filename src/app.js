@@ -11,6 +11,7 @@ const { csv, ics } = require('./lib/formatos');
 const web = require('./lib/web');
 const cripto = require('./lib/cripto');
 const lgpd = require('./lib/lgpd');
+const { registrarLgpd } = require('./routes/lgpd');
 
 const RAIZ = path.resolve(__dirname, '..');
 const VERSAO = require('../package.json').version;
@@ -42,6 +43,7 @@ function configurar(env = process.env) {
     urlPublica: (env.CMCTI_URL_PUBLICA || 'http://localhost:8700').replace(/\/$/, ''),
     cookieSeguro: env.CMCTI_COOKIE_SEGURO ? env.CMCTI_COOKIE_SEGURO === '1' : env.NODE_ENV === 'production',
     confiarProxy: env.CMCTI_CONFIAR_PROXY === '1',
+    encarregado: String(env.CMCTI_ENCARREGADO || '').trim().slice(0, 300),
   };
 }
 
@@ -387,6 +389,8 @@ ${campoContato(true, 'titular')}<button class="botao">Enviar solicitação</butt
     if (r.erro) return pagina(res, ctx, 'Seus direitos (LGPD)', formTitular(r.erro), 422);
     pagina(res, ctx, 'Solicitação registrada', h`<section class="bloco"><h1>Solicitação registrada</h1><p>Protocolo: <strong class="protocolo">${r.protocolo}</strong></p><p>Prazo de resposta: até ${fmtData(r.prazo)}.</p></section>`, 201);
   });
+
+  registrarLgpd({ get, pagina, repo, cfg, raiz: RAIZ, web, docLgpd, formTitular });
 
   get(/^\/transparencia$/, (req, res, ctx) => {
     const est = repo.estatisticas();

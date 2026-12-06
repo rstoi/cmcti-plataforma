@@ -316,6 +316,61 @@ class Repositorio {
     return this.db.prepare('SELECT * FROM auditoria ORDER BY seq DESC LIMIT ?').all(limite);
   }
 
+  /** Números agregados para o relatório de conformidade LGPD (nenhum dado pessoal). */
+  relatorioLgpd(referencia = new Date()) {
+    const ref = referencia.toISOString();
+    const todos = (sql, ...a) => this.db.prepare(sql).all(...a);
+    const n = (sql, ...a) => this.db.prepare(sql).get(...a).n;
+    const sol = todos('SELECT direito, estado, criado, prazo, concluido FROM solicitacoes_titular');
+    const concluidas = sol.filter((s) => s.concluido);
+    const noPrazo = concluidas.filter((s) => s.concluido <= s.prazo).length;
+    const diasMedios = concluidas.length
+      ? concluidas.reduce((t, s) => t + (Date.parse(s.concluido) - Date.parse(s.criado)) / DIAS, 0) / concluidas.length
+      : null;
+    const porDireito = {};
+    for (const k of Object.keys(DIREITOS)) porDireito[k] = { total: 0, abertas: 0, atendidas: 0, negadas: 0 };
+    for (const s of sol) {
+      const d = (porDireito[s.direito] ||= { total: 0, abertas: 0, atendidas: 0, negadas: 0 });
+      d.total++;
+      if (!s.concluido) d.abertas++;
+      else if (s.estado === 'atendida') d.atendidas++;
+      else if (s.estado === 'negada') d.negadas++;
+    }
+    const expurgos = todos("SELECT detalhe FROM auditoria WHERE acao = 'retencao.expurgo'")
+      .reduce((t, l) => t + (Number(String(l.detalhe || '').match(/^(\d+)/)?.[1]) || 0), 0);
+    const contatos = {};
+    for (const r of todos('SELECT finalidade, COUNT(*) n FROM contatos GROUP BY finalidade')) contatos[r.finalidade] = r.n;
+    return {
+      gerado: ref,
+      solicitacoes: {
+        total: sol.length,
+        abertas: sol.filter((s) => !s.concluido).length,
+        vencidas: sol.filter((s) => !s.concluido && s.prazo < ref).length,
+        concluidas: concluidas.length,
+        concluidas_no_prazo: noPrazo,
+        dias_medios_resposta: diasMedios === null ? null : Math.round(diasMedios * 10) / 10,
+        por_direito: porDireito,
+      },
+      contatos: {
+        guardados: n('SELECT COUNT(*) n FROM contatos'),
+        por_finalidade: contatos,
+        vencidos_retidos: n('SELECT COUNT(*) n FROM contatos WHERE expira <= ?', ref),
+        eliminados_por_prazo: expurgos,
+        leituras_por_curadores: n("SELECT COUNT(*) n FROM auditoria WHERE acao = 'contato.acesso'"),
+      },
+      contribuicoes: {
+        pendentes: n("SELECT COUNT(*) n FROM contribuicoes WHERE estado = 'pendente'"),
+        aprovadas: n("SELECT COUNT(*) n FROM contribuicoes WHERE estado = 'aprovada'"),
+        recusadas: n("SELECT COUNT(*) n FROM contribuicoes WHERE estado = 'recusada'"),
+      },
+      incidentes: {
+        comunicados: n("SELECT COUNT(*) n FROM chamados WHERE categoria = 'incidente'"),
+        em_aberto: n("SELECT COUNT(*) n FROM chamados WHERE categoria = 'incidente' AND estado != 'resolvido'"),
+      },
+      auditoria: { ...this.verificarAuditoria(), logins_falhos: n("SELECT COUNT(*) n FROM auditoria WHERE acao = 'login.falha'") },
+    };
+  }
+
   estatisticas() {
     const n = (sql, ...a) => this.db.prepare(sql).get(...a).n;
     const out = {};

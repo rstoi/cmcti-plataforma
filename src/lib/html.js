@@ -32,6 +32,7 @@ const MENU = [
   ['/skills', 'Skills'],
   ['/participar', 'Participar'],
   ['/suporte', 'Suporte'],
+  ['/lgpd', 'LGPD'],
 ];
 
 function layout({ titulo, conteudo, caminho = '/', descricao, csrf }) {
@@ -46,20 +47,26 @@ function layout({ titulo, conteudo, caminho = '/', descricao, csrf }) {
 <title>${esc(titulo)} · CMCTI Campinas — plataforma aberta</title>
 <meta name="description" content="${esc(descricao || 'Plataforma aberta do Conselho Municipal de Ciência, Tecnologia e Inovação de Campinas: reuniões, atas, PECTI, agenda e dados abertos.')}">
 <link rel="stylesheet" href="/static/estilo.css">
+<meta name="theme-color" content="#0a2342">
 <link rel="icon" href="/static/icone.svg" type="image/svg+xml">
 ${csrf ? `<meta name="csrf" content="${esc(csrf)}">` : ''}
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="barra-pmc">
+  <span>Prefeitura Municipal de Campinas · Secretaria de Desenvolvimento Econômico, Ciência, Tecnologia e Inovação</span>
+  <a href="https://portal.campinas.sp.gov.br/">Portal da Prefeitura</a>
+</div>
+<header class="topo">
+  <a class="marca" href="/"><span class="selo" aria-hidden="true">CMCTI</span><span>Conselho Municipal de Ciência, Tecnologia e Inovação<small>Campinas · plataforma aberta do ecossistema de inovação</small></span></a>
+</header>
+<div class="faixa" aria-hidden="true"><i></i><i></i><i></i></div>
+<nav class="menu" aria-label="Principal">${nav.join('')}</nav>
 <div class="aviso-publico" role="note">
   <strong>Plataforma pública e aberta.</strong> Tudo o que é publicado aqui fica disponível para qualquer pessoa, sob licença aberta.
   <strong>Não envie</strong> dados pessoais nem informações proprietárias, sigilosas ou protegidas.
   <a href="/privacidade">Saiba mais</a>
 </div>
-<header class="topo">
-  <a class="marca" href="/"><span class="selo" aria-hidden="true">CT&amp;I</span><span>CMCTI Campinas<small>plataforma aberta do ecossistema de inovação</small></span></a>
-  <nav aria-label="Principal">${nav.join('')}</nav>
-</header>
 <main id="conteudo">
 ${conteudo}
 </main>
@@ -70,7 +77,8 @@ ${conteudo}
     Código-fonte: <a href="https://github.com/rstoi/cmcti-plataforma">github.com/rstoi/cmcti-plataforma</a></p>
   </div>
   <nav aria-label="Institucional">
-    <a href="/privacidade">Privacidade e LGPD</a>
+    <a href="/lgpd">Central LGPD</a>
+    <a href="/privacidade">Aviso de privacidade</a>
     <a href="/privacidade/titular">Seus direitos (LGPD)</a>
     <a href="/termos">Termos de uso</a>
     <a href="/protocolo">Consultar protocolo</a>
