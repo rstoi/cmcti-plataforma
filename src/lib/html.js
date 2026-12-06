@@ -21,7 +21,9 @@ function h(partes, ...vals) {
 }
 
 // Muda a cada alteração do CSS, para o navegador não usar cópia antiga em cache.
-const VERSAO_CSS = require('node:crypto').createHash('sha256').update(require('node:fs').readFileSync(require('node:path').join(__dirname, '../../public/estilo.css'))).digest('hex').slice(0, 10);
+const VERSAO_CSS = (() => {
+  try { return require('node:crypto').createHash('sha256').update(require('node:fs').readFileSync(require('node:path').join(__dirname, '../../public/estilo.css'))).digest('hex').slice(0, 10); } catch { return '0'; }
+})();
 
 const MENU = [
   ['/', 'Início'],
