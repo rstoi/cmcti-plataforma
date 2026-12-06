@@ -330,7 +330,18 @@ class Repositorio {
     return !!this.db.prepare('SELECT 1 FROM sessoes_revogadas WHERE nonce = ?').get(String(nonce));
   }
 
+  // Resultado memorizado enquanto o banco não muda (qualquer escrita, inclusive adulteração direta,
+  // invalida) e por no máximo 60 s: /saude e /transparencia não viram amplificador de CPU.
   verificarAuditoria() {
+    const agoraMs = Date.now();
+    const versao = this.db.prepare('SELECT total_changes() n').get().n;
+    if (this._verif && this._verif.versao === versao && agoraMs - this._verif.t < 60e3) return { ...this._verif.v };
+    const v = this._verificarAuditoria();
+    this._verif = { t: agoraMs, versao, v };
+    return { ...v };
+  }
+
+  _verificarAuditoria() {
     let ant = '0'.repeat(64);
     const linhas = this.db.prepare('SELECT * FROM auditoria ORDER BY seq').all();
     const legado = this.legadoAuditoria();

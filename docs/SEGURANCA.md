@@ -160,7 +160,7 @@ Este documento descreve o modelo de ameaças, as defesas em cada camada, como te
 | 5 | Páginas caras (~10 ms) permitiam esgotar a CPU com poucos IPs; nada limitava o total de envios de uma rede de robôs | Microcache; teto global de envios e das filas |
 | 6 | **Regressão encontrada pelo teste no navegador:** recusar `Origin: null` quebrava todos os formulários no Chrome (efeito do `no-referrer`) | Decisão por `Sec-Fetch-Site`, com teste que reproduz o envio do Chrome |
 
-Ao fim: 82 de 82 ataques da bateria local recusados sem erro, 13 testes de segurança automatizados e a navegação completa no navegador sem falhas.
+Ao fim: 82 de 82 ataques da bateria local recusados sem erro, 69 de 69 na sonda em modo completo, 13 testes de segurança automatizados e a navegação completa no navegador com 749 de 749 verificações. A verificação da auditoria, chamada por `/saude` e `/transparencia`, passou a ser memorizada enquanto o banco não muda, para não servir de amplificador de CPU.
 
 ## Limites conhecidos (fora do alcance da aplicação)
 - **DDoS volumétrico** (gigabits de tráfego) só é contido por um serviço de borda (Cloud Armor, Cloudflare ou equivalente) na frente da VM. A configuração atual resiste a abuso na camada de aplicação, mas não a saturação do link.
