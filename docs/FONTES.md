@@ -34,3 +34,12 @@ Os arquivos oficiais das atas de 2026 traziam **CPF e nome de servidor nos metad
 - **Sebrae-SP (Programa ELI):** lançamento em 06/05/2026; 1º Encontro do ELI de Campinas com o lançamento do Plano de Recomendações em 10/12/2026 (CNPEM). O plano em si ainda não foi publicado.
 - **Imprensa:** lançamento do Plano Estratégico de CT&I 2026-2028 na SNE (01/06/2026), com 15 projetos estratégicos. Não há PDF público do plano.
 - **Regimento interno e texto da Lei nº 14.739/2013:** não localizados em fontes abertas.
+
+## WhatsApp Web (06/12/2026): grupos "Conselheiros CMCTI 2026-2028" e "GT Engajamento e Pertencimento"
+Foram listados só os **documentos** dos dois grupos. O WhatsApp Web mostra apenas o histórico a partir de 05/09/2026; o anterior fica só no celular.
+- **Publicados:** ata da 90ª reunião (enviada com o nome "ATA - 91ª Reunião CMCTI.docx") e convite oficial da abertura da CIW 2026.
+- **Só como fonte de dados:** ofício do Centro Paula Souza (CONECTA CPS 2026), que entrou na agenda. O arquivo traz telefone e foi bloqueado pelo filtro LGPD.
+- **Não publicado:** proposta preliminar do Plano de Ação do Programa ELI. A versão final sai em 10/12/2026.
+- **Indisponível:** "Apresentação - Projetos Estratégicos PECTI 2026-2028 _ ELI.pdf" (o arquivo não está mais no celular).
+- **Fora do escopo:** artigos e jornais de terceiros, documentos da Baita e o guia da Lei do Bem (link público do gov.br).
+- **Ainda ausentes:** atas da 84ª e 85ª (anteriores a 05/09/2026) e o regimento interno.
