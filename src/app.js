@@ -103,6 +103,8 @@ function criarApp(opcoes = {}) {
     const proximos = repo.listar('eventos').filter((e) => e.inicio.slice(0, 10) >= hoje).reverse().slice(0, 4);
     pagina(res, ctx, 'Início', h`
 <section class="heroi">
+  <img class="heroi-logo" src="/static/cmcti-logo.png" alt="CMCTI Campinas: Conselho Municipal de Ciência, Tecnologia e Inovação" width="132" height="132">
+  <p class="sobretitulo">PECTI 2026–2028 · Plataforma aberta</p>
   <h1>Ecossistema de inovação de Campinas, em aberto</h1>
   <p>Reuniões, atas, o Plano Estratégico de CT&amp;I (PECTI 2026-2028), a agenda e o mapa do ecossistema, com dados abertos e código livre.
   Plataforma do <strong>Conselho Municipal de Ciência, Tecnologia e Inovação de Campinas</strong> (CMCTI) para o conselho, a Prefeitura, os conselheiros e as organizações parceiras.</p>
@@ -119,6 +121,11 @@ function criarApp(opcoes = {}) {
 <section class="bloco"><h2>Últimas reuniões</h2><ul class="lista">${reunioes.map((r) => h`<li><a href="/reunioes/${r.id}">${r.titulo}</a><span class="meta">${fmtData(r.data)}${r.local ? ' · ' + r.local : ''}</span></li>`)}</ul><p><a href="/reunioes">Todas as reuniões →</a></p></section>
 <section class="bloco"><h2>Próximos eventos</h2>${proximos.length ? h`<ul class="lista">${proximos.map((e) => h`<li><a href="/agenda#${e.id}">${e.titulo}</a><span class="meta">${fmtData(e.inicio)} ${fmtHora(e.inicio)}</span></li>`)}</ul>` : h`<p>Nenhum evento futuro cadastrado. <a href="/participar?tipo=evento">Cadastre um evento do ecossistema</a>.</p>`}<p><a href="/agenda">Agenda completa →</a> · <a href="/api/v1/agenda.ics">assinar (iCal)</a></p></section>
 </div>
+<section class="bloco experience"><p class="sobretitulo">GT Engajamento e Pertencimento · Eixo I do PECTI</p><h2>Campinas CT&amp;I Experience</h2>
+<p>Projeto do GT Engajamento e Pertencimento para aproximar moradores das experiências de ciência, tecnologia e inovação da cidade. Tem cinco frentes, com entregas até junho de 2027:</p>
+<ol class="frentes"><li><strong>Agenda integrada</strong><span>cadastro colaborativo e calendário público</span></li><li><strong>Comunicação integrada</strong><span>plano e canais de comunicação</span></li><li><strong>ICTs e laboratórios</strong><span>mapeamento consultável</span></li><li><strong>Estudantes e carreiras STEM</strong><span>Meu Futuro em C&amp;T</span></li><li><strong>Rota tecnológica</strong><span>roteiros de visitação</span></li></ol>
+<p>A agenda pública do protótipo está integrada a esta plataforma, que também oferece a própria agenda em iCal para quem quiser assinar ou reaproveitar. O protótipo é experimental e não tem endosso oficial.</p>
+<div class="acoes"><a class="botao" href="/pecti#campinas-cti-experience">Ver o projeto no PECTI</a><a class="botao secundario" href="https://cmcti.baitaos.com/">Abrir o protótipo</a></div></section>
 <section class="bloco destaque"><h2>Natureza pública e aberta</h2>
 <p>Esta plataforma publica <strong>somente informação pública</strong>. Tudo o que aparece aqui (textos, dados e documentos) pode ser copiado, reutilizado e redistribuído por qualquer pessoa.
 Por isso, <strong>não é permitido</strong> enviar dados pessoais, informações proprietárias, segredos de negócio ou documentos sigilosos. Os envios passam por verificação automática e por curadoria humana.
@@ -213,7 +220,7 @@ ${d.motivo ? h`<p class="nota"><strong>Observação:</strong> ${d.motivo}</p>` :
 O método partiu da avaliação do plano 2023-2025 e seguiu com matriz SWOT, visão de futuro, objetivo de impacto, objetivo central e seis objetivos específicos. Cada objetivo virou um Grupo de Trabalho com projetos estratégicos.</p>
 <p>Desde agosto de 2026 os projetos estão sendo realinhados com o <strong>Programa ELI</strong> (Ecossistema Local de Inovação, com o Sebrae-SP), sem criar frentes paralelas.</p></section>
 ${gts.map((g) => h`<section class="bloco gt" id="${g.id}"><h2>${g.nome}</h2><p>${g.objetivo || ''}</p>
-<div class="cartoes">${projetos.filter((p) => p.gt === g.id).map((p) => h`<article class="cartao"><h3>${p.titulo}</h3><p class="selo-estado estado-${p.situacao}">${rotulo(p.situacao)}</p>${p.descricao ? h`<p>${p.descricao}</p>` : ''}${p.marcos ? h`<ul>${p.marcos.map((m) => h`<li>${m}</li>`)}</ul>` : ''}<p class="meta">Atualizado em ${fmtData(p.atualizado)} · ${p.fonte || ''}</p></article>`)}</div></section>`)}
+<div class="cartoes">${projetos.filter((p) => p.gt === g.id).map((p) => h`<article class="cartao" id="${p.id}"><h3>${p.titulo}</h3><p class="selo-estado estado-${p.situacao}">${rotulo(p.situacao)}</p>${p.descricao ? h`<p>${p.descricao}</p>` : ''}${p.marcos ? h`<ul>${p.marcos.map((m) => h`<li>${m}</li>`)}</ul>` : ''}<p class="meta">Atualizado em ${fmtData(p.atualizado)} · ${p.fonte || ''}</p></article>`)}</div></section>`)}
 <section class="bloco"><p>Para propor ou atualizar um projeto estratégico, use o modelo da skill <a href="/skills/cmcti-projeto-estrategico">cmcti-projeto-estrategico</a> e envie em <a href="/participar?tipo=correcao">Participar</a>.</p></section>`);
   });
 

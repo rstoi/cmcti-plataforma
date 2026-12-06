@@ -44,3 +44,11 @@ Foram listados só os **documentos** dos dois grupos. O WhatsApp Web mostra apen
 - **Fora do escopo:** artigos e jornais de terceiros, documentos da Baita e o guia da Lei do Bem (link público do gov.br).
 - **Ainda ausentes:** atas da 84ª e 85ª (não compartilhadas no grupo desde 12/05/2026) e o regimento interno.
 - **Atualização (06/12/2026):** consegui carregar o histórico do grupo de conselheiros até 12/05/2026 pelo WhatsApp Web. Publiquei o **PECTI 2026-2028 (documento de lançamento, 01/06/2026)**. Os estudos de 24/05/2026 foram enviados pela própria Baita, não são documentos oficiais do CMCTI e não foram publicados. As atas da 84ª e 85ª não foram compartilhadas no grupo nesse período.
+
+## Projeto Campinas CT&I Experience (Lovable), integrado em 06/12/2026
+- Protótipo do GT Engajamento e Pertencimento, publicado em `cmcti.baitaos.com` (TanStack + Lovable Cloud). Experimental e sem endosso oficial.
+- **Integrado a esta plataforma:**
+  - as cinco frentes do Eixo I, no projeto `campinas-cti-experience` em `data/projetos.json`;
+  - 31 eventos reais da agenda pública (ITAL e CIESP, conferidos nas fontes em 04/12/2026), importados pelo iCal público com `skills/cmcti-agenda importar-ics`;
+  - a identidade visual: logotipo do CMCTI, paleta azul-tinta e tipografia.
+- **Não integrado:** contas, tutor de IA, mentoria, credenciamento e dados de usuários. Esses módulos tratam dados pessoais (inclusive de menores) num backend proprietário e continuam no protótipo, sob o RIPD próprio que ainda está pendente.

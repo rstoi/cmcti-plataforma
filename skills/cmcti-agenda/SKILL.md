@@ -21,3 +21,11 @@ node skills/cmcti-agenda/scripts/agenda.js proximos --dias 30
 node skills/cmcti-agenda/scripts/agenda.js ics > agenda.ics
 ```
 Na plataforma, qualquer pessoa pode sugerir eventos em `/participar?tipo=evento` (com curadoria), e a agenda pode ser assinada em `/api/v1/agenda.ics`.
+
+## Importar uma agenda pública (iCal)
+```bash
+# simula primeiro, depois importa (valida esquema e LGPD, ignora duplicados e eventos sem URL pública)
+node skills/cmcti-agenda/scripts/agenda.js importar-ics agenda.ics --fonte "Agenda pública de <origem>" --simular
+node skills/cmcti-agenda/scripts/agenda.js importar-ics agenda.ics --fonte "Agenda pública de <origem>"
+```
+Uso típico: integrar a agenda do protótipo **Campinas CT&I Experience** (`https://cmcti.baitaos.com/api/public/agenda-ics`), revisada pelo GT Engajamento e Pertencimento.

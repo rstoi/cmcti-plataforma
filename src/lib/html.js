@@ -47,7 +47,9 @@ function layout({ titulo, conteudo, caminho = '/', descricao, csrf }) {
 <title>${esc(titulo)} · CMCTI Campinas — plataforma aberta</title>
 <meta name="description" content="${esc(descricao || 'Plataforma aberta do Conselho Municipal de Ciência, Tecnologia e Inovação de Campinas: reuniões, atas, PECTI, agenda e dados abertos.')}">
 <link rel="stylesheet" href="/static/estilo.css">
-<meta name="theme-color" content="#0a2342">
+<meta name="theme-color" content="#13244f">
+<meta property="og:image" content="/static/cmcti-logo.png">
+<link rel="apple-touch-icon" href="/static/cmcti-logo.png">
 <link rel="icon" href="/static/icone.svg" type="image/svg+xml">
 ${csrf ? `<meta name="csrf" content="${esc(csrf)}">` : ''}
 </head>
@@ -58,7 +60,7 @@ ${csrf ? `<meta name="csrf" content="${esc(csrf)}">` : ''}
   <a href="https://portal.campinas.sp.gov.br/">Portal da Prefeitura</a>
 </div>
 <header class="topo">
-  <a class="marca" href="/"><span class="selo" aria-hidden="true">CMCTI</span><span>Conselho Municipal de Ciência, Tecnologia e Inovação<small>Campinas · plataforma aberta do ecossistema de inovação</small></span></a>
+  <a class="marca" href="/"><img class="selo" src="/static/cmcti-marca.png" alt="CMCTI" width="120" height="34"><span>Conselho Municipal de Ciência, Tecnologia e Inovação<small>Campinas · plataforma aberta do ecossistema de inovação</small></span></a>
 </header>
 <div class="faixa" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav class="menu" aria-label="Principal">${nav.join('')}</nav>

@@ -5,3 +5,6 @@
 - **Código** (`src/`, `scripts/`, `skills/*/scripts/`, `deploy/`, `test/`): licença MIT (arquivo `LICENSE`).
 
 A reutilização não pode ser usada para reidentificar pessoas ou traçar perfis de pessoas físicas (LGPD).
+
+## Marcas e símbolos
+O logotipo do CMCTI e as referências visuais à Prefeitura Municipal de Campinas pertencem aos seus titulares. Ficam **fora** da licença CC BY 4.0 e são usados aqui só para identificar o conselho. Para reutilizá-los, peça autorização ao CMCTI ou à PMC.

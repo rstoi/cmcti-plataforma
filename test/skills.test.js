@@ -80,3 +80,26 @@ test('skill LGPD: verifica texto pela entrada padrão', () => {
   assert.equal(ruim.status, 1);
   assert.doesNotMatch(ruim.stdout, /529\.982/);
 });
+
+test('agenda: importar-ics valida, converte fuso e não duplica', () => {
+  const fs = require('node:fs'); const os = require('node:os'); const path = require('node:path'); const { execFileSync } = require('node:child_process');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cmcti-ics-'));
+  const raiz = path.resolve(__dirname, '..');
+  fs.cpSync(path.join(raiz, 'src'), path.join(dir, 'src'), { recursive: true });
+  fs.cpSync(path.join(raiz, 'skills'), path.join(dir, 'skills'), { recursive: true });
+  fs.mkdirSync(path.join(dir, 'data'));
+  fs.writeFileSync(path.join(dir, 'data', 'eventos.json'), '[]\n');
+  fs.writeFileSync(path.join(dir, 'package.json'), fs.readFileSync(path.join(raiz, 'package.json')));
+  const ics = path.join(dir, 'a.ics');
+  fs.writeFileSync(ics, ['BEGIN:VCALENDAR', 'BEGIN:VEVENT', 'DTSTART:20270128T113000Z', 'SUMMARY:Curso de teste\, parte 1', 'URL:https://exemplo.org/e', 'END:VEVENT',
+    'BEGIN:VEVENT', 'DTSTART;VALUE=DATE:20270310', 'SUMMARY:Seminário aberto', 'URL:https://exemplo.org/s', 'END:VEVENT',
+    'BEGIN:VEVENT', 'DTSTART;VALUE=DATE:20270311', 'SUMMARY:Sem URL', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n'));
+  const run = () => execFileSync(process.execPath, [path.join(dir, 'skills/cmcti-agenda/scripts/agenda.js'), 'importar-ics', ics, '--fonte', 'teste'], { encoding: 'utf8' });
+  assert.match(run(), /2 evento/);
+  assert.match(run(), /0 evento/);
+  const ev = JSON.parse(fs.readFileSync(path.join(dir, 'data', 'eventos.json'), 'utf8'));
+  assert.equal(ev[0].inicio, '2027-01-28T08:30-03:00');
+  assert.equal(ev[0].titulo, 'Curso de teste, parte 1');
+  assert.equal(ev[0].categoria, 'capacitacao');
+  assert.equal(ev[1].inicio, '2027-03-10');
+});
