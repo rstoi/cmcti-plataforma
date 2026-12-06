@@ -161,6 +161,8 @@ Este documento descreve o modelo de ameaças, as defesas em cada camada, como te
 | 4 | Limitador zerava tudo ao passar de 50 mil chaves (bastava inundar com IPs para liberar a força bruta); IPv6 permitia trocar de IP à vontade | Descarte gradual; agrupamento por /64 |
 | 5 | Páginas caras (~10 ms) permitiam esgotar a CPU com poucos IPs; nada limitava o total de envios de uma rede de robôs | Microcache; teto global de envios e das filas |
 | 6 | **Regressão encontrada pelo teste no navegador:** recusar `Origin: null` quebrava todos os formulários no Chrome (efeito do `no-referrer`) | Decisão por `Sec-Fetch-Site`, com teste que reproduz o envio do Chrome |
+| 7 (produção) | Rastreador a 17 req/s recebia 429 do nginx no meio da varredura (folga pequena para redes compartilhadas); nginx 1.18 sem correção do HTTP/2 Rapid Reset | Páginas a 20 req/s (rajada 80), estáticos em zona própria; `http2_max_concurrent_streams 64` |
+| 8 (produção) | Nenhum | Sonda em modo seguro 66/66 duas vezes seguidas; navegação completa 710/710 |
 
 Ao fim: 82 de 82 ataques da bateria local recusados sem erro, 69 de 69 na sonda em modo completo, 13 testes de segurança automatizados e a navegação completa no navegador com 749 de 749 verificações. A verificação da auditoria, chamada por `/saude` e `/transparencia`, passou a ser memorizada enquanto o banco não muda, para não servir de amplificador de CPU.
 
