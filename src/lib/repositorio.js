@@ -78,6 +78,7 @@ class Repositorio {
   }
 
   obter(colecao, id) {
+    if (id == null || id === '') return null; // node:sqlite (Node 24) recusa undefined como parâmetro
     const r = this.db.prepare('SELECT dados FROM registros WHERE colecao = ? AND id = ?').get(colecao, id);
     return r ? JSON.parse(r.dados) : null;
   }
