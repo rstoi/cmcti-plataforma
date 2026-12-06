@@ -42,5 +42,5 @@ Foram listados só os **documentos** dos dois grupos. O WhatsApp Web mostra apen
 - **Não publicado:** proposta preliminar do Plano de Ação do Programa ELI. A versão final sai em 10/12/2026.
 - **Indisponível:** "Apresentação - Projetos Estratégicos PECTI 2026-2028 _ ELI.pdf" (o arquivo não está mais no celular).
 - **Fora do escopo:** artigos e jornais de terceiros, documentos da Baita e o guia da Lei do Bem (link público do gov.br).
-- **Ainda ausentes:** atas da 84ª e 85ª (anteriores a 05/09/2026) e o regimento interno.
+- **Ainda ausentes:** atas da 84ª e 85ª (não compartilhadas no grupo desde 12/05/2026) e o regimento interno.
 - **Atualização (06/12/2026):** consegui carregar o histórico do grupo de conselheiros até 12/05/2026 pelo WhatsApp Web. Publiquei o **PECTI 2026-2028 (documento de lançamento, 01/06/2026)**. Os estudos de 24/05/2026 foram enviados pela própria Baita, não são documentos oficiais do CMCTI e não foram publicados. As atas da 84ª e 85ª não foram compartilhadas no grupo nesse período.

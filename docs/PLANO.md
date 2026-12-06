@@ -38,7 +38,7 @@ Cada fase só termina quando seus **critérios de aceite** passam. A verificaç�
 
 ## Fase 6: Operação assistida e evolução (em andamento)
 - Designar curadores (secretaria executiva e GTs) e o encarregado de dados; atualizar o aviso de privacidade.
-- Completar o acervo: atas 84ª, 85ª e 90ª; PECTI 2026-2028 final; regimento interno; textos das Leis nº 14.739/2013, 16.420/2023 e 16.165/2021 (pedido à secretaria executiva ou via LAI).
+- Completar o acervo: atas 84ª e 85ª; Plano de Recomendações final do Programa ELI (10/12/2026); regimento interno; textos das Leis nº 14.739/2013, 16.420/2023 e 16.165/2021 (pedido à secretaria executiva ou via LAI).
 - Agenda: convidar ICTs, universidades e hubs a cadastrar eventos (meta do GT Engajamento: MVP em jan/2027).
 - Indicadores do PECTI: painel de acompanhamento dos projetos por GT, a partir de `data/projetos.json`.
 - **Aceite contínuo:** CI verde; relatório mensal (`skills/cmcti-relatorio`); SLA de suporte e de titulares (`skills/cmcti-suporte`).
