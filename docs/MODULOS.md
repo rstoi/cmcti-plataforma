@@ -16,7 +16,8 @@ Plataforma aberta do CMCTI Campinas: código MIT, dados CC BY 4.0, sem contas de
 | Ecossistema | `/ecossistema` | Instituições do ecossistema e composição do conselho por segmento. |
 | Dados abertos | `/dados` | Todas as coleções em JSON e CSV, com JSON Schema e Data Package. |
 | Skills | `/skills` | Biblioteca aberta de skills (pauta, ata, deliberações, agenda, acervo, LGPD, fontes, relatórios, operação). |
-| Squad de agentes | `/agentes` | Agentes de IA que assessoram o conselho, montados sobre as skills: guardiões, agentes organizacionais, assistentes por papel e camada pública, com nível de autonomia, responsável humano e vedações. Registro em `/api/v1/agentes.json`; proposta em `docs/SQUAD-AGENTES.md`. |
+| Squad de agentes | `/agentes` | Agentes de IA que assessoram o conselho, montados sobre as skills: guardiões, agentes organizacionais, assistentes por papel e camada pública (26 agentes ativos), com nível de autonomia, responsável humano e vedações. Registro em `/api/v1/agentes.json`; proposta em `docs/SQUAD-AGENTES.md`. |
+| Perguntar | `/perguntar` | Assistente do cidadão: responde perguntas só com os dados abertos, sempre com link da fonte. Recusa perguntas com dados pessoais e não guarda a pergunta. |
 | Participar | `/participar` | Envio de eventos, instituições, links de documentos, propostas e correções, com curadoria. |
 | Suporte | `/suporte` | Chamados de suporte e incidentes, com protocolo. |
 | Central LGPD | `/lgpd` | Declarações, atendimento ao titular, checklist automático, relatório e auditoria encadeada. |

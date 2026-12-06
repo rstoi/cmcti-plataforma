@@ -1,0 +1,69 @@
+{
+  "casos": [
+    {
+      "id": "briefing-91",
+      "descricao": "Briefing com pauta, histórico com links, ata a aprovar e encaminhamentos",
+      "args": [
+        "skills/cmcti-briefing/scripts/briefing.js",
+        "--numero",
+        "91",
+        "--data",
+        "2026-12-01"
+      ],
+      "contem": [
+        "Pauta e contexto",
+        "Leia antes: /documentos/ata-090",
+        "i090-sandbox",
+        "Encaminhamentos em aberto",
+        "A posição em cada item é da sua instituição"
+      ]
+    },
+    {
+      "id": "instituicao",
+      "descricao": "Pendências que citam a instituição (por sigla, sem pessoas)",
+      "args": [
+        "skills/cmcti-briefing/scripts/briefing.js",
+        "--numero",
+        "91",
+        "--data",
+        "2026-12-01",
+        "--instituicao",
+        "SMDETI"
+      ],
+      "contem": [
+        "Pendências que citam SMDETI",
+        "e-acervo-atas"
+      ]
+    },
+    {
+      "id": "presidencia-futura",
+      "descricao": "Briefing da Presidência para reunião ainda não registrada",
+      "args": [
+        "skills/cmcti-briefing/scripts/briefing.js",
+        "--numero",
+        "92",
+        "--papel",
+        "presidencia"
+      ],
+      "contem": [
+        "Briefing da Presidência",
+        "itens fixos",
+        "quórum",
+        "a confirmar",
+        "ata da 91ª reunião não está no acervo"
+      ]
+    },
+    {
+      "id": "instituicao-inexistente",
+      "descricao": "Instituição fora do mapa é recusada",
+      "args": [
+        "skills/cmcti-briefing/scripts/briefing.js",
+        "--numero",
+        "91",
+        "--instituicao",
+        "Empresa Fantasma"
+      ],
+      "status": "erro"
+    }
+  ]
+}

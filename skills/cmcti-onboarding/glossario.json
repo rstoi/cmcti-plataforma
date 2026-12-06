@@ -1,0 +1,18 @@
+[
+  { "termo": "CMCTI", "definicao": "Conselho Municipal de Ciência, Tecnologia e Inovação de Campinas, órgão consultivo do Poder Executivo municipal.", "link": "/sobre" },
+  { "termo": "Plenário", "definicao": "Reunião dos conselheiros, onde as matérias são deliberadas e as atas aprovadas." },
+  { "termo": "Diretoria Executiva", "definicao": "Presidência, Vice-Presidência e 1ª e 2ª Secretarias do conselho.", "link": "/deliberacoes#d083-diretoria" },
+  { "termo": "Secretaria Executiva", "definicao": "Equipe da Prefeitura (SMDETI) que apoia o conselho: convocações, atas, documentos e prazos." },
+  { "termo": "SMDETI", "definicao": "Secretaria Municipal de Desenvolvimento Econômico, Tecnologia e Inovação da Prefeitura de Campinas.", "link": "/ecossistema#pmc-smdeti" },
+  { "termo": "PECTI", "definicao": "Plano Estratégico de Ciência, Tecnologia e Inovação de Campinas; o atual cobre 2026-2028, com 6 eixos e projetos estratégicos.", "link": "/pecti" },
+  { "termo": "PBCTI", "definicao": "Plano bienal de CT&I anterior (2023-2025), avaliado no workshop do plano bienal em 2026.", "link": "/documentos/pbcti-2023-2025-plano" },
+  { "termo": "GT", "definicao": "Grupo de Trabalho do conselho; há um GT por eixo do PECTI 2026-2028.", "link": "/pecti" },
+  { "termo": "Encaminhamento", "definicao": "Tarefa acordada em reunião, com responsável institucional e, quando houver, prazo.", "link": "/deliberacoes" },
+  { "termo": "Programa ELI", "definicao": "Ecossistema Local de Inovação, programa do Sebrae-SP com a Prefeitura; seu Plano de Ação se alinha ao PECTI.", "link": "/pecti#programa-eli" },
+  { "termo": "CIW", "definicao": "Campinas Innovation Week, semana de eventos do ecossistema de inovação da cidade.", "link": "/agenda?categoria=ciw" },
+  { "termo": "Sandbox Regulatório", "definicao": "Ambiente regulatório experimental previsto na Lei nº 16.165/2021 para testar soluções inovadoras na cidade.", "link": "/pecti#sandbox-regulatorio" },
+  { "termo": "Fundo Municipal de Inovação", "definicao": "Fundo instituído pela Lei nº 16.165/2021 para financiar a inovação no município.", "link": "/pecti#fundo-municipal-inovacao" },
+  { "termo": "ICT", "definicao": "Instituição Científica, Tecnológica e de Inovação, como universidades e centros de pesquisa.", "link": "/ecossistema?tipo=ict" },
+  { "termo": "LGPD", "definicao": "Lei Geral de Proteção de Dados (Lei nº 13.709/2018); a plataforma publica só informação institucional.", "link": "/lgpd" },
+  { "termo": "Squad de agentes", "definicao": "Agentes de IA que assessoram o conselho a partir de skills abertas, sempre com responsável humano.", "link": "/agentes" }
+]

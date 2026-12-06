@@ -1,0 +1,42 @@
+{
+  "observacao": "Correspondências entre os projetos do PECTI 2026-2028 e o Plano de Ação preliminar do Programa ELI (documento eli-plano-de-acao, 02/10/2026), lidas no texto do plano. 'explicita' = o plano cita o tema ou o PECTI; 'tematica' = mesma frente de trabalho, sem citação direta. Revisar quando sair o plano final (10/12/2026).",
+  "eli_documento": "eli-plano-de-acao",
+  "eli_vertentes": {
+    "O1": "Ambientes de Inovação — rede integrada e madura de ambientes de inovação",
+    "O2": "Programas e Ações — geração contínua de novos negócios e protagonismo empresarial",
+    "O3": "ICTIs — conectar a pesquisa aplicada às dores tecnológicas de setores prioritários",
+    "O4": "Políticas Públicas — acesso aos incentivos públicos e aos mecanismos municipais de fomento",
+    "O5": "Capital — maturidade e atração de capital (fomento público e investimento privado)",
+    "O6": "Governança — governança integrada e gestão por indicadores"
+  },
+  "correspondencias": [
+    { "projeto": "campinas-cti-experience", "acoes_eli": ["1 Encontros Agenda Ecossistema", "11 Monitoramento de Eventos"], "krs": ["KR 1.1", "KR 2.5"], "grau": "tematica", "nota": "Agenda integrada do ecossistema e registro de público dos eventos." },
+    { "projeto": "hackathon", "acoes_eli": ["7 Ideathon", "8 Encaminhamento Pós-Ideação"], "krs": ["KR 2.1", "KR 2.2"], "grau": "explicita", "nota": "O plano prevê levar finalistas de hackathons e ideathons à pré-incubação ou a editais de fomento." },
+    { "projeto": "fundo-municipal-inovacao", "acoes_eli": ["14 Fomento a Parcerias e Projetos Cooperativos", "15 Circuito sobre Incentivos Fiscais e Municipais", "16 Fluxo de Monitoramento de Incentivos", "17 Plano do Programa de Fomento Setorial"], "krs": ["KR 4.1", "KR 4.2", "KR 4.3"], "grau": "explicita", "nota": "Vertente de Políticas Públicas: acesso aos mecanismos municipais de fomento à inovação." },
+    { "projeto": "plataforma-integrada-inteligencia-conexao", "acoes_eli": ["20 Inteligência de Capital", "21 Integração de Indicadores"], "krs": ["KR 5.3", "KR 6.1"], "grau": "explicita", "nota": "A ação 20 prevê integrar dados de captação à Plataforma de Inteligência prevista no PECTI." },
+    { "projeto": "rede-neural-ecossistema", "acoes_eli": ["21 Integração de Indicadores", "5 Monitoramento do Fluxo e Encaminhamento de Empresas"], "krs": ["KR 6.1", "KR 1.5"], "grau": "tematica", "nota": "Gestão integrada do ecossistema por indicadores (Plataforma de Gestão à Vista)." },
+    { "projeto": "campinas-deeptech-global", "acoes_eli": ["4 Trilha Empreendedora Unificada", "18 Masterclasses sobre Investimento Privado", "19 Rodadas de Investimento"], "krs": ["KR 1.4", "KR 5.1", "KR 5.2"], "grau": "tematica", "nota": "Jornada empreendedora e acesso a capital para negócios inovadores." },
+    { "projeto": "hub-patio-ferroviario", "acoes_eli": ["3 Proposta de Incentivos para os Parques Tecnológicos"], "krs": ["KR 1.3", "KR 4.1"], "grau": "tematica", "nota": "Ocupação e atração de empresas para ambientes de inovação." },
+    { "projeto": "distrito-inovacao", "acoes_eli": ["3 Proposta de Incentivos para os Parques Tecnológicos"], "krs": ["KR 1.3"], "grau": "tematica", "nota": "Incentivos e contrapartidas para ambientes de inovação." },
+    { "projeto": "internacionalizacao-eventos", "acoes_eli": ["22 Circuito de Benchmarking de Ecossistemas"], "krs": ["KR 6.2"], "grau": "tematica", "nota": "Missões e trocas com ecossistemas de referência nacionais e internacionais." },
+    { "projeto": "residencia-tecnologica", "acoes_eli": ["13 Rodadas Universitárias de Desafios Setoriais", "14 Fomento a Parcerias e Projetos Cooperativos"], "krs": ["KR 3.2", "KR 3.3"], "grau": "tematica", "nota": "Aproximação entre ICTIs e empresas a partir de desafios reais." },
+    { "projeto": "programa-eli", "acoes_eli": ["1 a 23 (todas)"], "krs": ["KR 1.1 a KR 6.3"], "grau": "explicita", "nota": "O próprio Programa ELI, acompanhado pelo CMCTI." }
+  ],
+  "eli_passa_pelo_cmcti": [
+    { "acao": "3 Proposta de Incentivos para os Parques Tecnológicos", "o_que": "Validação formal junto ao CMCTI antes da tramitação institucional." },
+    { "acao": "17 Plano do Programa de Fomento Setorial (KR 4.3)", "o_que": "Submeter ao CMCTI e à Prefeitura um plano de programa público de apoio à captação de fomento." }
+  ],
+  "politicas_municipais": [
+    { "documento": "lei-16165-2021", "projetos": ["fundo-municipal-inovacao", "sandbox-regulatorio"], "nota": "Institui o Fundo Municipal de Inovação e prevê o Sandbox Regulatório." },
+    { "documento": "decreto-22946-2023", "projetos": ["fundo-municipal-inovacao", "sandbox-regulatorio"], "nota": "Conselho Gestor do Fundo e Comitê Gestor do Sandbox." }
+  ],
+  "fomento_portais": [
+    { "nome": "FAPESP — chamadas de propostas", "url": "https://fapesp.br/chamadas", "gts": ["talentos-futuro", "empreendedorismo-deeptech", "integracao-rede"] },
+    { "nome": "FAPESP — PIPE (Pesquisa Inovativa em Pequenas Empresas)", "url": "https://fapesp.br/pipe", "gts": ["empreendedorismo-deeptech"] },
+    { "nome": "Finep — chamadas públicas", "url": "https://www.finep.gov.br/chamadas-publicas", "gts": ["empreendedorismo-deeptech", "visibilidade-global", "governanca-eficaz"] },
+    { "nome": "EMBRAPII", "url": "https://embrapii.org.br/", "gts": ["integracao-rede", "empreendedorismo-deeptech"] },
+    { "nome": "CNPq", "url": "https://www.gov.br/cnpq/", "gts": ["talentos-futuro", "integracao-rede"] },
+    { "nome": "MCTI", "url": "https://www.gov.br/mcti/", "gts": ["visibilidade-global", "governanca-eficaz"] }
+  ],
+  "editais": []
+}

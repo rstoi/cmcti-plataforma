@@ -1,0 +1,93 @@
+{
+  "casos": [
+    {
+      "id": "regra-confirmada",
+      "descricao": "Regra confirmada sai com fonte",
+      "args": [
+        "skills/cmcti-normas/scripts/normas.js",
+        "consultar",
+        "mandato"
+      ],
+      "contem": [
+        "Mandato de 2 anos",
+        "/deliberacoes#d083-posse",
+        "não é parecer jurídico"
+      ]
+    },
+    {
+      "id": "quorum-a-confirmar",
+      "descricao": "Quórum não é inventado: sai como A CONFIRMAR",
+      "args": [
+        "skills/cmcti-normas/scripts/normas.js",
+        "consultar",
+        "quorum"
+      ],
+      "contem": [
+        "A CONFIRMAR",
+        "Regimento interno"
+      ],
+      "nao_contem": [
+        "maioria absoluta",
+        "metade mais um"
+      ]
+    },
+    {
+      "id": "tema-desconhecido",
+      "descricao": "Tema sem regra cadastrada não é presumido",
+      "args": [
+        "skills/cmcti-normas/scripts/normas.js",
+        "consultar",
+        "orcamento"
+      ],
+      "status": "erro",
+      "contem": [
+        "Não presuma"
+      ]
+    },
+    {
+      "id": "marco-legal",
+      "descricao": "Marco legal lista leis, decreto e portaria com link",
+      "args": [
+        "skills/cmcti-normas/scripts/normas.js",
+        "marco-legal"
+      ],
+      "contem": [
+        "14.739/2013",
+        "16.420/2023",
+        "16.165/2021",
+        "22.946/2023",
+        "106075/2026"
+      ]
+    },
+    {
+      "id": "convocacao-curta",
+      "descricao": "Convocação mais curta que a prática observada gera alerta, sem afirmar regra",
+      "args": [
+        "skills/cmcti-normas/scripts/normas.js",
+        "checar-convocacao",
+        "--reuniao-em",
+        "2027-02-26",
+        "--convite-em",
+        "2027-02-24"
+      ],
+      "contem": [
+        "2 dia\\(s\\)",
+        "a confirmar",
+        "menor que a prática"
+      ]
+    },
+    {
+      "id": "convocacao-invertida",
+      "descricao": "Convocação depois da reunião é erro",
+      "args": [
+        "skills/cmcti-normas/scripts/normas.js",
+        "checar-convocacao",
+        "--reuniao-em",
+        "2027-02-26",
+        "--convite-em",
+        "2027-03-01"
+      ],
+      "status": "erro"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 Proposta de um conjunto de agentes de IA para assessorar o funcionamento do Conselho Municipal de Ciência, Tecnologia e Inovação de Campinas (CMCTI). Cada agente é implementado como **skill aberta** (pasta `skills/<nome>/` com `SKILL.md`, scripts e casos de avaliação). Assim, qualquer modelo ou ferramenta compatível pode usá-lo, e o conselho pode melhorá-lo por pull request, como faz com os dados.
 
-> Status: proposta para discussão no GT Governança Eficaz. A fase 1 está implantada (versão 1.5.0): registro do squad em `skills/squad.json`, página pública `/agentes`, verificador de fontes (`cmcti-fontes`) e as 13 skills com casos de avaliação e histórico.
+> Status: **squad completo implantado** (plataforma 1.6.0, registro 2.0.0). Os 26 agentes estão ativos. O squad tem 20 skills com casos de avaliação, guardiões que revisam toda entrega, pacotes de instruções por papel e o assistente do cidadão em `/perguntar`. Continua sendo uma proposta para o GT Governança Eficaz levar ao Plenário (seção 9): o conselho decide se adota e como.
 
 ## 1. Princípios
 
@@ -70,16 +70,16 @@ Proposta de um conjunto de agentes de IA para assessorar o funcionamento do Cons
 |---|---|---|---|
 | **Guardião LGPD** | `cmcti-lgpd-verificador` | Bloqueia CPF, RG, contatos pessoais, metadados e nomes fora da função pública em toda saída publicável | existe |
 | **Verificador de fontes** | `cmcti-fontes` | Confere reuniões, datas, atos e registros citados contra os dados abertos, marca números sem fonte e reprova divergências | existe |
-| **Auditor** | parte de `cmcti-operacao` | Registra atos dos agentes de nível 2 e 3 na trilha selada e verifica a integridade | existe (parcial) |
+| **Auditor** | parte de `cmcti-operacao` | Verifica a integridade da trilha selada de auditoria, onde ficam registrados os atos de curadoria | existe |
 | **Sentinela de segurança** | `cmcti-operacao` + `npm run sondar` | Sonda periódica, saúde, atualização de dependências | existe |
 
 ## 5. Agentes organizacionais
 
 Cada ficha traz missão, skills, entradas, saídas, quem decide e o que fica vedado.
 
-### 5.1 Coordenador do squad (`agente-secretario`)
+### 5.1 Coordenador do squad (`coordenador`)
 - **Missão:** orquestrar o ciclo de cada reunião e distribuir pedidos para o agente certo.
-- **Skills:** `cmcti-relatorio`, `cmcti-deliberacoes`, mais uma skill nova de orquestração (`cmcti-ciclo-reuniao`).
+- **Skills:** `cmcti-ciclo-reuniao` (cronograma e situação do ciclo), `cmcti-relatorio`, `cmcti-deliberacoes` e `cmcti-assistente` (pacotes dos agentes).
 - **Saídas:** cronograma do ciclo (seção 7), lembretes de prazos para a Secretaria Executiva, painel de pendências.
 - **Decide:** Secretaria Executiva.
 - **Vedado:** convocar ou enviar mensagens sem aprovação.
@@ -112,7 +112,7 @@ Cada ficha traz missão, skills, entradas, saídas, quem decide e o que fica ved
 - **Função:** agenda central (MVP do GT Engajamento e Pertencimento), importação de agendas públicas, mapa de instituições e composição por segmento, sugestão de conexões *entre instituições* (não entre pessoas).
 - **Decide:** curadoria.
 
-### 5.7 Comunicação (`cmcti-comunicacao`, nova)
+### 5.7 Comunicação (`cmcti-comunicacao`)
 - **Função:** transformar deliberações e marcos em textos públicos: nota pós-reunião, boletim da agenda, resumo em linguagem simples e versão acessível. Apoia o GT Visibilidade Global com versões em inglês.
 - **Decide:** Presidência (comunicação institucional) e assessoria da PMC.
 - **Vedado:** publicar em redes sociais, falar em nome do conselho sem aprovação, usar imagem de pessoas.
@@ -122,14 +122,14 @@ Cada ficha traz missão, skills, entradas, saídas, quem decide e o que fica ved
 - **Função:** relatório de situação, cumprimento de encaminhamentos, ritmo das reuniões, avanço do PECTI e cobertura do acervo. Gera insumo para o relatório anual.
 - **Decide:** Diretoria Executiva.
 
-### 5.9 Normas e regimento (`cmcti-normas`, nova)
+### 5.9 Normas e regimento (`cmcti-normas`)
 - **Função:** consultar o marco legal (Leis nº 14.739/2013, 16.165/2021 e 16.420/2023, Decreto nº 22.946/2023, regimento interno) para quórum, prazos de convocação, mandatos, suplência e competências. Aponta riscos de forma, sem dar parecer jurídico.
 - **Decide:** Presidência e Secretaria Executiva; dúvidas jurídicas vão à Procuradoria do Município.
-- **Depende de:** regimento interno, já pedido à Secretaria Executiva.
+- **Depende de:** regimento interno, já pedido à Secretaria Executiva. Até ele chegar, quórum, votação, suplência e prazo de convocação saem como "a confirmar". As regras confirmadas têm fonte em `skills/cmcti-normas/parametros.json`.
 
-### 5.10 Articulação com a PMC e o Programa ELI (`cmcti-articulacao`, nova)
+### 5.10 Articulação com a PMC e o Programa ELI (`cmcti-articulacao`)
 - **Função:** mapear a aderência de cada projeto do PECTI às políticas municipais, ao Plano Diretor Estratégico e às recomendações do Programa ELI. Também acompanha editais e chamadas públicas de fomento (FAPESP, Finep, MCTI) relevantes para os GTs.
-- **Saídas:** matriz de alinhamento e boletim de oportunidades, sempre com link da fonte.
+- **Saídas:** matriz de alinhamento (11 dos 17 projetos têm correspondência no plano preliminar do ELI), entregas do ELI que passam pelo CMCTI e boletim de fomento com portais oficiais. Edital só entra cadastrado com fonte.
 - **Decide:** Diretoria Executiva.
 
 ### 5.11 Suporte e atendimento
@@ -156,14 +156,16 @@ Rodam **no ambiente de quem usa** (Claude, outro assistente, ou localmente) e ca
 | **Presidência** | Presidente e Vice | Briefing antes da reunião (pauta, pendências, riscos de quórum), roteiro de condução, rascunho de falas institucionais, acompanhamento do PECTI | pauta-convite, deliberacoes, relatorio, normas, comunicacao |
 | **Secretaria Executiva** | Equipe da SMDETI | Ciclo completo da reunião, atas, acervo, prazos, respostas a pedidos e ofícios | ciclo-reuniao, ata, acervo, deliberacoes, suporte, normas |
 | **Coordenação de GT** | Coordenadores | Plano de trabalho, pauta do GT, status dos projetos, relatório ao Plenário, mapa de parceiros possíveis | projeto-estrategico, agenda, ecossistema, articulacao |
-| **Conselheiro** | Titulares e suplentes | Resumo do que vai ser deliberado e do histórico do tema, pendências da sua instituição, preparo da posição institucional (o agente organiza argumentos; a posição é da instituição) | `cmcti-briefing` (nova), deliberacoes, fontes |
-| **Novo conselheiro** | Quem toma posse | Onboarding: o que é o CMCTI, marco legal, GTs, PECTI, como funcionam as reuniões, glossário, as 5 últimas atas resumidas | `cmcti-onboarding` (nova), normas, acervo |
+| **Conselheiro** | Titulares e suplentes | Resumo do que vai ser deliberado e do histórico do tema, pendências da sua instituição, preparo da posição institucional (o agente organiza argumentos; a posição é da instituição) | `cmcti-briefing`, deliberacoes, fontes |
+| **Novo conselheiro** | Quem toma posse | Onboarding: o que é o CMCTI, marco legal, GTs, PECTI, como funcionam as reuniões, glossário, as 5 últimas atas resumidas | `cmcti-onboarding`, normas |
 | **Representante do ecossistema** | ICTs, empresas, hubs | Como participar, como sugerir evento ou instituição, onde a instituição se encaixa no PECTI | ecossistema, agenda, suporte |
 | **Curador** | Curadores | Fila pré-triada com motivos, checklist LGPD, incorporação ao repositório | curadoria, lgpd-verificador |
 | **Encarregado LGPD** | Encarregado | Pedidos de titulares, registro de incidentes, revisão de RIPD | suporte, lgpd-verificador |
 | **Operação** | Responsável técnico | Deploy, backup, sonda, migração | operacao |
 
-**Assistente do cidadão (camada pública):** responde no site só com base na API aberta (`/api/v1`) e no acervo, sempre com links. Não recebe dados pessoais e encaminha pedidos para `/participar` ou `/suporte`. A pergunta não é guardada; só contamos, sem identificação, quantas perguntas o assistente respondeu.
+Cada assistente é ativado com `node skills/cmcti-assistente/scripts/assistente.js pacote --agente <id>`. O comando gera as instruções do papel a partir do registro: missão, limites, skills com comandos e guardiões. Elas servem para carregar num assistente de IA compatível ou para uma pessoa seguir sem IA.
+
+**Assistente do cidadão (camada pública, `/perguntar`):** responde no site só com o que está nos dados abertos, sempre com links. Não usa serviço externo de IA. Sem fonte, ele não responde. Perguntas com dados pessoais são recusadas e não aparecem de volta na página. Perguntas sobre quórum, votação e suplência levam ao regimento, que ainda não foi publicado. Nem o servidor nem o nginx guardam a pergunta, porque os logs registram só o caminho; existe apenas uma contagem anônima em memória.
 
 ## 7. Ciclo da reunião com o squad
 
@@ -223,9 +225,18 @@ skills/
 | Fase | Entrega | Esforço |
 |---|---|---|
 | 1. Consolidar ✓ | Registro do squad, avaliações e histórico nas 13 skills, `cmcti-fontes` e a página `/agentes` | concluída em 06/12/2026 (v1.5.0) |
-| 2. Ciclo da reunião | `cmcti-ciclo-reuniao`, `cmcti-normas` (após receber o regimento) e `cmcti-comunicacao`; piloto numa reunião ordinária | 3–4 semanas |
-| 3. Assistentes individuais | Pacotes por papel (Presidência, Secretaria, Coordenação de GT, Conselheiro, Onboarding) e `cmcti-briefing` | 3 semanas |
-| 4. Camada pública e articulação | Assistente do cidadão no site e `cmcti-articulacao` (matriz PECTI × PMC × ELI, boletim de fomento) | 4 semanas |
+| 2. Ciclo da reunião ✓ | `cmcti-ciclo-reuniao`, `cmcti-normas` (regras confirmadas com fonte; o resto "a confirmar" até o regimento) e `cmcti-comunicacao` | concluída em 06/12/2026 (v1.6.0); falta o piloto numa reunião ordinária |
+| 3. Assistentes individuais ✓ | `cmcti-assistente` (pacotes dos 26 agentes), `cmcti-briefing` e `cmcti-onboarding` | concluída em 06/12/2026 (v1.6.0) |
+| 4. Camada pública e articulação ✓ | Assistente do cidadão em `/perguntar` e `cmcti-articulacao` (matriz PECTI × ELI × políticas, entregas que passam pelo CMCTI, boletim de fomento) | concluída em 06/12/2026 (v1.6.0) |
 | 5. Avaliação | Relatório ao Plenário, Carta de Uso de IA revisada, decisão de continuidade | após 2 ciclos de reunião |
+
+## 11. Como conferir que o squad funciona
+
+- `npm run avaliar` roda os casos de avaliação de todas as skills numa cópia isolada do repositório. Hoje são 20 skills e cerca de 70 casos. Os casos conferem o conteúdo (fontes, links, datas) e a atuação: o agente recusa, bloqueia ou se recusa a inventar quando deve.
+- `npm test` confere:
+  - a coerência do registro (todo agente ativo, com responsável humano e skills existentes);
+  - os guardiões (dado pessoal e referência falsa bloqueiam a entrega);
+  - o assistente do cidadão (resposta com fonte, recusa de dados pessoais, sem cache).
+- Toda entrega dos agentes de ciclo, normas, comunicação, articulação, briefing e onboarding termina com o rodapé da revisão automática. O rodapé informa: LGPD ok, quantas referências foram conferidas e quem responde pela versão final. Entrega reprovada sai com código 1 e sem texto.
 
 Dependências externas: regimento interno e atas faltantes (pedidos à Secretaria Executiva), designação do Encarregado LGPD, decisão sobre a hospedagem definitiva (PMC).

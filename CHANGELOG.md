@@ -1,5 +1,19 @@
 # Histórico de versões
 
+## 1.6.0 — 06/12/2026 · Squad de agentes completo
+- **Todos os 26 agentes do squad ativos** (registro 2.0.0 em `skills/squad.json`).
+- **Sete skills novas:**
+  - `cmcti-ciclo-reuniao`: cronograma e situação do ciclo de cada reunião, de D-20 a D+30.
+  - `cmcti-normas`: marco legal e regras de funcionamento com fonte. Quórum, votação, suplência e prazo de convocação ficam "a confirmar" até o regimento interno.
+  - `cmcti-comunicacao`: nota pós-reunião, resumo em linguagem simples, resumo em inglês e boletim.
+  - `cmcti-articulacao`: matriz PECTI × Programa ELI × políticas municipais, entregas do ELI que passam pelo CMCTI e boletim de fomento sem editais inventados.
+  - `cmcti-briefing`: briefing do conselheiro e da Presidência.
+  - `cmcti-onboarding`: guia do novo conselheiro e glossário.
+  - `cmcti-assistente`: pacote de instruções de qualquer agente, gerado do registro.
+- **Guardiões em toda entrega:** `src/lib/squad.js` passa os textos dos agentes pela verificação LGPD e de fontes. Entrega reprovada não sai. O verificador de fontes (`src/lib/fontes.js`) passou a ser compartilhado e só compara a data que vem logo depois da menção à reunião.
+- **Assistente do cidadão em `/perguntar`:** responde só com dados abertos e link da fonte, recusa perguntas com dados pessoais sem ecoá-las e não guarda a pergunta (só uma contagem anônima). O menu ganhou "Agentes" e "Perguntar".
+- **Avaliações:** 20 skills com casos de avaliação; novos testes em `test/squad.test.js`.
+
 ## 1.5.0 — 06/12/2026 · Squad de agentes (fase 1)
 - **Proposta:** `docs/SQUAD-AGENTES.md` descreve o squad de agentes de IA para assessorar o CMCTI. São guardiões transversais, agentes organizacionais, assistentes por papel e uma camada pública. Cada agente tem nível de autonomia (0 a 3), responsável humano e vedações; a IA assessora e o conselho decide.
 - **Registro do squad:** `skills/squad.json`, com 26 agentes (status ativo, parcial ou proposto) e as skills de cada um. Página pública `/agentes` e API `/api/v1/agentes.json`.

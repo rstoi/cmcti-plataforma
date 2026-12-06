@@ -1,5 +1,5 @@
 {
-  "versao": "1.0.0",
+  "versao": "2.0.0",
   "documento": "docs/SQUAD-AGENTES.md",
   "autonomia": {
     "0": "Consulta: responde com fontes",
@@ -21,96 +21,369 @@
     "Usar dados fora de fonte aberta ou autorizada"
   ],
   "agentes": [
-    { "id": "guardiao-lgpd", "nome": "Guardião LGPD", "camada": "guardiao", "situacao": "ativo", "autonomia": 0,
-      "skills": ["cmcti-lgpd-verificador"], "responsavel": "Encarregado LGPD e curadoria",
-      "missao": "Bloquear dados pessoais, sigilo e metadados em toda saída publicável." },
-    { "id": "verificador-fontes", "nome": "Verificador de fontes", "camada": "guardiao", "situacao": "ativo", "autonomia": 0,
-      "skills": ["cmcti-fontes"], "responsavel": "Quem assina a entrega",
-      "missao": "Conferir reuniões, datas, atos e registros citados contra os dados abertos e apontar números sem fonte." },
-    { "id": "sentinela", "nome": "Sentinela de segurança e auditoria", "camada": "guardiao", "situacao": "ativo", "autonomia": 2,
-      "skills": ["cmcti-operacao"], "responsavel": "Responsável técnico",
-      "missao": "Sonda de segurança, saúde da plataforma e integridade da trilha de auditoria." },
-
-    { "id": "coordenador", "nome": "Coordenador do squad (ciclo da reunião)", "camada": "organizacional", "situacao": "parcial", "autonomia": 1,
-      "skills": ["cmcti-relatorio", "cmcti-deliberacoes"], "responsavel": "Secretaria Executiva",
-      "missao": "Orquestrar o ciclo de cada reunião, cobrar prazos e distribuir pedidos aos agentes.",
-      "proxima_skill": "cmcti-ciclo-reuniao" },
-    { "id": "pauta-convite", "nome": "Pauta e convite", "camada": "organizacional", "situacao": "ativo", "autonomia": 1,
-      "skills": ["cmcti-pauta-convite"], "responsavel": "Presidência, com a Secretaria Executiva",
-      "missao": "Minuta de pauta e convite no padrão da Secretaria Executiva." },
-    { "id": "ata-deliberacoes", "nome": "Ata e deliberações", "camada": "organizacional", "situacao": "ativo", "autonomia": 1,
-      "skills": ["cmcti-ata", "cmcti-deliberacoes", "cmcti-fontes"], "responsavel": "Secretaria Executiva; o Plenário aprova a ata",
+    {
+      "id": "guardiao-lgpd",
+      "nome": "Guardião LGPD",
+      "camada": "guardiao",
+      "situacao": "ativo",
+      "autonomia": 0,
+      "skills": [
+        "cmcti-lgpd-verificador"
+      ],
+      "responsavel": "Encarregado LGPD e curadoria",
+      "missao": "Bloquear dados pessoais, sigilo e metadados em toda saída publicável."
+    },
+    {
+      "id": "verificador-fontes",
+      "nome": "Verificador de fontes",
+      "camada": "guardiao",
+      "situacao": "ativo",
+      "autonomia": 0,
+      "skills": [
+        "cmcti-fontes"
+      ],
+      "responsavel": "Quem assina a entrega",
+      "missao": "Conferir reuniões, datas, atos e registros citados contra os dados abertos e apontar números sem fonte."
+    },
+    {
+      "id": "sentinela",
+      "nome": "Sentinela de segurança e auditoria",
+      "camada": "guardiao",
+      "situacao": "ativo",
+      "autonomia": 2,
+      "skills": [
+        "cmcti-operacao"
+      ],
+      "responsavel": "Responsável técnico",
+      "missao": "Sonda de segurança, saúde da plataforma e integridade da trilha de auditoria."
+    },
+    {
+      "id": "coordenador",
+      "nome": "Coordenador do squad (ciclo da reunião)",
+      "camada": "organizacional",
+      "situacao": "ativo",
+      "autonomia": 1,
+      "skills": [
+        "cmcti-ciclo-reuniao",
+        "cmcti-relatorio",
+        "cmcti-deliberacoes",
+        "cmcti-assistente"
+      ],
+      "responsavel": "Secretaria Executiva",
+      "missao": "Orquestrar o ciclo de cada reunião, cobrar prazos e distribuir pedidos aos agentes."
+    },
+    {
+      "id": "pauta-convite",
+      "nome": "Pauta e convite",
+      "camada": "organizacional",
+      "situacao": "ativo",
+      "autonomia": 1,
+      "skills": [
+        "cmcti-pauta-convite"
+      ],
+      "responsavel": "Presidência, com a Secretaria Executiva",
+      "missao": "Minuta de pauta e convite no padrão da Secretaria Executiva."
+    },
+    {
+      "id": "ata-deliberacoes",
+      "nome": "Ata e deliberações",
+      "camada": "organizacional",
+      "situacao": "ativo",
+      "autonomia": 1,
+      "skills": [
+        "cmcti-ata",
+        "cmcti-deliberacoes",
+        "cmcti-fontes"
+      ],
+      "responsavel": "Secretaria Executiva; o Plenário aprova a ata",
       "missao": "Minuta de ata no modelo oficial e encaminhamentos estruturados com responsável institucional e prazo.",
-      "vedacoes": ["Gravar áudio sem consentimento expresso de todos os presentes", "Atribuir falas a pessoas além do registro de função"] },
-    { "id": "acervo-memoria", "nome": "Acervo e memória institucional", "camada": "organizacional", "situacao": "ativo", "autonomia": 2,
-      "skills": ["cmcti-acervo", "cmcti-lgpd-verificador"], "responsavel": "Secretaria Executiva e curadoria",
-      "missao": "Publicar atos oficiais com metadados limpos, classificar disponibilidade e manter a linha do tempo." },
-    { "id": "pecti-gts", "nome": "PECTI e projetos estratégicos (um por GT)", "camada": "organizacional", "situacao": "ativo", "autonomia": 1,
-      "skills": ["cmcti-projeto-estrategico"], "responsavel": "Coordenações dos GTs; o Plenário aprova",
-      "missao": "Planos de trabalho, situação dos projetos, relatório do GT ao Plenário e dependências entre GTs." },
-    { "id": "agenda-ecossistema", "nome": "Agenda e ecossistema", "camada": "organizacional", "situacao": "ativo", "autonomia": 2,
-      "skills": ["cmcti-agenda", "cmcti-ecossistema"], "responsavel": "Curadoria",
-      "missao": "Agenda central do ecossistema e mapa de instituições; conexões entre instituições, nunca entre pessoas." },
-    { "id": "comunicacao", "nome": "Comunicação", "camada": "organizacional", "situacao": "proposto", "autonomia": 1,
-      "skills": ["cmcti-fontes", "cmcti-lgpd-verificador"], "responsavel": "Presidência e assessoria da PMC",
+      "vedacoes": [
+        "Gravar áudio sem consentimento expresso de todos os presentes",
+        "Atribuir falas a pessoas além do registro de função"
+      ]
+    },
+    {
+      "id": "acervo-memoria",
+      "nome": "Acervo e memória institucional",
+      "camada": "organizacional",
+      "situacao": "ativo",
+      "autonomia": 2,
+      "skills": [
+        "cmcti-acervo",
+        "cmcti-lgpd-verificador"
+      ],
+      "responsavel": "Secretaria Executiva e curadoria",
+      "missao": "Publicar atos oficiais com metadados limpos, classificar disponibilidade e manter a linha do tempo."
+    },
+    {
+      "id": "pecti-gts",
+      "nome": "PECTI e projetos estratégicos (um por GT)",
+      "camada": "organizacional",
+      "situacao": "ativo",
+      "autonomia": 1,
+      "skills": [
+        "cmcti-projeto-estrategico"
+      ],
+      "responsavel": "Coordenações dos GTs; o Plenário aprova",
+      "missao": "Planos de trabalho, situação dos projetos, relatório do GT ao Plenário e dependências entre GTs."
+    },
+    {
+      "id": "agenda-ecossistema",
+      "nome": "Agenda e ecossistema",
+      "camada": "organizacional",
+      "situacao": "ativo",
+      "autonomia": 2,
+      "skills": [
+        "cmcti-agenda",
+        "cmcti-ecossistema"
+      ],
+      "responsavel": "Curadoria",
+      "missao": "Agenda central do ecossistema e mapa de instituições; conexões entre instituições, nunca entre pessoas."
+    },
+    {
+      "id": "comunicacao",
+      "nome": "Comunicação",
+      "camada": "organizacional",
+      "situacao": "ativo",
+      "autonomia": 1,
+      "skills": [
+        "cmcti-comunicacao",
+        "cmcti-fontes",
+        "cmcti-lgpd-verificador"
+      ],
+      "responsavel": "Presidência e assessoria da PMC",
       "missao": "Nota pós-reunião, boletim, resumo em linguagem simples e versão em inglês.",
-      "proxima_skill": "cmcti-comunicacao",
-      "vedacoes": ["Publicar em redes sociais", "Usar imagem de pessoas"] },
-    { "id": "indicadores", "nome": "Indicadores e relatório (PDCA)", "camada": "organizacional", "situacao": "ativo", "autonomia": 1,
-      "skills": ["cmcti-relatorio"], "responsavel": "Diretoria Executiva",
-      "missao": "Relatório de situação, cumprimento de encaminhamentos, avanço do PECTI e cobertura do acervo." },
-    { "id": "normas", "nome": "Normas e regimento", "camada": "organizacional", "situacao": "proposto", "autonomia": 0,
-      "skills": ["cmcti-fontes"], "responsavel": "Presidência e Secretaria Executiva; dúvidas jurídicas à Procuradoria",
+      "vedacoes": [
+        "Publicar em redes sociais",
+        "Usar imagem de pessoas"
+      ]
+    },
+    {
+      "id": "indicadores",
+      "nome": "Indicadores e relatório (PDCA)",
+      "camada": "organizacional",
+      "situacao": "ativo",
+      "autonomia": 1,
+      "skills": [
+        "cmcti-relatorio"
+      ],
+      "responsavel": "Diretoria Executiva",
+      "missao": "Relatório de situação, cumprimento de encaminhamentos, avanço do PECTI e cobertura do acervo."
+    },
+    {
+      "id": "normas",
+      "nome": "Normas e regimento",
+      "camada": "organizacional",
+      "situacao": "ativo",
+      "autonomia": 0,
+      "skills": [
+        "cmcti-normas",
+        "cmcti-fontes"
+      ],
+      "responsavel": "Presidência e Secretaria Executiva; dúvidas jurídicas à Procuradoria",
       "missao": "Quórum, prazos de convocação, mandatos e competências conforme o marco legal, sem parecer jurídico.",
-      "proxima_skill": "cmcti-normas", "depende_de": "regimento interno (pedido à Secretaria Executiva)" },
-    { "id": "articulacao", "nome": "Articulação PMC, Programa ELI e fomento", "camada": "organizacional", "situacao": "proposto", "autonomia": 0,
-      "skills": ["cmcti-projeto-estrategico", "cmcti-fontes"], "responsavel": "Diretoria Executiva",
-      "missao": "Matriz de alinhamento PECTI × políticas municipais × recomendações do ELI e boletim de editais com link da fonte.",
-      "proxima_skill": "cmcti-articulacao" },
-    { "id": "suporte", "nome": "Suporte e atendimento", "camada": "organizacional", "situacao": "ativo", "autonomia": 1,
-      "skills": ["cmcti-suporte"], "responsavel": "Secretaria Executiva e Encarregado LGPD",
-      "missao": "Triagem de chamados com protocolo e encaminhamento dos pedidos de titulares." },
-    { "id": "curadoria", "nome": "Curadoria", "camada": "organizacional", "situacao": "ativo", "autonomia": 2,
-      "skills": ["cmcti-curadoria", "cmcti-lgpd-verificador"], "responsavel": "Curador humano",
+      "depende_de": "regimento interno para quórum, votação, suplência e prazo de convocação (pedido à Secretaria Executiva); até lá esses temas saem como \"a confirmar\""
+    },
+    {
+      "id": "articulacao",
+      "nome": "Articulação PMC, Programa ELI e fomento",
+      "camada": "organizacional",
+      "situacao": "ativo",
+      "autonomia": 0,
+      "skills": [
+        "cmcti-articulacao",
+        "cmcti-projeto-estrategico",
+        "cmcti-fontes"
+      ],
+      "responsavel": "Diretoria Executiva",
+      "missao": "Matriz de alinhamento PECTI × políticas municipais × recomendações do ELI e boletim de editais com link da fonte."
+    },
+    {
+      "id": "suporte",
+      "nome": "Suporte e atendimento",
+      "camada": "organizacional",
+      "situacao": "ativo",
+      "autonomia": 1,
+      "skills": [
+        "cmcti-suporte"
+      ],
+      "responsavel": "Secretaria Executiva e Encarregado LGPD",
+      "missao": "Triagem de chamados com protocolo e encaminhamento dos pedidos de titulares."
+    },
+    {
+      "id": "curadoria",
+      "nome": "Curadoria",
+      "camada": "organizacional",
+      "situacao": "ativo",
+      "autonomia": 2,
+      "skills": [
+        "cmcti-curadoria",
+        "cmcti-lgpd-verificador"
+      ],
+      "responsavel": "Curador humano",
       "missao": "Pré-triagem da fila com recomendação justificada e incorporação das aprovadas por pull request.",
-      "vedacoes": ["Aprovar contribuição sem curador humano"] },
-    { "id": "operacao", "nome": "Operação", "camada": "organizacional", "situacao": "ativo", "autonomia": 2,
-      "skills": ["cmcti-operacao"], "responsavel": "Responsável técnico",
-      "missao": "Implantação, backup, restauração, sonda de segurança e migração para a infraestrutura da PMC." },
-
-    { "id": "assistente-presidencia", "nome": "Assistente da Presidência", "camada": "individual", "situacao": "parcial", "autonomia": 1,
-      "skills": ["cmcti-pauta-convite", "cmcti-deliberacoes", "cmcti-relatorio", "cmcti-fontes"], "responsavel": "Presidente e Vice",
-      "missao": "Briefing antes da reunião, roteiro de condução e acompanhamento do PECTI." },
-    { "id": "assistente-secretaria", "nome": "Assistente da Secretaria Executiva", "camada": "individual", "situacao": "parcial", "autonomia": 1,
-      "skills": ["cmcti-ata", "cmcti-acervo", "cmcti-deliberacoes", "cmcti-suporte", "cmcti-pauta-convite", "cmcti-fontes"], "responsavel": "Equipe da SMDETI",
-      "missao": "Ciclo completo da reunião, atas, acervo, prazos e respostas a pedidos." },
-    { "id": "assistente-coordenacao-gt", "nome": "Assistente de coordenação de GT", "camada": "individual", "situacao": "parcial", "autonomia": 1,
-      "skills": ["cmcti-projeto-estrategico", "cmcti-agenda", "cmcti-ecossistema", "cmcti-fontes"], "responsavel": "Coordenadores dos GTs",
-      "missao": "Plano de trabalho, pauta do GT, situação dos projetos e relatório ao Plenário." },
-    { "id": "assistente-conselheiro", "nome": "Assistente do conselheiro", "camada": "individual", "situacao": "proposto", "autonomia": 0,
-      "skills": ["cmcti-deliberacoes", "cmcti-fontes"], "responsavel": "Cada conselheiro",
-      "missao": "Resumo do que vai ser deliberado, histórico do tema e pendências da instituição; a posição é da instituição.",
-      "proxima_skill": "cmcti-briefing" },
-    { "id": "assistente-onboarding", "nome": "Assistente do novo conselheiro", "camada": "individual", "situacao": "proposto", "autonomia": 0,
-      "skills": ["cmcti-acervo", "cmcti-fontes"], "responsavel": "Secretaria Executiva",
-      "missao": "O que é o CMCTI, marco legal, GTs, PECTI, funcionamento das reuniões e glossário.",
-      "proxima_skill": "cmcti-onboarding" },
-    { "id": "assistente-ecossistema", "nome": "Assistente do representante do ecossistema", "camada": "individual", "situacao": "ativo", "autonomia": 0,
-      "skills": ["cmcti-ecossistema", "cmcti-agenda", "cmcti-suporte"], "responsavel": "Curadoria",
-      "missao": "Como participar, sugerir evento ou instituição e onde a instituição se encaixa no PECTI." },
-    { "id": "assistente-curador", "nome": "Assistente do curador", "camada": "individual", "situacao": "ativo", "autonomia": 2,
-      "skills": ["cmcti-curadoria", "cmcti-lgpd-verificador"], "responsavel": "Curadores",
-      "missao": "Fila pré-triada com motivos, checklist LGPD e incorporação ao repositório." },
-    { "id": "assistente-encarregado", "nome": "Assistente do Encarregado LGPD", "camada": "individual", "situacao": "ativo", "autonomia": 1,
-      "skills": ["cmcti-suporte", "cmcti-lgpd-verificador"], "responsavel": "Encarregado LGPD",
-      "missao": "Pedidos de titulares, registro de incidentes e revisão de RIPD." },
-    { "id": "assistente-operacao", "nome": "Assistente de operação", "camada": "individual", "situacao": "ativo", "autonomia": 2,
-      "skills": ["cmcti-operacao"], "responsavel": "Responsável técnico",
-      "missao": "Deploy, backup, sonda e migração." },
-
-    { "id": "assistente-cidadao", "nome": "Assistente do cidadão", "camada": "publica", "situacao": "proposto", "autonomia": 0,
-      "skills": ["cmcti-fontes"], "responsavel": "Curadoria",
+      "vedacoes": [
+        "Aprovar contribuição sem curador humano"
+      ]
+    },
+    {
+      "id": "operacao",
+      "nome": "Operação",
+      "camada": "organizacional",
+      "situacao": "ativo",
+      "autonomia": 2,
+      "skills": [
+        "cmcti-operacao"
+      ],
+      "responsavel": "Responsável técnico",
+      "missao": "Implantação, backup, restauração, sonda de segurança e migração para a infraestrutura da PMC."
+    },
+    {
+      "id": "assistente-presidencia",
+      "nome": "Assistente da Presidência",
+      "camada": "individual",
+      "situacao": "ativo",
+      "autonomia": 1,
+      "skills": [
+        "cmcti-briefing",
+        "cmcti-pauta-convite",
+        "cmcti-deliberacoes",
+        "cmcti-relatorio",
+        "cmcti-normas",
+        "cmcti-comunicacao"
+      ],
+      "responsavel": "Presidente e Vice",
+      "missao": "Briefing antes da reunião, roteiro de condução e acompanhamento do PECTI."
+    },
+    {
+      "id": "assistente-secretaria",
+      "nome": "Assistente da Secretaria Executiva",
+      "camada": "individual",
+      "situacao": "ativo",
+      "autonomia": 1,
+      "skills": [
+        "cmcti-ciclo-reuniao",
+        "cmcti-ata",
+        "cmcti-acervo",
+        "cmcti-deliberacoes",
+        "cmcti-suporte",
+        "cmcti-pauta-convite",
+        "cmcti-normas"
+      ],
+      "responsavel": "Equipe da SMDETI",
+      "missao": "Ciclo completo da reunião, atas, acervo, prazos e respostas a pedidos."
+    },
+    {
+      "id": "assistente-coordenacao-gt",
+      "nome": "Assistente de coordenação de GT",
+      "camada": "individual",
+      "situacao": "ativo",
+      "autonomia": 1,
+      "skills": [
+        "cmcti-projeto-estrategico",
+        "cmcti-articulacao",
+        "cmcti-agenda",
+        "cmcti-ecossistema",
+        "cmcti-fontes"
+      ],
+      "responsavel": "Coordenadores dos GTs",
+      "missao": "Plano de trabalho, pauta do GT, situação dos projetos e relatório ao Plenário."
+    },
+    {
+      "id": "assistente-conselheiro",
+      "nome": "Assistente do conselheiro",
+      "camada": "individual",
+      "situacao": "ativo",
+      "autonomia": 0,
+      "skills": [
+        "cmcti-briefing",
+        "cmcti-deliberacoes",
+        "cmcti-fontes"
+      ],
+      "responsavel": "Cada conselheiro",
+      "missao": "Resumo do que vai ser deliberado, histórico do tema e pendências da instituição; a posição é da instituição."
+    },
+    {
+      "id": "assistente-onboarding",
+      "nome": "Assistente do novo conselheiro",
+      "camada": "individual",
+      "situacao": "ativo",
+      "autonomia": 0,
+      "skills": [
+        "cmcti-onboarding",
+        "cmcti-normas"
+      ],
+      "responsavel": "Secretaria Executiva",
+      "missao": "O que é o CMCTI, marco legal, GTs, PECTI, funcionamento das reuniões e glossário."
+    },
+    {
+      "id": "assistente-ecossistema",
+      "nome": "Assistente do representante do ecossistema",
+      "camada": "individual",
+      "situacao": "ativo",
+      "autonomia": 0,
+      "skills": [
+        "cmcti-ecossistema",
+        "cmcti-agenda",
+        "cmcti-suporte"
+      ],
+      "responsavel": "Curadoria",
+      "missao": "Como participar, sugerir evento ou instituição e onde a instituição se encaixa no PECTI."
+    },
+    {
+      "id": "assistente-curador",
+      "nome": "Assistente do curador",
+      "camada": "individual",
+      "situacao": "ativo",
+      "autonomia": 2,
+      "skills": [
+        "cmcti-curadoria",
+        "cmcti-lgpd-verificador"
+      ],
+      "responsavel": "Curadores",
+      "missao": "Fila pré-triada com motivos, checklist LGPD e incorporação ao repositório."
+    },
+    {
+      "id": "assistente-encarregado",
+      "nome": "Assistente do Encarregado LGPD",
+      "camada": "individual",
+      "situacao": "ativo",
+      "autonomia": 1,
+      "skills": [
+        "cmcti-suporte",
+        "cmcti-lgpd-verificador"
+      ],
+      "responsavel": "Encarregado LGPD",
+      "missao": "Pedidos de titulares, registro de incidentes e revisão de RIPD."
+    },
+    {
+      "id": "assistente-operacao",
+      "nome": "Assistente de operação",
+      "camada": "individual",
+      "situacao": "ativo",
+      "autonomia": 2,
+      "skills": [
+        "cmcti-operacao"
+      ],
+      "responsavel": "Responsável técnico",
+      "missao": "Deploy, backup, sonda e migração."
+    },
+    {
+      "id": "assistente-cidadao",
+      "nome": "Assistente do cidadão",
+      "camada": "publica",
+      "situacao": "ativo",
+      "autonomia": 0,
+      "skills": [
+        "cmcti-fontes"
+      ],
+      "responsavel": "Curadoria",
       "missao": "Responder no site só com a API aberta e o acervo, sempre com link; encaminhar pedidos para /participar ou /suporte.",
-      "vedacoes": ["Receber dados pessoais", "Guardar a pergunta (só contagem anônima)"] }
+      "vedacoes": [
+        "Receber dados pessoais",
+        "Guardar a pergunta (só contagem anônima)"
+      ],
+      "pagina": "/perguntar"
+    }
   ]
 }

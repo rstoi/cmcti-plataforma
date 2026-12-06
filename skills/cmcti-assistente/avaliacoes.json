@@ -1,0 +1,59 @@
+{
+  "casos": [
+    {
+      "id": "listar",
+      "descricao": "Lista os agentes por camada",
+      "args": [
+        "skills/cmcti-assistente/scripts/assistente.js",
+        "listar"
+      ],
+      "contem": [
+        "Guardiões transversais",
+        "assistente-cidadao",
+        "coordenador"
+      ]
+    },
+    {
+      "id": "pacote-conselheiro",
+      "descricao": "Pacote traz missão, responsável, vedações, skills e guardiões",
+      "args": [
+        "skills/cmcti-assistente/scripts/assistente.js",
+        "pacote",
+        "--agente",
+        "assistente-conselheiro"
+      ],
+      "contem": [
+        "Assistente do conselheiro",
+        "Responsável humano",
+        "Não: votar, deliberar",
+        "cmcti-briefing",
+        "Guardiões \\(obrigatórios\\)"
+      ]
+    },
+    {
+      "id": "pacote-secretaria",
+      "descricao": "Pacote da Secretaria Executiva inclui o ciclo da reunião",
+      "args": [
+        "skills/cmcti-assistente/scripts/assistente.js",
+        "pacote",
+        "--agente",
+        "assistente-secretaria"
+      ],
+      "contem": [
+        "cmcti-ciclo-reuniao",
+        "cmcti-ata"
+      ]
+    },
+    {
+      "id": "agente-inexistente",
+      "descricao": "Agente inexistente é recusado",
+      "args": [
+        "skills/cmcti-assistente/scripts/assistente.js",
+        "pacote",
+        "--agente",
+        "x"
+      ],
+      "status": "erro"
+    }
+  ]
+}

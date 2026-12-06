@@ -13,6 +13,7 @@ const cripto = require('./lib/cripto');
 const lgpd = require('./lib/lgpd');
 const { registrarLgpd } = require('./routes/lgpd');
 const { registrarGestao } = require('./routes/gestao');
+const { registrarCidadao } = require('./routes/cidadao');
 
 const RAIZ = path.resolve(__dirname, '..');
 const VERSAO = require('../package.json').version;
@@ -317,14 +318,14 @@ Funcionam com assistentes de IA compatíveis e também sem IA: cada script roda 
   get(/^\/agentes$/, (req, res, ctx) => {
     if (!squad) return erroPagina(res, ctx, 404, 'Registro do squad não encontrado.');
     const nomesSkills = new Set(skills.map((s) => s.nome));
-    const cartao = (a) => h`<article class="cartao" id="${a.id}"><h3>${a.nome}</h3>
+    const cartao = (a) => h`<article class="cartao" id="${a.id}"><h3>${a.nome}</h3><p class="meta"><code>${a.id}</code></p>
 <p><span class="selo-estado">${SITUACAO_AGENTE[a.situacao] || a.situacao}</span> <span class="selo-estado" title="${squad.autonomia[a.autonomia]}">Autonomia ${a.autonomia}</span></p>
 <p>${a.missao}</p><p class="meta">Responsável humano: ${a.responsavel}</p>
-<p class="meta">Skills: ${a.skills.map((s, i) => h`${i ? ', ' : ''}${nomesSkills.has(s) ? h`<a href="/skills/${s}">${s}</a>` : s}`)}${a.proxima_skill ? h` · a criar: <code>${a.proxima_skill}</code>` : ''}</p>
+<p class="meta">Skills: ${a.skills.map((s, i) => h`${i ? ', ' : ''}${nomesSkills.has(s) ? h`<a href="/skills/${s}">${s}</a>` : s}`)}${a.proxima_skill ? h` · a criar: <code>${a.proxima_skill}</code>` : ''}${a.pagina ? h` · no site: <a href="${a.pagina}">${a.pagina}</a>` : ''}</p>
 ${a.vedacoes ? h`<p class="meta">Vedado: ${a.vedacoes.join('. ')}.</p>` : ''}${a.depende_de ? h`<p class="meta">Depende de: ${a.depende_de}.</p>` : ''}</article>`;
     pagina(res, ctx, 'Squad de agentes', h`<section class="bloco"><h1>Squad de agentes de IA do CMCTI</h1>
 <p class="lead">Agentes que assessoram o funcionamento do conselho, implementados como <a href="/skills">skills abertas</a>. A IA assessora e o conselho decide: nenhum agente vota, delibera ou publica sem uma pessoa responsável.</p>
-<p>Proposta detalhada em <a href="https://github.com/rstoi/cmcti-plataforma/blob/main/docs/SQUAD-AGENTES.md">docs/SQUAD-AGENTES.md</a>; registro legível por máquina em <a href="/api/v1/agentes.json">/api/v1/agentes.json</a>. Versão do registro: ${squad.versao}.</p>
+<p>Ative o assistente do seu papel com <code>node skills/cmcti-assistente/scripts/assistente.js pacote --agente &lt;id&gt;</code> (o id aparece em cada cartão). Proposta detalhada em <a href="https://github.com/rstoi/cmcti-plataforma/blob/main/docs/SQUAD-AGENTES.md">docs/SQUAD-AGENTES.md</a>; registro legível por máquina em <a href="/api/v1/agentes.json">/api/v1/agentes.json</a>. Versão do registro: ${squad.versao}.</p>
 <h2>Níveis de autonomia</h2><ul>${Object.entries(squad.autonomia).map(([n, d]) => h`<li><strong>${n}</strong> — ${d}</li>`)}</ul>
 <h2>Vedações para todos os agentes</h2><ul>${squad.vedacoes_gerais.map((v) => h`<li>${v}</li>`)}</ul></section>
 ${Object.entries(squad.camadas).map(([c, titulo]) => h`<section class="bloco" id="${c}"><h2>${titulo} <span class="contador">${squad.agentes.filter((a) => a.camada === c).length}</span></h2>
@@ -454,6 +455,7 @@ ${campoContato(true, 'titular')}<button class="botao">Enviar solicitação</butt
 
   registrarLgpd({ get, pagina, repo, cfg, raiz: RAIZ, web, docLgpd, formTitular });
   registrarGestao({ get, pagina, repo, raiz: RAIZ, web, erroPagina });
+  registrarCidadao({ get, pagina, repo });
 
   get(/^\/transparencia$/, (req, res, ctx) => {
     const est = repo.estatisticas();

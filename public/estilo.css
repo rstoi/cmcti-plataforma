@@ -276,3 +276,8 @@ fieldset.contato legend { font-weight: 600; padding: 0 6px; color: var(--titulo)
 .rodape nav a { text-decoration: none; } .rodape nav a:hover { text-decoration: underline; }
 .assinaturas img { height: 44px; }
 .assinaturas a img { height: 38px; }
+
+/* assistente do cidadão */
+.resposta { margin-top: 1rem; }
+.fontes-resposta li { margin-bottom: .8rem; }
+.fontes-resposta .meta { margin: .2rem 0 0; }

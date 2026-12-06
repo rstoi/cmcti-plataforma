@@ -1,0 +1,72 @@
+{
+  "casos": [
+    {
+      "id": "matriz",
+      "descricao": "Matriz cobre todos os projetos e cita o plano do ELI",
+      "args": [
+        "skills/cmcti-articulacao/scripts/articulacao.js",
+        "matriz"
+      ],
+      "contem": [
+        "/documentos/eli-plano-de-acao",
+        "Hackathon",
+        "7 Ideathon",
+        "sem correspondência",
+        "de 17 projeto"
+      ]
+    },
+    {
+      "id": "matriz-gt",
+      "descricao": "Filtro por GT",
+      "args": [
+        "skills/cmcti-articulacao/scripts/articulacao.js",
+        "matriz",
+        "--gt",
+        "talentos-futuro"
+      ],
+      "contem": [
+        "Residência Tecnológica"
+      ],
+      "nao_contem": [
+        "Polo SEMICON"
+      ]
+    },
+    {
+      "id": "passa-pelo-cmcti",
+      "descricao": "Entregas do ELI que pedem validação do CMCTI",
+      "args": [
+        "skills/cmcti-articulacao/scripts/articulacao.js",
+        "cmcti"
+      ],
+      "contem": [
+        "Validação formal junto ao CMCTI",
+        "KR 4.3"
+      ]
+    },
+    {
+      "id": "fomento-sem-edital-inventado",
+      "descricao": "Sem editais cadastrados, não inventa edital",
+      "args": [
+        "skills/cmcti-articulacao/scripts/articulacao.js",
+        "fomento",
+        "--gt",
+        "empreendedorismo-deeptech"
+      ],
+      "contem": [
+        "Nenhum edital cadastrado",
+        "fapesp.br/pipe"
+      ]
+    },
+    {
+      "id": "gt-invalido",
+      "descricao": "GT inexistente é recusado",
+      "args": [
+        "skills/cmcti-articulacao/scripts/articulacao.js",
+        "matriz",
+        "--gt",
+        "xyz"
+      ],
+      "status": "erro"
+    }
+  ]
+}

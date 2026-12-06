@@ -1,0 +1,25 @@
+{
+  "observacao": "Cada regra tem situação 'confirmada' (com fonte pública ou ata) ou 'a_confirmar' (aguarda o regimento interno ou o texto integral da lei). O agente nunca trata regra a confirmar como certa.",
+  "marco_legal": [
+    { "documento": "lei-14739-2013", "papel": "Cria o CMCTI, órgão consultivo do Poder Executivo; o art. 3º (composição) foi alterado pela Lei nº 16.420/2023" },
+    { "documento": "lei-16420-2023", "papel": "Altera a composição do CMCTI" },
+    { "documento": "lei-16165-2021", "papel": "Sistema de Inovação de Campinas e Fundo Municipal de Inovação; plano estratégico municipal de CT&I revisto a cada 2 anos com apoio consultivo do CMCTI; Sandbox Regulatório" },
+    { "documento": "decreto-22946-2023", "papel": "Conselho Gestor do Fundo Municipal de Inovação e Comitê Gestor do Sandbox" },
+    { "documento": "portaria-106075-2026", "papel": "Nomeação dos membros do CMCTI para o biênio 2026-2028" }
+  ],
+  "regras": [
+    { "tema": "natureza", "regra": "O CMCTI é órgão consultivo do Poder Executivo municipal, criado em 2013 e instalado em 2014.", "situacao": "confirmada", "fonte": "lei-14739-2013" },
+    { "tema": "mandato", "regra": "Mandato de 2 anos, permitida a recondução; o exercício é considerado serviço público relevante. Biênio atual: 2026-2028.", "situacao": "confirmada", "fonte": "d083-posse" },
+    { "tema": "composicao", "regra": "Biênio 2026-2028: 24 instituições representadas e 49 integrantes (titulares e suplentes), nomeados por portaria do Executivo.", "situacao": "confirmada", "fonte": "noticia-posse-2026-cti" },
+    { "tema": "diretoria", "regra": "Presidência indicada pelo Executivo municipal (SMDETI); Vice-Presidência, 1ª e 2ª Secretarias eleitas pelo Plenário (art. 6º do Regimento Interno).", "situacao": "confirmada", "fonte": "d083-diretoria" },
+    { "tema": "plano-estrategico", "regra": "O plano estratégico municipal de CT&I (hoje o PECTI 2026-2028) é revisto a cada 2 anos com apoio consultivo do CMCTI.", "situacao": "confirmada", "fonte": "lei-16165-2021" },
+    { "tema": "convocacao", "regra": "As convocações das reuniões ordinárias são publicadas no Diário Oficial do Município. Prática observada: a convocação da 84ª reunião saiu em 23/03/2026 para a reunião de 27/03/2026 (4 dias antes).", "situacao": "confirmada", "fonte": "dom-2026-03-23-convocacao-084" },
+    { "tema": "convocacao-prazo", "regra": "Antecedência mínima da convocação das reuniões ordinárias e extraordinárias.", "situacao": "a_confirmar", "fonte": "Regimento interno (pedido à Secretaria Executiva em 05/12/2026)", "valor_dias": null },
+    { "tema": "periodicidade", "regra": "Reuniões ordinárias aproximadamente mensais, com rodízio de sedes entre instituições-membro (prática desde a 83ª reunião).", "situacao": "confirmada", "fonte": "e083-sedes" },
+    { "tema": "quorum", "regra": "Quórum de instalação e de deliberação das reuniões.", "situacao": "a_confirmar", "fonte": "Regimento interno (pedido à Secretaria Executiva em 05/12/2026)" },
+    { "tema": "votacao", "regra": "Forma de votação, voto de desempate e matérias que exigem maioria qualificada.", "situacao": "a_confirmar", "fonte": "Regimento interno" },
+    { "tema": "suplencia", "regra": "Substituição de titular por suplente e perda de mandato por ausências.", "situacao": "a_confirmar", "fonte": "Regimento interno e Lei nº 14.739/2013 (texto integral)" },
+    { "tema": "gts", "regra": "Os Grupos de Trabalho organizam a execução do PECTI 2026-2028: hoje são 6 GTs, um por eixo do plano.", "situacao": "confirmada", "fonte": "pecti-2026-2028-lancamento" },
+    { "tema": "atas", "regra": "A ata de cada reunião é aprovada pelo Plenário na reunião seguinte (item fixo \"Aprovação da ata\" da pauta) e assinada pela Presidência e pela Secretaria Executiva.", "situacao": "confirmada", "fonte": "ata-089" }
+  ]
+}

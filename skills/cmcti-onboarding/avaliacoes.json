@@ -1,0 +1,48 @@
+{
+  "casos": [
+    {
+      "id": "guia",
+      "descricao": "Guia com as 6 seções e regras confirmadas com fonte",
+      "args": [
+        "skills/cmcti-onboarding/scripts/onboarding.js",
+        "guia"
+      ],
+      "contem": [
+        "## 1. O que é o conselho",
+        "## 6. Seus primeiros passos",
+        "fonte: /deliberacoes#d083-posse",
+        "GT Talentos do Futuro",
+        "a confirmar no regimento"
+      ],
+      "nao_contem": [
+        "número sem fonte"
+      ]
+    },
+    {
+      "id": "glossario",
+      "descricao": "Glossário com termo e link",
+      "args": [
+        "skills/cmcti-onboarding/scripts/onboarding.js",
+        "glossario",
+        "eli"
+      ],
+      "contem": [
+        "Programa ELI",
+        "/pecti#programa-eli"
+      ]
+    },
+    {
+      "id": "termo-ausente",
+      "descricao": "Termo ausente orienta a sugerir inclusão",
+      "args": [
+        "skills/cmcti-onboarding/scripts/onboarding.js",
+        "glossario",
+        "xyzabc"
+      ],
+      "status": "erro",
+      "contem": [
+        "Sugira"
+      ]
+    }
+  ]
+}

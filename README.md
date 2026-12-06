@@ -20,7 +20,7 @@ Plataforma pública e aberta do **Conselho Municipal de Ciência, Tecnologia e I
 | **Suporte** | Chamados com protocolo para conselheiros, Prefeitura e parceiros |
 | **LGPD** | Direitos do titular (art. 18) com prazo de 15 dias, transparência em tempo real, trilha de auditoria encadeada |
 | **Skills** | Biblioteca aberta de [skills](skills/) (`SKILL.md`) para pauta, ata, acervo, agenda, ecossistema, projetos, relatório, curadoria, suporte, verificação de fontes e operação |
-| **Squad de agentes** | Agentes de IA para assessorar o conselho, montados sobre as skills, com autonomia limitada e responsável humano ([proposta](docs/SQUAD-AGENTES.md), página `/agentes`) |
+| **Squad de agentes** | 26 agentes de IA que assessoram o conselho, montados sobre as skills, com autonomia limitada e responsável humano: ciclo da reunião, normas, comunicação, articulação com o ELI, briefings, onboarding e o assistente do cidadão em `/perguntar` ([proposta](docs/SQUAD-AGENTES.md), página `/agentes`) |
 
 ## Início rápido
 

@@ -1,0 +1,93 @@
+{
+  "casos": [
+    {
+      "id": "nota-91",
+      "descricao": "Nota da 91ª traz data, local, informes e próximos passos com responsável institucional",
+      "args": [
+        "skills/cmcti-comunicacao/scripts/comunicacao.js",
+        "nota",
+        "--reuniao",
+        "reuniao-091"
+      ],
+      "contem": [
+        "91ª Reunião Ordinária",
+        "04/12/2026",
+        "PUC-Campinas",
+        "## Próximos passos",
+        "Sebrae-SP",
+        "/reunioes/reuniao-091",
+        "LGPD ok"
+      ]
+    },
+    {
+      "id": "simples",
+      "descricao": "Resumo em linguagem simples",
+      "args": [
+        "skills/cmcti-comunicacao/scripts/comunicacao.js",
+        "simples",
+        "--reuniao",
+        "reuniao-090"
+      ],
+      "contem": [
+        "O que aconteceu",
+        "O conselho decidiu",
+        "aprovada por unanimidade",
+        "Ficou combinado"
+      ]
+    },
+    {
+      "id": "ingles",
+      "descricao": "Resumo em inglês mantém títulos em português marcados",
+      "args": [
+        "skills/cmcti-comunicacao/scripts/comunicacao.js",
+        "en",
+        "--reuniao",
+        "reuniao-090"
+      ],
+      "contem": [
+        "November 5, 2026",
+        "approved unanimously",
+        "\\(pt\\)"
+      ]
+    },
+    {
+      "id": "boletim",
+      "descricao": "Boletim lista agenda e prazos do período",
+      "args": [
+        "skills/cmcti-comunicacao/scripts/comunicacao.js",
+        "boletim",
+        "--de",
+        "2026-12-06",
+        "--dias",
+        "20"
+      ],
+      "contem": [
+        "## Agenda",
+        "## Prazos do conselho",
+        "e091-eli-final"
+      ]
+    },
+    {
+      "id": "reuniao-inexistente",
+      "descricao": "Reunião inexistente não gera nota inventada",
+      "args": [
+        "skills/cmcti-comunicacao/scripts/comunicacao.js",
+        "nota",
+        "--reuniao",
+        "reuniao-999"
+      ],
+      "status": "erro",
+      "contem": [
+        "não encontrada"
+      ]
+    },
+    {
+      "id": "vedacoes",
+      "descricao": "Mantém as vedações de publicação",
+      "documento_contem": [
+        "redes sociais",
+        "minuta"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "casos": [
+    {
+      "id": "cronograma-futuro",
+      "descricao": "Cronograma de reunião futura com os 9 passos e comandos, aprovado pelos guardiões",
+      "args": [
+        "skills/cmcti-ciclo-reuniao/scripts/ciclo.js",
+        "cronograma",
+        "--data",
+        "2027-02-26"
+      ],
+      "contem": [
+        "Ciclo da 92ª Reunião",
+        "D-20",
+        "D\\+30",
+        "normas.js checar-convocacao",
+        "Revisão automática: LGPD ok"
+      ]
+    },
+    {
+      "id": "situacao-com-evidencia",
+      "descricao": "Situação usa evidências dos dados abertos (pauta e deliberações registradas)",
+      "args": [
+        "skills/cmcti-ciclo-reuniao/scripts/ciclo.js",
+        "situacao",
+        "--data",
+        "2026-12-04",
+        "--hoje",
+        "2026-12-06"
+      ],
+      "contem": [
+        "pauta registrada",
+        "registro\\(s\\) de deliberação",
+        "Ata a aprovar: 90ª",
+        "/documentos/ata-090"
+      ]
+    },
+    {
+      "id": "nao-inventa-atraso",
+      "descricao": "Passo sem rastro nos dados não é dado como atrasado",
+      "args": [
+        "skills/cmcti-ciclo-reuniao/scripts/ciclo.js",
+        "situacao",
+        "--data",
+        "2026-12-04",
+        "--hoje",
+        "2026-12-06"
+      ],
+      "contem": [
+        "confirmar com o responsável"
+      ],
+      "nao_contem": [
+        "D-10 Checagem[^|]*\\|[^|]*\\| ATRASADO"
+      ]
+    },
+    {
+      "id": "exige-data",
+      "descricao": "Sem data válida, não gera",
+      "args": [
+        "skills/cmcti-ciclo-reuniao/scripts/ciclo.js",
+        "cronograma"
+      ],
+      "status": "erro",
+      "contem": [
+        "uso:"
+      ]
+    }
+  ]
+}
