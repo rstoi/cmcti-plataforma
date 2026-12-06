@@ -139,20 +139,20 @@ pre { overflow-x: auto; background: var(--fundo); padding: 12px; border-radius: 
 .cartao-kanban { background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; padding: 8px 10px; font-size: .92rem; }
 .cartao-kanban strong { display: block; } .cartao-kanban p { margin: 6px 0 0; color: var(--suave); }
 .cartao-kanban:target { outline: 3px solid var(--ouro); }
-.prazo { display: inline-block; margin-top: 4px; font-size: .82rem; background: var(--nevoa); border-radius: 99px; padding: 1px 8px; }
+.prazo { display: inline-block; margin-top: 4px; font-size: .82rem; background: var(--nevoa); color: #121424; border-radius: 99px; padding: 1px 8px; }
 .prazo.vencido { background: #c0392b; color: #fff; }
 .contador { background: var(--cmcti); color: #fff; border-radius: 99px; padding: 0 8px; font-size: .8rem; }
 .fluxo { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
 .etapa { background: var(--fundo); border-radius: var(--raio); padding: 10px; } .etapa h2 { font-size: 1rem; margin-top: 0; }
 .etapas { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; counter-reset: e; }
-.etapas li { padding: 4px 12px; border-radius: 99px; background: var(--nevoa); font-size: .88rem; }
+.etapas li { padding: 4px 12px; border-radius: 99px; background: var(--nevoa); color: #121424; font-size: .88rem; }
 .etapas li.feita { background: var(--cmcti-2); color: #fff; } .etapas li.atual { background: var(--pmc); color: #fff; font-weight: 700; }
 .linha-tempo details { border-left: 3px solid var(--pmc); padding-left: 14px; margin-bottom: 10px; }
 .linha-tempo summary { font-family: "Space Grotesk", sans-serif; font-size: 1.3rem; font-weight: 700; cursor: pointer; }
 .linha-tempo h3 { text-transform: capitalize; font-size: .95rem; color: var(--suave); margin: 10px 0 4px; }
 .linha-tempo ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
 .linha-tempo time { font-variant-numeric: tabular-nums; color: var(--suave); font-size: .88rem; }
-.selo { font-size: .75rem; border-radius: 99px; padding: 1px 8px; background: var(--nevoa); }
+.selo { font-size: .75rem; border-radius: 99px; padding: 1px 8px; background: var(--nevoa); color: #121424; }
 .mem-decisao .selo { background: var(--verde); color: #fff; } .mem-reuniao .selo { background: var(--pmc); color: #fff; } .mem-marco .selo { background: var(--ouro); }
 .barras { list-style: none; padding: 0; display: grid; gap: 4px; }
 .barras li { display: grid; grid-template-columns: 9em 1fr 2em; gap: 8px; align-items: center; font-size: .9rem; }
