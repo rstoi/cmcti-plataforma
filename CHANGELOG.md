@@ -1,6 +1,8 @@
 # Histórico de versões
 
-## 1.2.0 — 06/12/2026 · Revisão visual, responsividade e busca
+## 1.2.0 — 06/12/2026 · Revisão visual, responsividade, busca e levantamento dos projetos
+- **Conteúdo:** levantamento dos projetos nos grupos institucionais (docs/PROJETOS-LEVANTAMENTO.md). Os 15 projetos ganharam objetivo e indicadores do eixo e marcos; o Campinas CT&I Experience ganhou o plano de entregas até jun/2027; o Programa ELI ganhou 10 marcos. Novos: proposta do Escritório de Projetos, informe e encaminhamento da 91ª reunião e 5 eventos institucionais.
+- **Fichas de projeto:** marcos, problema, público, recursos e indicadores em blocos recolhíveis.
 - **Novo:** busca geral em `/busca` (reuniões, deliberações, propostas, documentos, projetos, agenda e ecossistema), com campo na página inicial e item no menu.
 - **Celular:** menu recolhível (botão "Menu"; sem JavaScript o menu continua aberto) e cabeçalho compacto. O conteúdo agora começa na primeira tela.
 - **Correção:** formulários de `/participar` estouravam a largura no celular (campos de data).

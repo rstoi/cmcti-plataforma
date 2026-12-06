@@ -75,3 +75,6 @@ Os projetos estratégicos foram alinhados aos **15 do lançamento do PECTI**:
 
 ## Protótipo CMCTI-OS (Lovable), analisado em 06/12/2026
 Painel PDCA, deliberações e encaminhamentos, propostas, memória institucional e documentação foram reimplementados a partir da análise do código. O conteúdo veio das atas oficiais da 83ª à 90ª reunião, não do protótipo: o banco dele estava inacessível e os dados de exemplo estão vazios. Detalhes em [CMCTI-OS.md](CMCTI-OS.md).
+
+## Levantamento dos projetos nos grupos (06/12/2026)
+Os dois grupos institucionais foram revistos pela busca de mensagens, que alcança o histórico local desde março de 2026. Cada informação sobre os projetos foi conferida com a plataforma. O resultado organizado, com o que foi incluído e o que ainda falta, está em [PROJETOS-LEVANTAMENTO.md](PROJETOS-LEVANTAMENTO.md).

@@ -198,3 +198,8 @@ form button:not(.botao):hover { background: var(--primaria-escura); }
 }
 /* Menu numa linha também em telas médias. */
 @media (min-width: 721px) and (max-width: 1220px) { .menu a { padding: 8px 7px; font-size: .86rem; } }
+/* Fichas de projeto: marcos e detalhes recolhíveis */
+.detalhe-projeto { margin: 8px 0; border-top: 1px solid var(--linha); padding-top: 6px; }
+.detalhe-projeto summary { cursor: pointer; font-weight: 600; color: var(--primaria); padding: 4px 0; }
+.detalhe-projeto ul { margin: 6px 0; padding-left: 18px; font-size: .92rem; }
+.detalhe-projeto dl { margin: 6px 0; font-size: .92rem; } .detalhe-projeto dt { font-weight: 700; margin-top: 6px; } .detalhe-projeto dd { margin: 2px 0 0; }

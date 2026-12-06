@@ -81,3 +81,14 @@ test('cabeçalho tem menu recolhível e documentação tem título principal', a
   assert.match(t, /<script src="\/static\/menu\.js\?v=/);
   assert.equal((await get('/static/menu.js')).status, 200);
 });
+
+test('fichas do PECTI mostram marcos, recursos e indicadores do levantamento', async () => {
+  const t = await (await get('/pecti')).text();
+  assert.match(t, /Marcos e andamento \(\d+\)/);
+  assert.match(t, /Frente 1, Calendário e agenda integrada/);
+  assert.match(t, /Problema, público, recursos e indicadores/);
+  assert.match(t, /Objetivo do eixo: Ampliar a presença global de Campinas/);
+  const d = await (await get('/deliberacoes')).text();
+  assert.match(d, /Consolidar os planos de trabalho dos GTs/);
+  assert.equal((await get('/propostas/escritorio-de-projetos')).status, 200);
+});
