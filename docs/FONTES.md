@@ -72,3 +72,6 @@ Os projetos estratégicos foram alinhados aos **15 do lançamento do PECTI**:
 - os quatro projetos de Integração em Rede viraram componentes da "Plataforma Integrada da Inteligência e Conexão";
 - a Rede Neural passou a usar o nome oficial;
 - Sandbox Regulatório e Distrito de Inovação ficaram como iniciativas acompanhadas, fora dos 15.
+
+## Protótipo CMCTI-OS (Lovable), analisado em 06/12/2026
+Painel PDCA, deliberações e encaminhamentos, propostas, memória institucional e documentação foram reimplementados a partir da análise do código. O conteúdo veio das atas oficiais da 83ª à 90ª reunião, não do protótipo: o banco dele estava inacessível e os dados de exemplo estão vazios. Detalhes em [CMCTI-OS.md](CMCTI-OS.md).

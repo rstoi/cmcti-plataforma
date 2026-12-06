@@ -152,11 +152,12 @@ class Repositorio {
   // ---------- contribuições ----------
   registrarContribuicao({ tipo, dados, ciente, contato }) {
     if (!ciente) return { erro: 'É necessário declarar ciência de que o conteúdo será público e aberto.' };
-    const colecao = { evento: 'eventos', instituicao: 'instituicoes', documento: 'documentos', correcao: null }[tipo];
+    const colecao = { evento: 'eventos', instituicao: 'instituicoes', documento: 'documentos', proposta: 'propostas', correcao: null }[tipo];
     if (colecao === undefined) return { erro: 'Tipo de contribuição inválido.' };
     if (colecao) {
       const erros = validar(colecao, dados);
       if (erros.length) return { erro: 'Dados inválidos: ' + erros.join('; ') };
+      if (colecao === 'propostas' && dados.situacao !== 'rascunho') return { erro: 'Propostas enviadas pelo público entram como rascunho.' };
       if (colecao === 'documentos' && dados.situacao !== 'somente_link')
         return { erro: 'Contribuições de documentos são aceitas apenas como link público (situacao = somente_link).' };
     }
@@ -188,7 +189,7 @@ class Repositorio {
     const dados = JSON.parse(c.dados);
     transacao(this.db, () => {
       if (aprovar) {
-        const colecao = { evento: 'eventos', instituicao: 'instituicoes', documento: 'documentos' }[c.tipo];
+        const colecao = { evento: 'eventos', instituicao: 'instituicoes', documento: 'documentos', proposta: 'propostas' }[c.tipo];
         if (colecao) {
           // Revalida no momento da publicação (defesa em profundidade).
           const v = lgpd.verificarObjeto(dados, ['id', 'url', 'site', 'arquivo', 'sha256', 'lgpd_permitidos', 'fonte_url']);

@@ -12,6 +12,9 @@ const TIPOS_DOC = ['ata', 'pauta', 'plano', 'apresentacao', 'convite', 'oficio',
 const SITUACAO_PUB = ['publicado', 'somente_link', 'nao_publicado'];
 const CATEGORIAS_EVENTO = ['cmcti', 'gt', 'ecossistema', 'ciw', 'eli', 'capacitacao', 'pmc'];
 
+const SITUACAO_ENC = ['pendente', 'em_andamento', 'concluida', 'a_confirmar', 'nao_se_aplica'];
+const SITUACAO_PROPOSTA = ['rascunho', 'em_discussao', 'revisada', 'aprovada', 'arquivada'];
+
 const ID = { tipo: 'string', padrao: '^[a-z0-9][a-z0-9-]{1,80}$', obrigatorio: true };
 const DATA = { tipo: 'string', padrao: '^\\d{4}-\\d{2}-\\d{2}$' };
 const DATAHORA = { tipo: 'string', padrao: '^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?([+-]\\d{2}:\\d{2}|Z)?)?$' };
@@ -120,6 +123,42 @@ const ESQUEMAS = {
       fonte: TEXTO(300),
     },
   },
+  deliberacoes: {
+    titulo: 'Deliberações, informes e encaminhamentos das reuniões do CMCTI',
+    campos: {
+      id: ID,
+      reuniao: { ...TEXTO(80), obrigatorio: true },
+      tipo: { tipo: 'string', enum: ['deliberacao', 'encaminhamento', 'informe'], obrigatorio: true },
+      titulo: { ...TEXTO(250), obrigatorio: true },
+      descricao: TEXTO(2000),
+      resultado: { tipo: 'string', enum: ['aprovada_unanimidade', 'aprovada', 'rejeitada', 'registrada'] },
+      responsavel: TEXTO(200),
+      prazo: DATA,
+      situacao: { tipo: 'string', enum: SITUACAO_ENC, obrigatorio: true },
+      projeto: TEXTO(80),
+      proposta: TEXTO(80),
+      atualizado: DATA,
+      fonte: TEXTO(300),
+    },
+  },
+  propostas: {
+    titulo: 'Propostas apresentadas ao CMCTI (fluxo rascunho → em discussão → revisada → aprovada → arquivada)',
+    campos: {
+      id: ID,
+      titulo: { ...TEXTO(200), obrigatorio: true },
+      proponente: TEXTO(200),
+      gt: TEXTO(80),
+      projeto: TEXTO(80),
+      reuniao: TEXTO(80),
+      problema: TEXTO(2000),
+      descricao: TEXTO(3000),
+      impacto: TEXTO(2000),
+      situacao: { tipo: 'string', enum: SITUACAO_PROPOSTA, obrigatorio: true },
+      historico: LISTA(300),
+      atualizado: DATA,
+      fonte: TEXTO(300),
+    },
+  },
 };
 
 function validarCampo(nome, regra, valor, erros) {
@@ -186,4 +225,4 @@ function paraJsonSchema(colecao) {
   };
 }
 
-module.exports = { ESQUEMAS, validar, paraJsonSchema, COLECOES: Object.keys(ESQUEMAS), TIPOS_INSTITUICAO, SEGMENTOS, TIPOS_DOC, CATEGORIAS_EVENTO };
+module.exports = { ESQUEMAS, validar, paraJsonSchema, COLECOES: Object.keys(ESQUEMAS), TIPOS_INSTITUICAO, SEGMENTOS, TIPOS_DOC, CATEGORIAS_EVENTO, SITUACAO_ENC, SITUACAO_PROPOSTA };

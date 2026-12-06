@@ -23,11 +23,13 @@ function h(partes, ...vals) {
 const MENU = [
   ['/', 'Início'],
   ['/sobre', 'O CMCTI'],
+  ['/painel', 'Painel'],
   ['/reunioes', 'Reuniões'],
   ['/documentos', 'Documentos'],
   ['/pecti', 'PECTI e GTs'],
   ['/agenda', 'Agenda'],
   ['/ecossistema', 'Ecossistema'],
+  ['/memoria', 'Memória'],
   ['/dados', 'Dados abertos'],
   ['/skills', 'Skills'],
   ['/participar', 'Participar'],
@@ -80,6 +82,7 @@ ${conteudo}
   </div>
   <nav aria-label="Institucional">
     <a href="/lgpd">Central LGPD</a>
+    <a href="/documentacao">Documentação e versões</a>
     <a href="/privacidade">Aviso de privacidade</a>
     <a href="/privacidade/titular">Seus direitos (LGPD)</a>
     <a href="/termos">Termos de uso</a>
@@ -112,6 +115,8 @@ const ROTULOS = {
   poder_publico: 'Poder público', ict_pesquisa: 'ICTs', ensino: 'Ensino', empresarial: 'Empresarial', sociedade_civil: 'Sociedade civil', convidado: 'Convidado especial',
   proposto: 'Proposto', em_estruturacao: 'Em estruturação', em_execucao: 'Em execução', concluido: 'Concluído', suspenso: 'Suspenso',
   pendente: 'Pendente', aprovada: 'Aprovada', recusada: 'Recusada', aberto: 'Aberto', em_andamento: 'Em andamento', resolvido: 'Resolvido',
+  rascunho: 'Rascunho', em_discussao: 'Em discussão', revisada: 'Revisada', arquivada: 'Arquivada', concluida: 'Concluído', a_confirmar: 'A confirmar', atrasada: 'Atrasado',
+  deliberacao: 'Deliberação', encaminhamento: 'Encaminhamento', informe: 'Informe', aprovada_unanimidade: 'Aprovada por unanimidade', registrada: 'Registrada', proposta: 'Proposta',
   recebida: 'Recebida', em_analise: 'Em análise', atendida: 'Atendida', negada: 'Negada',
 };
 const rotulo = (v) => ROTULOS[v] || v;

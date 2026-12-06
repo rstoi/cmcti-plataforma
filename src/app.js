@@ -12,6 +12,7 @@ const web = require('./lib/web');
 const cripto = require('./lib/cripto');
 const lgpd = require('./lib/lgpd');
 const { registrarLgpd } = require('./routes/lgpd');
+const { registrarGestao } = require('./routes/gestao');
 
 const RAIZ = path.resolve(__dirname, '..');
 const VERSAO = require('../package.json').version;
@@ -175,7 +176,7 @@ ${lista.map((r) => {
 ${r.local ? h`<dt>Local</dt><dd>${r.local}${r.endereco ? h`<br><span class="meta">${r.endereco}</span>` : ''}</dd>` : ''}
 ${r.anfitria ? h`<dt>Anfitriã</dt><dd><a href="/ecossistema#${r.anfitria}">${(repo.obter('instituicoes', r.anfitria) || {}).nome || r.anfitria}</a></dd>` : ''}</dl>
 ${r.pauta && r.pauta.length ? h`<h2>Pauta</h2><ol>${r.pauta.map((p) => h`<li>${p}</li>`)}</ol>` : ''}
-${r.encaminhamentos && r.encaminhamentos.length ? h`<h2>Deliberações e encaminhamentos</h2><ul>${r.encaminhamentos.map((p) => h`<li>${p}</li>`)}</ul>` : ''}
+${(() => { const dl = repo.listar('deliberacoes').filter((x) => x.reuniao === r.id); return dl.length ? h`<h2>Deliberações e encaminhamentos</h2><ul class="lista">${dl.map((x) => h`<li><a href="/deliberacoes#${x.id}">${x.titulo}</a><span class="meta">${{ deliberacao: 'Deliberação', encaminhamento: 'Encaminhamento', informe: 'Informe' }[x.tipo]}${x.resultado === 'aprovada_unanimidade' ? ' · aprovada por unanimidade' : ''}${x.responsavel ? ' · ' + x.responsavel : ''}</span></li>`)}</ul>` : r.encaminhamentos && r.encaminhamentos.length ? h`<h2>Deliberações e encaminhamentos</h2><ul>${r.encaminhamentos.map((p) => h`<li>${p}</li>`)}</ul>` : ''; })()}
 ${r.observacoes ? h`<p class="nota">${r.observacoes}</p>` : ''}
 <h2>Documentos</h2>${docs.length ? h`<ul class="lista">${docs.map((d) => h`<li><a href="/documentos/${d.id}">${d.titulo}</a><span class="meta">${rotulo(d.situacao)}</span></li>`)}</ul>` : h`<p>Nenhum documento disponível ainda. Ata pendente? <a href="/participar?tipo=correcao">Avise a curadoria</a>.</p>`}
 <p class="meta">Fonte: ${r.fonte || '—'}</p></section>`);
@@ -313,19 +314,23 @@ Funcionam com assistentes de IA compatíveis e também sem IA: cada script roda 
 <label>Título <input name="titulo" required maxlength="250" value="${v('titulo')}"></label><label>Tipo <select name="tipo_documento">${TIPOS_DOC.map((t) => h`<option value="${t}"${seguro(t === v('tipo_documento') ? ' selected' : '')}>${rotulo(t)}</option>`)}</select></label>
 <label>Data <input type="date" name="data" value="${v('data')}"></label><label>Emissor <input name="emissor" maxlength="200" value="${v('emissor')}"></label>
 <label>Link oficial (URL) <input type="url" name="url" required maxlength="400" value="${v('url')}"></label><label>Resumo <textarea name="resumo" maxlength="2000" rows="3">${v('resumo')}</textarea></label>`,
+      proposta: h`<p class="nota">A proposta é publicada como <strong>rascunho</strong> após curadoria e pode ser levada à pauta de uma reunião do conselho. Descreva a ideia em termos institucionais, sem dados pessoais nem informação proprietária.</p>
+<label>Título da proposta <input name="titulo" required maxlength="200" value="${v('titulo')}"></label><label>Instituição proponente <input name="proponente" maxlength="200" value="${v('proponente')}"></label>
+<label>Grupo de Trabalho relacionado <select name="gt"><option value="">—</option>${repo.listar('gts').map((g) => h`<option value="${g.id}"${seguro(g.id === v('gt') ? ' selected' : '')}>${g.nome}</option>`)}</select></label>
+<label>Problema que resolve <textarea name="problema" required maxlength="2000" rows="3">${v('problema')}</textarea></label><label>Descrição <textarea name="descricao" required maxlength="3000" rows="5">${v('descricao')}</textarea></label><label>Impacto esperado <textarea name="impacto" maxlength="2000" rows="3">${v('impacto')}</textarea></label>`,
       correcao: h`<label>Página ou registro a corrigir/atualizar <input name="alvo" required maxlength="200" value="${v('alvo')}" placeholder="ex.: /reunioes/reuniao-090 ou projeto Hackathon"></label>
 <label>O que deve mudar <textarea name="texto" required maxlength="3000" rows="6">${v('texto')}</textarea></label><label>Fonte pública que comprova (URL, opcional) <input type="url" name="fonte_url" maxlength="400" value="${v('fonte_url')}"></label>`,
     };
     return h`<section class="bloco"><h1>Participar</h1>
-<p>Contribua com a agenda, o mapa do ecossistema, o acervo e as correções. As contribuições passam por <strong>verificação automática LGPD</strong> e por <strong>curadoria humana</strong> antes de serem publicadas. Você recebe um número de protocolo para acompanhar.</p>
-<nav class="abas">${Object.keys(campos).map((t) => h`<a href="/participar?tipo=${t}"${seguro(t === tipo ? ' aria-current="page"' : '')}>${{ evento: 'Evento', instituicao: 'Instituição', documento: 'Documento público', correcao: 'Correção/atualização' }[t]}</a>`)}</nav>
+<p>Contribua com a agenda, o mapa do ecossistema, o acervo, propostas ao conselho e correções. As contribuições passam por <strong>verificação automática LGPD</strong> e por <strong>curadoria humana</strong> antes de serem publicadas. Você recebe um número de protocolo para acompanhar.</p>
+<nav class="abas">${Object.keys(campos).map((t) => h`<a href="/participar?tipo=${t}"${seguro(t === tipo ? ' aria-current="page"' : '')}>${{ evento: 'Evento', instituicao: 'Instituição', documento: 'Documento público', proposta: 'Proposta', correcao: 'Correção/atualização' }[t]}</a>`)}</nav>
 ${erro ? h`<div class="erro" role="alert"><p>${erro}</p>${problemas.length ? h`<ul>${problemas.map((p) => h`<li>Campo <strong>${p.campo}</strong>: ${p.tipo}</li>`)}</ul>` : ''}</div>` : ''}
 <form method="post" action="/participar" class="formulario"><input type="hidden" name="tipo" value="${tipo}">
 ${campos[tipo]}<input class="armadilha" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">${campoContato(false, 'contribuicao')}${avisoCiencia}<button class="botao">Enviar para curadoria</button></form></section>`;
   };
 
   get(/^\/participar$/, (req, res, ctx) => {
-    const tipo = ['evento', 'instituicao', 'documento', 'correcao'].includes(ctx.q.get('tipo')) ? ctx.q.get('tipo') : 'evento';
+    const tipo = ['evento', 'instituicao', 'documento', 'proposta', 'correcao'].includes(ctx.q.get('tipo')) ? ctx.q.get('tipo') : 'evento';
     pagina(res, ctx, 'Participar', formularioParticipar(tipo));
   });
 
@@ -335,13 +340,14 @@ ${campos[tipo]}<input class="armadilha" name="website" tabindex="-1" autocomplet
   post(/^\/participar$/, async (req, res, ctx) => {
     if (!limEnvio.permitir(ctx.ip, 'participar')) return erroPagina(res, ctx, 429, 'Muitos envios em pouco tempo. Tente novamente em alguns minutos.');
     const c = await web.lerCorpo(req);
-    const tipo = ['evento', 'instituicao', 'documento', 'correcao'].includes(c.tipo) ? c.tipo : 'evento';
+    const tipo = ['evento', 'instituicao', 'documento', 'proposta', 'correcao'].includes(c.tipo) ? c.tipo : 'evento';
     if (c.website) return pagina(res, ctx, 'Participar', h`<section class="bloco"><p>Recebido.</p></section>`); // armadilha anti-robô
     let dados;
     const limpar = (o) => Object.fromEntries(Object.entries(o).filter(([, x]) => x !== undefined && x !== ''));
     if (tipo === 'evento') dados = limpar({ id: `${slug(c.titulo)}-${String(c.inicio || '').slice(0, 10)}`, titulo: c.titulo, inicio: dtLocal(c.inicio), fim: dtLocal(c.fim), local: c.local, organizador: c.organizador, categoria: c.categoria, url: c.url, gratuito: c.gratuito ? true : undefined, descricao: c.descricao, fonte: 'Contribuição pública via plataforma' });
     else if (tipo === 'instituicao') dados = limpar({ id: slug(c.sigla || c.nome), nome: c.nome, sigla: c.sigla, tipo: c.tipo_instituicao, site: c.site, cidade: c.cidade, descricao: c.descricao, fonte: 'Contribuição pública via plataforma' });
     else if (tipo === 'documento') dados = limpar({ id: slug(c.titulo), titulo: c.titulo, tipo: c.tipo_documento, data: c.data, emissor: c.emissor, situacao: 'somente_link', url: c.url, resumo: c.resumo, fonte: 'Contribuição pública via plataforma' });
+    else if (tipo === 'proposta') dados = limpar({ id: slug(c.titulo), titulo: c.titulo, proponente: c.proponente, gt: repo.obter('gts', c.gt) ? c.gt : undefined, problema: c.problema, descricao: c.descricao, impacto: c.impacto, situacao: 'rascunho', atualizado: new Date().toISOString().slice(0, 10), fonte: 'Contribuição pública via plataforma' });
     else dados = limpar({ alvo: c.alvo, texto: c.texto, fonte_url: c.fonte_url });
     const r = repo.registrarContribuicao({ tipo, dados, ciente: c.ciente === '1', contato: c.contato_email ? { nome: c.contato_nome, email: c.contato_email } : null });
     if (r.erro) return pagina(res, ctx, 'Participar', formularioParticipar(tipo, c, r.erro, r.problemas || []), 422);
@@ -405,6 +411,7 @@ ${campoContato(true, 'titular')}<button class="botao">Enviar solicitação</butt
   });
 
   registrarLgpd({ get, pagina, repo, cfg, raiz: RAIZ, web, docLgpd, formTitular });
+  registrarGestao({ get, pagina, repo, raiz: RAIZ, web, erroPagina });
 
   get(/^\/transparencia$/, (req, res, ctx) => {
     const est = repo.estatisticas();

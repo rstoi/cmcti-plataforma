@@ -103,3 +103,24 @@ test('agenda: importar-ics valida, converte fuso e não duplica', () => {
   assert.equal(ev[0].categoria, 'capacitacao');
   assert.equal(ev[1].inicio, '2027-03-10');
 });
+
+test('skill cmcti-deliberacoes: incluir, mudar situação, pendências e avançar proposta', () => {
+  const t = copiaIsolada();
+  const s = 'skills/cmcti-deliberacoes/scripts/deliberacoes.js';
+  let r = rodar(t, [s, 'incluir', '--reuniao', 'reuniao-090', '--tipo', 'encaminhamento', '--titulo', 'Enviar relatório do Sandbox', '--responsavel', 'SMDETI', '--prazo', '2026-11-30', '--fonte', 'Ata da 90ª reunião']);
+  assert.equal(r.status, 0, r.stderr);
+  r = rodar(t, [s, 'pendencias', '--data', '2026-12-06']);
+  assert.match(r.stdout, /Enviar relatório do Sandbox\*\* — ATRASADO/);
+  r = rodar(t, [s, 'situacao', 'e090-enviar-relatorio-do-sandbox', 'concluida']);
+  assert.equal(r.status, 0, r.stderr);
+  r = rodar(t, [s, 'incluir', '--reuniao', 'reuniao-999', '--tipo', 'informe', '--titulo', 'X', '--fonte', 'y']);
+  assert.notEqual(r.status, 0);
+  r = rodar(t, [s, 'incluir', '--reuniao', 'reuniao-090', '--tipo', 'informe', '--titulo', 'Contato', '--descricao', 'ligar para (19) 99876-5432', '--fonte', 'y']);
+  assert.notEqual(r.status, 0);
+  r = rodar(t, [s, 'proposta', 'cidades-mais-inteligentes', 'revisada', '--nota', 'Detalhamento recebido']);
+  assert.equal(r.status, 0, r.stderr);
+  const p = JSON.parse(fs.readFileSync(path.join(t, 'data/propostas.json'), 'utf8')).find((x) => x.id === 'cidades-mais-inteligentes');
+  assert.equal(p.situacao, 'revisada');
+  assert.match(p.historico.at(-1), /revisada — Detalhamento recebido/);
+  assert.equal(rodar(t, ['scripts/verificar-dados.js']).status, 0);
+});

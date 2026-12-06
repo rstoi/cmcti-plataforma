@@ -65,7 +65,7 @@ test('API: JSON, CSV, iCal, esquemas, OpenAPI, datapackage, saúde', async () =>
   assert.match(await ics.text(), /UID:ciw-2026@teste\.local/);
   assert.equal((await (await get('/api/v1/esquemas/eventos')).json()).type, 'array');
   assert.equal((await (await get('/api/v1/openapi.json')).json()).openapi, '3.1.0');
-  assert.equal((await (await get('/api/v1/datapackage.json')).json()).resources.length, 6);
+  assert.equal((await (await get('/api/v1/datapackage.json')).json()).resources.length, 8);
   const tudo = await (await get('/api/v1/dados-abertos.json')).json();
   assert.ok(tudo.documentos.length > 20);
   const s = await (await get('/saude')).json();

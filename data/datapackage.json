@@ -58,6 +58,22 @@
       "format": "json",
       "mediatype": "application/json",
       "schema": "schemas/projetos.schema.json"
+    },
+    {
+      "name": "deliberacoes",
+      "title": "Deliberações, informes e encaminhamentos das reuniões do CMCTI",
+      "path": "deliberacoes.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "schema": "schemas/deliberacoes.schema.json"
+    },
+    {
+      "name": "propostas",
+      "title": "Propostas apresentadas ao CMCTI (fluxo rascunho → em discussão → revisada → aprovada → arquivada)",
+      "path": "propostas.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "schema": "schemas/propostas.schema.json"
     }
   ]
 }
