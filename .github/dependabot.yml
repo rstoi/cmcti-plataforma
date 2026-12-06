@@ -4,6 +4,13 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
+    groups:
+      actions:            # um PR só (init e analyze do CodeQL precisam andar juntos)
+        patterns: ['*']
   - package-ecosystem: docker
     directory: /
     schedule: { interval: weekly }
+    ignore:
+      # Só versões LTS do Node: mudança de versão maior é decisão manual (ver docs/SEGURANCA.md).
+      - dependency-name: node
+        update-types: ['version-update:semver-major']

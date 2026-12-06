@@ -24,9 +24,11 @@ const res = [];
 const ok = (nome, cond, info = '') => { res.push({ nome, ok: !!cond, info }); console.log(`${cond ? 'OK   ' : 'FALHA'} ${nome}${info ? ' — ' + info : ''}`); };
 const dorme = (ms) => new Promise((r) => setTimeout(r, ms));
 const ritmo = () => dorme(COMPLETO ? 0 : 150);
-const req = async (p, o = {}) => { await ritmo(); return fetch(BASE + p, { redirect: 'manual', ...o }); };
+// Conexão recusada pela borda (ex.: nginx encerra a sessão HTTP/2 por cabeçalho abusivo) vira status 599.
+const RECUSADA = 599;
+const req = async (p, o = {}) => { await ritmo(); try { return await fetch(BASE + p, { redirect: 'manual', ...o }); } catch { return new Response('', { status: RECUSADA }); } };
 const vivo = async () => { for (let i = 0; i < 20; i++) { try { const s = (await fetch(BASE + '/static/estilo.css')).status; if (s === 200) return true; } catch { /* tenta de novo */ } await dorme(1000); } return false; };
-const NAO_PROCESSADO = [403, 429]; // recusado pela aplicação ou pela borda (nginx)
+const NAO_PROCESSADO = [403, 429, RECUSADA]; // recusado pela aplicação ou pela borda (nginx)
 
 function conectar() {
   return HTTPS ? tls.connect({ host: U.hostname, port: PORTA, servername: U.hostname, ALPNProtocols: ['http/1.1'] }) : net.connect(PORTA, U.hostname);
@@ -139,7 +141,7 @@ const form = (p, corpo, headers = {}) => req(p, { method: 'POST', headers: { 'co
     ['gigante', 'A'.repeat(7000) + '.' + 'B'.repeat(43)],
   ]) {
     const st = (await req('/admin', { headers: { cookie: cookies(v) } })).status;
-    ok(`sessão forjada (${nome}) não entra`, [303, 429].includes(st), `status ${st}`);
+    ok(`sessão forjada (${nome}) não entra`, [303, 400, 429, 431, RECUSADA].includes(st), `status ${st}`);
   }
   if (TOKEN && APELIDO) {
     const r = await form('/admin/entrar', new URLSearchParams({ apelido: APELIDO, token: TOKEN }).toString());
@@ -197,7 +199,7 @@ const form = (p, corpo, headers = {}) => req(p, { method: 'POST', headers: { 'co
   {
     let n429 = 0, total = 0;
     const rodadas = COMPLETO ? 8 : 4, simult = COMPLETO ? 50 : 25;
-    for (let i = 0; i < rodadas; i++) await Promise.all(Array.from({ length: simult }, async () => { const r = await fetch(BASE + '/busca?q=pecti'); total++; if (r.status === 429) n429++; await r.arrayBuffer(); }));
+    for (let i = 0; i < rodadas; i++) await Promise.all(Array.from({ length: simult }, async () => { try { const r = await fetch(BASE + '/busca?q=pecti'); total++; if (r.status === 429) n429++; await r.arrayBuffer(); } catch { total++; } }));
     ok('rajada de requisições é limitada por IP', n429 > 0, `${n429}/${total} recusadas com 429`);
   }
   {
