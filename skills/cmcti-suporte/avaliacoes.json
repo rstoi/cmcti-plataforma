@@ -1,0 +1,24 @@
+{
+  "casos": [
+    {
+      "id": "sem-banco",
+      "descricao": "Sem banco, falha sem expor dados",
+      "args": [
+        "skills/cmcti-suporte/scripts/sla.js",
+        "inexistente.db"
+      ],
+      "status": "erro",
+      "nao_contem": [
+        "@"
+      ]
+    },
+    {
+      "id": "prazo-titular",
+      "descricao": "A skill trata o prazo dos pedidos de titulares (LGPD art. 18)",
+      "documento_contem": [
+        "art\\. 18",
+        "prazo"
+      ]
+    }
+  ]
+}

@@ -19,7 +19,8 @@ Plataforma pública e aberta do **Conselho Municipal de Ciência, Tecnologia e I
 | **Participar** | Contribuições públicas (evento, instituição, documento, correção) com filtro LGPD automático e curadoria humana |
 | **Suporte** | Chamados com protocolo para conselheiros, Prefeitura e parceiros |
 | **LGPD** | Direitos do titular (art. 18) com prazo de 15 dias, transparência em tempo real, trilha de auditoria encadeada |
-| **Skills** | Biblioteca aberta de [skills](skills/) (`SKILL.md`) para pauta, ata, acervo, agenda, ecossistema, projetos, relatório, curadoria, suporte e operação |
+| **Skills** | Biblioteca aberta de [skills](skills/) (`SKILL.md`) para pauta, ata, acervo, agenda, ecossistema, projetos, relatório, curadoria, suporte, verificação de fontes e operação |
+| **Squad de agentes** | Agentes de IA para assessorar o conselho, montados sobre as skills, com autonomia limitada e responsável humano ([proposta](docs/SQUAD-AGENTES.md), página `/agentes`) |
 
 ## Início rápido
 

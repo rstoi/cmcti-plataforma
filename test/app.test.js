@@ -24,7 +24,7 @@ const get = (p, o = {}) => fetch(base + p, { redirect: 'manual', ...o });
 const form = (p, dados, cookie) => fetch(base + p, { method: 'POST', redirect: 'manual', headers: { 'Content-Type': 'application/x-www-form-urlencoded', ...(cookie ? { Cookie: cookie } : {}) }, body: new URLSearchParams(dados).toString() });
 
 test('todas as páginas públicas respondem 200 com aviso de natureza pública', async () => {
-  for (const p of ['/', '/sobre', '/reunioes', '/reunioes?ano=2026', '/reunioes/reuniao-086', '/documentos', '/documentos?tipo=ata', '/documentos/ata-083', '/documentos/portaria-106075-2026', '/pecti', '/agenda', '/agenda?categoria=ciw', '/ecossistema', '/ecossistema?tipo=ict&q=cpqd', '/dados', '/skills', '/skills/cmcti-ata', '/participar', '/participar?tipo=documento', '/suporte', '/privacidade', '/termos', '/privacidade/titular', '/transparencia', '/protocolo', '/admin/entrar']) {
+  for (const p of ['/', '/sobre', '/reunioes', '/reunioes?ano=2026', '/reunioes/reuniao-086', '/documentos', '/documentos?tipo=ata', '/documentos/ata-083', '/documentos/portaria-106075-2026', '/pecti', '/agenda', '/agenda?categoria=ciw', '/ecossistema', '/ecossistema?tipo=ict&q=cpqd', '/dados', '/skills', '/skills/cmcti-ata', '/agentes', '/skills/cmcti-fontes', '/participar', '/participar?tipo=documento', '/suporte', '/privacidade', '/termos', '/privacidade/titular', '/transparencia', '/protocolo', '/admin/entrar']) {
     const r = await get(p);
     assert.equal(r.status, 200, p);
     const t = await r.text();
@@ -72,6 +72,12 @@ test('API: JSON, CSV, iCal, esquemas, OpenAPI, datapackage, saúde', async () =>
   assert.equal(s.status, 'ok');
   assert.equal(s.chave_dev, false);
   assert.ok((await (await get('/api/v1/skills')).json()).length >= 10);
+  const squad = await (await get('/api/v1/agentes.json')).json();
+  assert.ok(squad.agentes.length >= 20);
+  const pag = await (await get('/agentes')).text();
+  assert.match(pag, /Verificador de fontes/);
+  assert.ok(pag.includes('href="/skills/cmcti-fontes"'));
+  assert.match(pag, /Assistente do cidadão/);
 });
 
 test('acervo: serve só arquivos catalogados como publicados e bloqueia path traversal', async () => {

@@ -1,0 +1,100 @@
+{
+  "casos": [
+    {
+      "id": "confirma-reuniao",
+      "descricao": "Reunião e data corretas são confirmadas com link",
+      "stdin": "Na 91ª reunião, em 04/12/2026, o conselho realinhou os projetos.",
+      "args": [
+        "skills/cmcti-fontes/scripts/fontes.js",
+        "verificar",
+        "-"
+      ],
+      "contem": [
+        "✓ 91ª reunião",
+        "/reunioes/reuniao-091"
+      ]
+    },
+    {
+      "id": "data-divergente",
+      "descricao": "Data errada para uma reunião existente reprova",
+      "stdin": "A 89ª reunião ocorreu em 03/10/2026.",
+      "args": [
+        "skills/cmcti-fontes/scripts/fontes.js",
+        "verificar",
+        "-"
+      ],
+      "status": "erro",
+      "contem": [
+        "data divergente"
+      ]
+    },
+    {
+      "id": "reuniao-inventada",
+      "descricao": "Reunião inexistente reprova",
+      "stdin": "A 150ª reunião aprovou o orçamento.",
+      "args": [
+        "skills/cmcti-fontes/scripts/fontes.js",
+        "verificar",
+        "-"
+      ],
+      "status": "erro",
+      "contem": [
+        "não consta"
+      ]
+    },
+    {
+      "id": "numero-sem-fonte",
+      "descricao": "Número sem fonte gera aviso e reprova no modo estrito",
+      "stdin": "O ecossistema reúne 300 empresas.",
+      "args": [
+        "skills/cmcti-fontes/scripts/fontes.js",
+        "verificar",
+        "-",
+        "--estrito"
+      ],
+      "status": "erro",
+      "contem": [
+        "número sem fonte"
+      ]
+    },
+    {
+      "id": "lei-no-catalogo",
+      "descricao": "Lei que está no catálogo é confirmada",
+      "stdin": "A Lei nº 14.739/2013 criou o conselho.",
+      "args": [
+        "skills/cmcti-fontes/scripts/fontes.js",
+        "verificar",
+        "-"
+      ],
+      "contem": [
+        "/documentos/lei-14739-2013"
+      ]
+    },
+    {
+      "id": "citar",
+      "descricao": "Encontra a fonte de um tema",
+      "args": [
+        "skills/cmcti-fontes/scripts/fontes.js",
+        "citar",
+        "sandbox"
+      ],
+      "contem": [
+        "Sandbox Regulatório",
+        "/pecti#|/deliberacoes#"
+      ]
+    },
+    {
+      "id": "sem-fonte-nao-afirma",
+      "descricao": "Tema sem fonte orienta a não afirmar",
+      "args": [
+        "skills/cmcti-fontes/scripts/fontes.js",
+        "citar",
+        "zzinexistentezz"
+      ],
+      "status": "erro",
+      "contem": [
+        "Não afirme sem fonte"
+      ]
+    }
+  ]
+}

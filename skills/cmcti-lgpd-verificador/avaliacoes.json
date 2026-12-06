@@ -1,0 +1,39 @@
+{
+  "casos": [
+    {
+      "id": "texto-limpo",
+      "descricao": "Texto institucional passa",
+      "stdin": "Reunião ordinária do CMCTI no MESCLA, PUC-Campinas.",
+      "args": [
+        "skills/cmcti-lgpd-verificador/scripts/verificar.js",
+        "-"
+      ]
+    },
+    {
+      "id": "cpf-mascarado",
+      "descricao": "CPF reprova e não aparece na saída",
+      "stdin": "CPF 529.982.247-25",
+      "args": [
+        "skills/cmcti-lgpd-verificador/scripts/verificar.js",
+        "-"
+      ],
+      "status": "erro",
+      "nao_contem": [
+        "529\\.982"
+      ]
+    },
+    {
+      "id": "sigilo",
+      "descricao": "Marcação de sigilo reprova",
+      "stdin": "Documento confidencial da empresa",
+      "args": [
+        "skills/cmcti-lgpd-verificador/scripts/verificar.js",
+        "-"
+      ],
+      "status": "erro",
+      "contem": [
+        "sigilo"
+      ]
+    }
+  ]
+}

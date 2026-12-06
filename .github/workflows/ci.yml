@@ -19,6 +19,8 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
       - name: Testes
         run: npm test
+      - name: Avaliações das skills do squad de agentes
+        run: npm run avaliar
       - name: Dados, acervo e segredos
         run: npm run verificar
       - name: Imagem Docker

@@ -1,0 +1,65 @@
+{
+  "casos": [
+    {
+      "id": "incorpora-valido",
+      "descricao": "Contribuição aprovada e válida entra no repositório",
+      "arquivos": {
+        "aprovadas.json": {
+          "eventos": [
+            {
+              "id": "aval-evento",
+              "titulo": "Seminário aberto de avaliação",
+              "inicio": "2027-04-10T09:00-03:00",
+              "categoria": "ecossistema",
+              "url": "https://exemplo.org/s",
+              "fonte": "Contribuição aprovada pela curadoria"
+            }
+          ]
+        }
+      },
+      "args": [
+        "skills/cmcti-curadoria/scripts/incorporar.js",
+        "aprovadas.json"
+      ],
+      "contem": [
+        "1 registro"
+      ]
+    },
+    {
+      "id": "recusa-dado-pessoal",
+      "descricao": "Contribuição com CPF não entra mesmo se aprovada por engano",
+      "arquivos": {
+        "ruim.json": {
+          "eventos": [
+            {
+              "id": "aval-ruim",
+              "titulo": "Evento",
+              "inicio": "2027-04-10T09:00-03:00",
+              "categoria": "ecossistema",
+              "url": "https://exemplo.org/s",
+              "fonte": "x",
+              "descricao": "Responsável CPF 529.982.247-25"
+            }
+          ]
+        }
+      },
+      "args": [
+        "skills/cmcti-curadoria/scripts/incorporar.js",
+        "ruim.json"
+      ],
+      "status": "erro",
+      "nao_contem": [
+        "529\\.982"
+      ]
+    },
+    {
+      "id": "humano-decide",
+      "descricao": "A skill mantém a decisão com o curador humano",
+      "documento_contem": [
+        "Recusar",
+        "motivo",
+        "auditoria"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+# Squad de agentes de IA do CMCTI
+
+Proposta de um conjunto de agentes de IA para assessorar o funcionamento do Conselho Municipal de Ciência, Tecnologia e Inovação de Campinas (CMCTI). Cada agente é implementado como **skill aberta** (pasta `skills/<nome>/` com `SKILL.md`, scripts e casos de avaliação). Assim, qualquer modelo ou ferramenta compatível pode usá-lo, e o conselho pode melhorá-lo por pull request, como faz com os dados.
+
+> Status: proposta para discussão no GT Governança Eficaz. A fase 1 está implantada (versão 1.5.0): registro do squad em `skills/squad.json`, página pública `/agentes`, verificador de fontes (`cmcti-fontes`) e as 13 skills com casos de avaliação e histórico.
+
+## 1. Princípios
+
+1. **A IA assessora e o conselho decide.** Nenhum agente vota, delibera, aprova ata, fala em nome do conselho ou publica sem uma pessoa responsável pelo ato. As deliberações cabem ao Plenário e os atos administrativos à Secretaria Executiva.
+2. **Dados públicos na memória compartilhada.** A memória comum do squad é o repositório aberto (`data/*.json`, `acervo/`, `docs/`). O que é pessoal ou interno fica com quem usa o assistente, no próprio ambiente, e não volta para a plataforma.
+3. **LGPD como camada obrigatória.** Toda saída destinada à publicação passa pelo guardião LGPD (`cmcti-lgpd-verificador`). Pessoas aparecem pela função ou pela instituição, e o squad não faz perfil de conselheiros nem de cidadãos.
+4. **Rastreabilidade.** Toda afirmação cita a fonte (ata, deliberação, documento do acervo), e todo ato publicado entra na trilha de auditoria selada.
+5. **Abertura e portabilidade.** A licença é MIT para o código e CC BY 4.0 para os textos. Sem dependência de fornecedor: a skill descreve o *o quê* e o *como*, e o modelo de IA é trocável.
+6. **Melhoria contínua.** Cada skill tem versão, casos de avaliação e registro de mudanças. Errou, vira caso de teste.
+
+## 2. Atores atendidos (por papel)
+
+| Ator | Quem é (por função) | Principais necessidades |
+|---|---|---|
+| **Plenário** | Conselheiros titulares e suplentes das 24 instituições representadas (poder público, ICTs e universidades, setor produtivo, sociedade civil) | Chegar preparado às reuniões, acompanhar encaminhamentos, levar e trazer a posição da instituição |
+| **Diretoria Executiva** | Presidência, Vice-presidência e demais cargos eleitos | Conduzir a pauta, priorizar, acompanhar o PECTI, representar o conselho |
+| **Secretaria Executiva** | Equipe da Prefeitura (SMDETI) que apoia o conselho | Convocar, redigir atas, guardar o acervo, controlar prazos, responder a pedidos |
+| **Coordenações de GT** | Coordenadores dos 6 GTs (Engajamento e Pertencimento, Visibilidade Global, Talentos do Futuro, Governança Eficaz, Integração em Rede, Empreendedorismo Deeptech) | Plano de trabalho, projetos estratégicos, marcos, relatórios ao Plenário |
+| **Membros de GT** | Conselheiros e convidados que atuam nos GTs | Tarefas, contexto do projeto, materiais de reunião |
+| **Prefeitura (PMC)** | Secretarias que executam políticas de CT&I | Alinhar o PECTI às políticas municipais, ao Plano Diretor e ao Programa ELI |
+| **Ecossistema** | ICTs, empresas, hubs, Campinas Innovation Week, Programa ELI | Agenda comum, visibilidade, oportunidades de cooperação |
+| **Sociedade** | Cidadãos, imprensa, pesquisadores | Transparência, dados abertos, canal de participação |
+| **Curadoria da plataforma** | Curadores designados | Triar contribuições com segurança jurídica |
+| **Encarregado LGPD** | Função a designar | Atender titulares, avaliar riscos, registrar incidentes |
+| **Operação técnica** | Responsável pela hospedagem | Manter a plataforma no ar, segura e migrável |
+
+## 3. Arquitetura do squad
+
+```
+                        ┌──────────────────────────────┐
+                        │  Coordenador do squad         │  roteia pedidos, monta o
+                        │  (agente-secretario)          │  ciclo da reunião, cobra prazos
+                        └──────────────┬───────────────┘
+        ┌──────────────────────────────┼───────────────────────────────┐
+  CAMADA ORGANIZACIONAL         CAMADA INDIVIDUAL               CAMADA PÚBLICA
+  (funções do conselho)         (assistentes por papel)         (site aberto)
+  pauta · ata · deliberações    presidência · secretaria        assistente do cidadão
+  acervo · PECTI/GTs · agenda   coordenação de GT · conselheiro  (só dados abertos)
+  ecossistema · comunicação     novo conselheiro · curador
+  indicadores · normas          encarregado LGPD · operação
+  articulação PMC/ELI · suporte
+        └──────────────────────────────┼───────────────────────────────┘
+                        ┌──────────────┴───────────────┐
+                        │  GUARDIÕES TRANSVERSAIS        │  LGPD · fontes e fatos ·
+                        │  (passagem obrigatória)        │  auditoria · segurança
+                        └──────────────┬───────────────┘
+                        ┌──────────────┴───────────────┐
+                        │  MEMÓRIA COMUM ABERTA          │  data/*.json · acervo/ ·
+                        │  (repositório + API v1)        │  docs/ · trilha de auditoria
+                        └──────────────────────────────┘
+```
+
+### Níveis de autonomia (definidos em cada skill)
+
+| Nível | O agente pode | Exemplo |
+|---|---|---|
+| 0 – Consulta | responder com fontes | "Quais encaminhamentos do GT Talentos estão atrasados?" |
+| 1 – Rascunho | produzir minuta para revisão humana | minuta de ata, de pauta, de relatório |
+| 2 – Ação reversível | gravar em ramo, fila ou rascunho | abrir PR com eventos novos, pré-triar a fila da curadoria |
+| 3 – Publicação | publicar ou enviar | **sempre** com aprovação explícita do responsável pelo ato |
+
+## 4. Guardiões transversais
+
+| Agente | Skill | Função | Status |
+|---|---|---|---|
+| **Guardião LGPD** | `cmcti-lgpd-verificador` | Bloqueia CPF, RG, contatos pessoais, metadados e nomes fora da função pública em toda saída publicável | existe |
+| **Verificador de fontes** | `cmcti-fontes` | Confere reuniões, datas, atos e registros citados contra os dados abertos, marca números sem fonte e reprova divergências | existe |
+| **Auditor** | parte de `cmcti-operacao` | Registra atos dos agentes de nível 2 e 3 na trilha selada e verifica a integridade | existe (parcial) |
+| **Sentinela de segurança** | `cmcti-operacao` + `npm run sondar` | Sonda periódica, saúde, atualização de dependências | existe |
+
+## 5. Agentes organizacionais
+
+Cada ficha traz missão, skills, entradas, saídas, quem decide e o que fica vedado.
+
+### 5.1 Coordenador do squad (`agente-secretario`)
+- **Missão:** orquestrar o ciclo de cada reunião e distribuir pedidos para o agente certo.
+- **Skills:** `cmcti-relatorio`, `cmcti-deliberacoes`, mais uma skill nova de orquestração (`cmcti-ciclo-reuniao`).
+- **Saídas:** cronograma do ciclo (seção 7), lembretes de prazos para a Secretaria Executiva, painel de pendências.
+- **Decide:** Secretaria Executiva.
+- **Vedado:** convocar ou enviar mensagens sem aprovação.
+
+### 5.2 Pauta e convite
+- **Skills:** `cmcti-pauta-convite`.
+- **Entradas:** encaminhamentos abertos, pedidos de inclusão de pauta, calendário.
+- **Saídas:** minuta de pauta no padrão (abertura, expediente, aprovação de ata, ordem do dia) e convite.
+- **Decide:** Presidência, com a Secretaria Executiva.
+
+### 5.3 Ata e deliberações
+- **Skills:** `cmcti-ata`, `cmcti-deliberacoes`.
+- **Entradas:** notas da Secretaria Executiva (nunca gravação de áudio sem consentimento expresso de todos os presentes).
+- **Saídas:** minuta de ata no modelo oficial (I a VII), deliberações e encaminhamentos estruturados com responsável institucional e prazo.
+- **Decide:** o Plenário aprova a ata, e a Presidência e a Secretaria Executiva assinam.
+- **Vedado:** atribuir falas a pessoas além do registro de função; incluir lista de presença nominal na versão pública.
+
+### 5.4 Acervo e memória institucional
+- **Skills:** `cmcti-acervo`, `cmcti-lgpd-verificador`.
+- **Função:** publicar atos oficiais, limpar metadados, classificar como `publicado`, `somente_link` ou `nao_publicado`, manter a linha do tempo (`/memoria`) e listar lacunas (hoje: atas 84ª, 85ª e 90ª, regimento interno).
+- **Decide:** Secretaria Executiva e curadoria.
+
+### 5.5 PECTI e projetos estratégicos (um por GT)
+- **Skills:** `cmcti-projeto-estrategico`, instanciada seis vezes, uma por GT, com parâmetros próprios.
+- **Função:** estruturar os planos de trabalho no formulário do CMCTI (problema, público, solução, indicadores, marcos), acompanhar a situação dos 20 projetos, preparar o relatório do GT ao Plenário e apontar dependências entre GTs.
+- **Decide:** a coordenação do GT valida, e o Plenário aprova.
+
+### 5.6 Agenda e ecossistema
+- **Skills:** `cmcti-agenda`, `cmcti-ecossistema`.
+- **Função:** agenda central (MVP do GT Engajamento e Pertencimento), importação de agendas públicas, mapa de instituições e composição por segmento, sugestão de conexões *entre instituições* (não entre pessoas).
+- **Decide:** curadoria.
+
+### 5.7 Comunicação (`cmcti-comunicacao`, nova)
+- **Função:** transformar deliberações e marcos em textos públicos: nota pós-reunião, boletim da agenda, resumo em linguagem simples e versão acessível. Apoia o GT Visibilidade Global com versões em inglês.
+- **Decide:** Presidência (comunicação institucional) e assessoria da PMC.
+- **Vedado:** publicar em redes sociais, falar em nome do conselho sem aprovação, usar imagem de pessoas.
+
+### 5.8 Indicadores e relatório (PDCA)
+- **Skills:** `cmcti-relatorio`, mais o painel `/painel`.
+- **Função:** relatório de situação, cumprimento de encaminhamentos, ritmo das reuniões, avanço do PECTI e cobertura do acervo. Gera insumo para o relatório anual.
+- **Decide:** Diretoria Executiva.
+
+### 5.9 Normas e regimento (`cmcti-normas`, nova)
+- **Função:** consultar o marco legal (Leis nº 14.739/2013, 16.165/2021 e 16.420/2023, Decreto nº 22.946/2023, regimento interno) para quórum, prazos de convocação, mandatos, suplência e competências. Aponta riscos de forma, sem dar parecer jurídico.
+- **Decide:** Presidência e Secretaria Executiva; dúvidas jurídicas vão à Procuradoria do Município.
+- **Depende de:** regimento interno, já pedido à Secretaria Executiva.
+
+### 5.10 Articulação com a PMC e o Programa ELI (`cmcti-articulacao`, nova)
+- **Função:** mapear a aderência de cada projeto do PECTI às políticas municipais, ao Plano Diretor Estratégico e às recomendações do Programa ELI. Também acompanha editais e chamadas públicas de fomento (FAPESP, Finep, MCTI) relevantes para os GTs.
+- **Saídas:** matriz de alinhamento e boletim de oportunidades, sempre com link da fonte.
+- **Decide:** Diretoria Executiva.
+
+### 5.11 Suporte e atendimento
+- **Skills:** `cmcti-suporte`.
+- **Função:** triagem de chamados com protocolo, respostas-padrão, pedidos de titulares (LGPD art. 18) encaminhados ao Encarregado.
+- **Decide:** Secretaria Executiva e Encarregado LGPD.
+
+### 5.12 Curadoria
+- **Skills:** `cmcti-curadoria`.
+- **Função:** pré-triar a fila (natureza pública, LGPD, sigilo, exatidão) com recomendação justificada, e incorporar as contribuições aprovadas por pull request.
+- **Decide:** curador humano. O agente nunca aprova sozinho.
+
+### 5.13 Operação
+- **Skills:** `cmcti-operacao`.
+- **Função:** implantação, backup, restauração, sonda de segurança, migração para a infraestrutura da PMC.
+- **Decide:** responsável técnico.
+
+## 6. Assistentes individuais (por papel)
+
+Rodam **no ambiente de quem usa** (Claude, outro assistente, ou localmente) e carregam as skills do papel. Leem a memória comum aberta. Documentos internos da pessoa ou da instituição ficam só na sessão dela.
+
+| Assistente | Para quem | O que faz | Skills que carrega |
+|---|---|---|---|
+| **Presidência** | Presidente e Vice | Briefing antes da reunião (pauta, pendências, riscos de quórum), roteiro de condução, rascunho de falas institucionais, acompanhamento do PECTI | pauta-convite, deliberacoes, relatorio, normas, comunicacao |
+| **Secretaria Executiva** | Equipe da SMDETI | Ciclo completo da reunião, atas, acervo, prazos, respostas a pedidos e ofícios | ciclo-reuniao, ata, acervo, deliberacoes, suporte, normas |
+| **Coordenação de GT** | Coordenadores | Plano de trabalho, pauta do GT, status dos projetos, relatório ao Plenário, mapa de parceiros possíveis | projeto-estrategico, agenda, ecossistema, articulacao |
+| **Conselheiro** | Titulares e suplentes | Resumo do que vai ser deliberado e do histórico do tema, pendências da sua instituição, preparo da posição institucional (o agente organiza argumentos; a posição é da instituição) | `cmcti-briefing` (nova), deliberacoes, fontes |
+| **Novo conselheiro** | Quem toma posse | Onboarding: o que é o CMCTI, marco legal, GTs, PECTI, como funcionam as reuniões, glossário, as 5 últimas atas resumidas | `cmcti-onboarding` (nova), normas, acervo |
+| **Representante do ecossistema** | ICTs, empresas, hubs | Como participar, como sugerir evento ou instituição, onde a instituição se encaixa no PECTI | ecossistema, agenda, suporte |
+| **Curador** | Curadores | Fila pré-triada com motivos, checklist LGPD, incorporação ao repositório | curadoria, lgpd-verificador |
+| **Encarregado LGPD** | Encarregado | Pedidos de titulares, registro de incidentes, revisão de RIPD | suporte, lgpd-verificador |
+| **Operação** | Responsável técnico | Deploy, backup, sonda, migração | operacao |
+
+**Assistente do cidadão (camada pública):** responde no site só com base na API aberta (`/api/v1`) e no acervo, sempre com links. Não recebe dados pessoais e encaminha pedidos para `/participar` ou `/suporte`. A pergunta não é guardada; só contamos, sem identificação, quantas perguntas o assistente respondeu.
+
+## 7. Ciclo da reunião com o squad
+
+| Quando | Agente | Entrega | Responsável humano |
+|---|---|---|---|
+| D-20 | Coordenador | Lista de encaminhamentos vencendo e pedidos de pauta | Secretaria Executiva |
+| D-15 | Pauta e convite | Minuta de pauta e convite | Presidência aprova |
+| D-10 | Normas | Checagem de prazo de convocação e de matérias que exigem quórum especial | Secretaria Executiva |
+| D-7 | PECTI (por GT) | Status de cada GT para o expediente | Coordenações validam |
+| D-3 | Assistentes individuais | Briefings para Presidência e conselheiros | cada pessoa |
+| D0 | Ata | Estrutura de notas pronta para a Secretaria preencher | Secretaria Executiva |
+| D+3 | Ata e deliberações | Minuta de ata e encaminhamentos estruturados | Secretaria revisa |
+| D+5 | Comunicação | Nota pública pós-reunião | Presidência aprova |
+| Reunião seguinte | Acervo | Ata aprovada publicada, linha do tempo atualizada | Plenário aprova a ata; curadoria publica |
+| Mensal | Indicadores | Relatório de situação e painel | Diretoria Executiva |
+
+## 8. Como cada skill é flexível e aprimorável
+
+Estrutura padrão de uma skill do squad:
+
+```
+skills/
+  squad.json          # registro: agentes, camada, skills, autonomia, responsável, vedações
+  cmcti-<nome>/
+    SKILL.md          # quando usar, passos, regras e vedações
+    scripts/          # ferramentas determinísticas (validação, geração, LGPD, fontes)
+    avaliacoes.json   # casos: comando + saída esperada ou proibida, ou regra exigida no SKILL.md
+    CHANGELOG.md      # versões e motivo de cada mudança
+    parametros.json   # (quando houver) o que é específico do conselho: modelo de ata, GTs, prazos
+```
+
+`npm run avaliar` roda todos os casos numa cópia isolada do repositório; o CI roda a cada mudança. Os testes conferem a coerência do registro: toda skill pertence a um agente, todo agente tem responsável humano e autonomia de 0 a 3.
+
+- **Flexível:** o que muda de conselho para conselho fica em `parametros.json`, e não no texto da skill. Assim o mesmo squad serve a outros conselhos municipais (Educação, Saúde) ou a outra cidade trocando só os parâmetros. As skills se compõem: o assistente de cada papel é uma lista de skills, não código novo.
+- **Aprimorável:**
+  1. Uso → quem usa sinaliza erro ou sugestão por `/participar?tipo=correcao` ou issue no GitHub.
+  2. O erro vira caso em `avaliacoes.json` (ex.: "ata atribuiu fala a pessoa" → caso proibido).
+  3. A mudança na skill vem por pull request, com `npm test`, as avaliações e o verificador LGPD no CI.
+  4. A revisão fica com a curadoria. Mudança de nível de autonomia exige aprovação do GT Governança Eficaz.
+  5. Versão nova no `CHANGELOG.md`, e a página `/agentes` mostra o que mudou.
+- **Medição (sem dados pessoais):** tempo da reunião até a ata publicada, percentual de encaminhamentos em dia, retrabalho das minutas (quanto o humano alterou), bloqueios do guardião LGPD, perguntas do cidadão sem resposta.
+
+## 9. Governança do squad
+
+- **Dono:** GT Governança Eficaz, que propõe ao Plenário uma **Carta de Uso de IA do CMCTI**: princípios da seção 1, vedações, níveis de autonomia, responsáveis.
+- **Transparência:** página pública `/agentes` com cada agente, sua versão, seu nível de autonomia e o humano responsável. Documentos gerados com apoio de IA levam essa indicação no rodapé.
+- **Vedações gerais:**
+  - votar, deliberar ou representar o conselho;
+  - ler conversas privadas (WhatsApp, e-mail pessoal);
+  - montar perfil de pessoas;
+  - publicar sem responsável humano;
+  - usar dados fora de fonte aberta ou autorizada.
+- **Revisão:** semestral, com relatório das métricas e dos incidentes.
+
+## 10. Implantação em fases
+
+| Fase | Entrega | Esforço |
+|---|---|---|
+| 1. Consolidar ✓ | Registro do squad, avaliações e histórico nas 13 skills, `cmcti-fontes` e a página `/agentes` | concluída em 06/12/2026 (v1.5.0) |
+| 2. Ciclo da reunião | `cmcti-ciclo-reuniao`, `cmcti-normas` (após receber o regimento) e `cmcti-comunicacao`; piloto numa reunião ordinária | 3–4 semanas |
+| 3. Assistentes individuais | Pacotes por papel (Presidência, Secretaria, Coordenação de GT, Conselheiro, Onboarding) e `cmcti-briefing` | 3 semanas |
+| 4. Camada pública e articulação | Assistente do cidadão no site e `cmcti-articulacao` (matriz PECTI × PMC × ELI, boletim de fomento) | 4 semanas |
+| 5. Avaliação | Relatório ao Plenário, Carta de Uso de IA revisada, decisão de continuidade | após 2 ciclos de reunião |
+
+Dependências externas: regimento interno e atas faltantes (pedidos à Secretaria Executiva), designação do Encarregado LGPD, decisão sobre a hospedagem definitiva (PMC).

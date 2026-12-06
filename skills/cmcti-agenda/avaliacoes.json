@@ -1,0 +1,70 @@
+{
+  "casos": [
+    {
+      "id": "inclui-evento-publico",
+      "descricao": "Evento público com URL é aceito e aparece no iCal",
+      "args": [
+        "skills/cmcti-agenda/scripts/agenda.js",
+        "incluir",
+        "--titulo",
+        "Demo Day Avaliação",
+        "--inicio",
+        "2027-03-12T14:00-03:00",
+        "--categoria",
+        "ecossistema",
+        "--url",
+        "https://exemplo.org/d"
+      ],
+      "contem": [
+        "demo-day-avaliacao"
+      ]
+    },
+    {
+      "id": "recusa-sigilo",
+      "descricao": "Evento marcado como confidencial é recusado",
+      "args": [
+        "skills/cmcti-agenda/scripts/agenda.js",
+        "incluir",
+        "--titulo",
+        "X",
+        "--inicio",
+        "2027-03-12T14:00-03:00",
+        "--descricao",
+        "CONFIDENCIAL"
+      ],
+      "status": "erro"
+    },
+    {
+      "id": "recusa-telefone",
+      "descricao": "Telefone pessoal na descrição é bloqueado",
+      "args": [
+        "skills/cmcti-agenda/scripts/agenda.js",
+        "incluir",
+        "--titulo",
+        "Oficina",
+        "--inicio",
+        "2027-03-12T14:00-03:00",
+        "--url",
+        "https://exemplo.org/o",
+        "--descricao",
+        "Inscrições pelo (19) 99876-5432"
+      ],
+      "status": "erro",
+      "nao_contem": [
+        "99876-5432"
+      ]
+    },
+    {
+      "id": "exporta-ics",
+      "descricao": "Exporta iCal válido",
+      "args": [
+        "skills/cmcti-agenda/scripts/agenda.js",
+        "ics"
+      ],
+      "contem": [
+        "BEGIN:VCALENDAR",
+        "END:VCALENDAR"
+      ]
+    }
+  ]
+}

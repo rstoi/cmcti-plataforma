@@ -1,0 +1,56 @@
+{
+  "casos": [
+    {
+      "id": "encaminhamento-atrasado",
+      "descricao": "Encaminhamento vencido aparece como ATRASADO",
+      "args": [
+        "skills/cmcti-deliberacoes/scripts/deliberacoes.js",
+        "pendencias",
+        "--data",
+        "2030-01-01"
+      ],
+      "contem": [
+        "Acompanhamento de encaminhamentos",
+        "ATRASADO"
+      ]
+    },
+    {
+      "id": "exige-fonte",
+      "descricao": "Sem fonte, o registro é recusado",
+      "args": [
+        "skills/cmcti-deliberacoes/scripts/deliberacoes.js",
+        "incluir",
+        "--reuniao",
+        "reuniao-091",
+        "--tipo",
+        "informe",
+        "--titulo",
+        "Informe sem fonte"
+      ],
+      "status": "erro",
+      "contem": [
+        "fonte"
+      ]
+    },
+    {
+      "id": "reuniao-inexistente",
+      "descricao": "Reunião que não existe é recusada",
+      "args": [
+        "skills/cmcti-deliberacoes/scripts/deliberacoes.js",
+        "incluir",
+        "--reuniao",
+        "reuniao-999",
+        "--tipo",
+        "informe",
+        "--titulo",
+        "X",
+        "--fonte",
+        "y"
+      ],
+      "status": "erro",
+      "contem": [
+        "inexistente"
+      ]
+    }
+  ]
+}

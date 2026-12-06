@@ -1,0 +1,46 @@
+{
+  "casos": [
+    {
+      "id": "modelo",
+      "descricao": "Modelo de proposta do CMCTI",
+      "args": [
+        "skills/cmcti-projeto-estrategico/scripts/projeto.js",
+        "modelo",
+        "--gt",
+        "talentos-futuro"
+      ],
+      "contem": [
+        "Talentos do Futuro",
+        "Indicadores e cronograma",
+        "Caráter estruturante"
+      ]
+    },
+    {
+      "id": "relatorio-por-gt",
+      "descricao": "Relatório cobre os 6 GTs",
+      "args": [
+        "skills/cmcti-projeto-estrategico/scripts/projeto.js",
+        "relatorio"
+      ],
+      "contem": [
+        "Engajamento e Pertencimento",
+        "Visibilidade Global",
+        "Talentos do Futuro",
+        "Governança Eficaz",
+        "Integração em Rede",
+        "Empreendedorismo Deeptech"
+      ]
+    },
+    {
+      "id": "projeto-inexistente",
+      "descricao": "Projeto inexistente é recusado",
+      "args": [
+        "skills/cmcti-projeto-estrategico/scripts/projeto.js",
+        "status",
+        "--id",
+        "nao-existe"
+      ],
+      "status": "erro"
+    }
+  ]
+}

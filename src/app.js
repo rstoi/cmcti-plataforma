@@ -63,6 +63,10 @@ function lerSkills() {
     .sort((a, b) => a.nome.localeCompare(b.nome));
 }
 
+function lerSquad() {
+  try { return JSON.parse(fs.readFileSync(path.join(RAIZ, 'skills', 'squad.json'), 'utf8')); } catch { return null; }
+}
+
 function criarApp(opcoes = {}) {
   const cfg = { ...configurar(opcoes.env || process.env), ...(opcoes.cfg || {}) };
   const db = opcoes.db || abrir(cfg.banco);
@@ -70,6 +74,7 @@ function criarApp(opcoes = {}) {
   const resumoCarga = repo.carregarAcervo(path.join(RAIZ, 'data'));
   repo.expurgar();
   const skills = lerSkills();
+  const squad = lerSquad();
   const limGeral = new web.Limitador({ janelaMs: 60e3, maximo: 300 });
   const limEnvio = new web.Limitador({ janelaMs: 10 * 60e3, maximo: 10 });
   const limLogin = new web.Limitador({ janelaMs: 15 * 60e3, maximo: 8 });
@@ -296,7 +301,7 @@ GET /api/v1/agenda.ics</code></pre></section>`);
     pagina(res, ctx, 'Skills', h`
 <section class="bloco"><h1>Biblioteca aberta de skills</h1>
 <p>As skills são pacotes reutilizáveis de instruções e scripts (formato aberto <a href="https://agentskills.io">Agent Skills</a>, <code>SKILL.md</code>) que automatizam tarefas do conselho: preparar pauta e convite, redigir ata, verificar LGPD, cadastrar eventos, acompanhar projetos e operar a plataforma.
-Funcionam com assistentes de IA compatíveis e também sem IA: cada script roda direto com Node.js. Estão no repositório público, na pasta <code>skills/</code>, sob licença MIT.</p>
+Funcionam com assistentes de IA compatíveis e também sem IA: cada script roda direto com Node.js. Estão no repositório público, na pasta <code>skills/</code>, sob licença MIT. Elas compõem o <a href="/agentes">squad de agentes do CMCTI</a>.</p>
 <div class="cartoes">${skills.map((s) => h`<article class="cartao"><h2><a href="/skills/${s.nome}">${s.nome}</a></h2><p>${s.descricao}</p><p class="meta">${s.arquivos.length} arquivo(s)</p></article>`)}</div></section>`);
   });
 
@@ -306,6 +311,27 @@ Funcionam com assistentes de IA compatíveis e também sem IA: cada script roda 
     pagina(res, ctx, s.nome, h`<section class="bloco"><p class="trilha"><a href="/skills">Skills</a> › ${s.nome}</p><h1>${s.nome}</h1><p class="lead">${s.descricao}</p>
 <div class="md">${seguro(markdown(s.corpo))}</div><h2>Arquivos</h2><ul>${s.arquivos.map((a) => h`<li><a href="https://github.com/rstoi/cmcti-plataforma/blob/main/${s.pasta}/${a.replace(/\\/g, '/')}"><code>${a.replace(/\\/g, '/')}</code></a></li>`)}</ul></section>`);
   });
+
+  // ------------------------------------------------------------ squad de agentes
+  const SITUACAO_AGENTE = { ativo: 'Ativo', parcial: 'Parcial', proposto: 'Proposto' };
+  get(/^\/agentes$/, (req, res, ctx) => {
+    if (!squad) return erroPagina(res, ctx, 404, 'Registro do squad não encontrado.');
+    const nomesSkills = new Set(skills.map((s) => s.nome));
+    const cartao = (a) => h`<article class="cartao" id="${a.id}"><h3>${a.nome}</h3>
+<p><span class="selo-estado">${SITUACAO_AGENTE[a.situacao] || a.situacao}</span> <span class="selo-estado" title="${squad.autonomia[a.autonomia]}">Autonomia ${a.autonomia}</span></p>
+<p>${a.missao}</p><p class="meta">Responsável humano: ${a.responsavel}</p>
+<p class="meta">Skills: ${a.skills.map((s, i) => h`${i ? ', ' : ''}${nomesSkills.has(s) ? h`<a href="/skills/${s}">${s}</a>` : s}`)}${a.proxima_skill ? h` · a criar: <code>${a.proxima_skill}</code>` : ''}</p>
+${a.vedacoes ? h`<p class="meta">Vedado: ${a.vedacoes.join('. ')}.</p>` : ''}${a.depende_de ? h`<p class="meta">Depende de: ${a.depende_de}.</p>` : ''}</article>`;
+    pagina(res, ctx, 'Squad de agentes', h`<section class="bloco"><h1>Squad de agentes de IA do CMCTI</h1>
+<p class="lead">Agentes que assessoram o funcionamento do conselho, implementados como <a href="/skills">skills abertas</a>. A IA assessora e o conselho decide: nenhum agente vota, delibera ou publica sem uma pessoa responsável.</p>
+<p>Proposta detalhada em <a href="https://github.com/rstoi/cmcti-plataforma/blob/main/docs/SQUAD-AGENTES.md">docs/SQUAD-AGENTES.md</a>; registro legível por máquina em <a href="/api/v1/agentes.json">/api/v1/agentes.json</a>. Versão do registro: ${squad.versao}.</p>
+<h2>Níveis de autonomia</h2><ul>${Object.entries(squad.autonomia).map(([n, d]) => h`<li><strong>${n}</strong> — ${d}</li>`)}</ul>
+<h2>Vedações para todos os agentes</h2><ul>${squad.vedacoes_gerais.map((v) => h`<li>${v}</li>`)}</ul></section>
+${Object.entries(squad.camadas).map(([c, titulo]) => h`<section class="bloco" id="${c}"><h2>${titulo} <span class="contador">${squad.agentes.filter((a) => a.camada === c).length}</span></h2>
+<div class="cartoes">${squad.agentes.filter((a) => a.camada === c).map(cartao)}</div></section>`)}
+<section class="bloco"><p>Para propor melhoria num agente, envie uma <a href="/participar?tipo=correcao">correção</a> ou abra uma issue no repositório. Cada erro vira um caso de avaliação da skill.</p></section>`);
+  });
+  get(/^\/api\/v1\/agentes\.json$/, (req, res) => (squad ? web.json(res, 200, squad) : web.json(res, 404, { erro: 'não encontrado' })));
 
   // ------------------------------------------------------------ participação
   const formularioParticipar = (tipo, valores = {}, erro = null, problemas = []) => {
@@ -478,6 +504,7 @@ ${campoContato(true, 'titular')}<button class="botao">Enviar solicitação</butt
       ['/api/v1/agenda.ics', { get: { summary: 'Agenda em iCalendar', responses: { 200: { description: 'text/calendar' } } } }],
       ['/api/v1/dados-abertos.json', { get: { summary: 'Todos os conjuntos', responses: { 200: { description: 'JSON' } } } }],
       ['/api/v1/skills', { get: { summary: 'Biblioteca de skills', responses: { 200: { description: 'JSON' } } } }],
+      ['/api/v1/agentes.json', { get: { summary: 'Registro do squad de agentes', responses: { 200: { description: 'JSON' } } } }],
       ['/saude', { get: { summary: 'Verificação de saúde', responses: { 200: { description: 'ok' } } } }],
     ]),
   });
@@ -485,7 +512,7 @@ ${campoContato(true, 'titular')}<button class="botao">Enviar solicitação</butt
   get(/^\/api\/v1\/?$/, (req, res) => web.json(res, 200, {
     nome: 'API de dados abertos do CMCTI Campinas', versao: VERSAO, licenca_dados: 'CC BY 4.0', licenca_codigo: 'MIT',
     colecoes: COLECOES.map((c) => ({ colecao: c, titulo: ESQUEMAS[c].titulo, json: `/api/v1/${c}.json`, csv: `/api/v1/${c}.csv`, esquema: `/api/v1/esquemas/${c}` })),
-    outros: ['/api/v1/agenda.ics', '/api/v1/dados-abertos.json', '/api/v1/datapackage.json', '/api/v1/openapi.json', '/api/v1/skills'],
+    outros: ['/api/v1/agenda.ics', '/api/v1/dados-abertos.json', '/api/v1/datapackage.json', '/api/v1/openapi.json', '/api/v1/skills', '/api/v1/agentes.json'],
   }));
   get(/^\/api\/v1\/openapi\.json$/, (req, res) => web.json(res, 200, openapi()));
   get(/^\/api\/v1\/esquemas\/([a-z]+)$/, (req, res, ctx, [, c]) => (COLECOES.includes(c) ? web.json(res, 200, paraJsonSchema(c)) : web.json(res, 404, { erro: 'coleção desconhecida' })));

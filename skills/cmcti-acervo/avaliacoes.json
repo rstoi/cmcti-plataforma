@@ -1,0 +1,47 @@
+{
+  "casos": [
+    {
+      "id": "recusa-fora-do-acervo",
+      "descricao": "Só publica arquivos dentro de acervo/",
+      "arquivos": {
+        "x.txt": "texto"
+      },
+      "args": [
+        "skills/cmcti-acervo/scripts/publicar.js",
+        "x.txt",
+        "--id",
+        "x",
+        "--titulo",
+        "X",
+        "--tipo",
+        "ata"
+      ],
+      "status": "erro",
+      "contem": [
+        "dentro de acervo"
+      ]
+    },
+    {
+      "id": "exige-identificacao",
+      "descricao": "Sem --id/--titulo/--tipo, mostra o uso e não grava",
+      "args": [
+        "skills/cmcti-acervo/scripts/publicar.js",
+        "acervo/x.pdf"
+      ],
+      "status": "erro",
+      "contem": [
+        "uso:"
+      ]
+    },
+    {
+      "id": "regras-de-publicacao",
+      "descricao": "Documento da skill mantém as vedações de publicação",
+      "documento_contem": [
+        "Nunca publique",
+        "propostas comerciais",
+        "listas de presença",
+        "somente_link"
+      ]
+    }
+  ]
+}

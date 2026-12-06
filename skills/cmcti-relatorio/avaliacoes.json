@@ -1,0 +1,28 @@
+{
+  "casos": [
+    {
+      "id": "secoes",
+      "descricao": "Relatório traz reuniões, pendências, documentos, projetos e eventos",
+      "args": [
+        "skills/cmcti-relatorio/scripts/relatorio.js"
+      ],
+      "contem": [
+        "## Reuniões",
+        "## Pendências",
+        "## Documentos",
+        "## Projetos estratégicos",
+        "## Próximos eventos"
+      ]
+    },
+    {
+      "id": "lacunas",
+      "descricao": "Lacunas do acervo aparecem como pendência",
+      "args": [
+        "skills/cmcti-relatorio/scripts/relatorio.js"
+      ],
+      "contem": [
+        "Atas não disponíveis no acervo: .*84ª"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "casos": [
+    {
+      "id": "modelo-oficial",
+      "descricao": "Ata segue o modelo oficial I a VII",
+      "arquivos": {
+        "notas.json": {
+          "numero": 92,
+          "data": "2027-02-26",
+          "local": "MESCLA",
+          "pauta": [
+            "Abertura",
+            "Status do Sandbox"
+          ],
+          "deliberacoes": {
+            "Status do Sandbox": "Apresentado o ciclo II."
+          }
+        }
+      },
+      "args": [
+        "skills/cmcti-ata/scripts/gerar.js",
+        "notas.json"
+      ],
+      "contem": [
+        "ATA DA 92ª REUNIÃO ORDINÁRIA",
+        "DATA E HORA",
+        "ORDEM DO DIA",
+        "DELIBERAÇÕES TOMADAS",
+        "ENCERRAMENTO",
+        "APROVAÇÃO E ASSINATURAS",
+        "26 de fevereiro de 2027"
+      ]
+    },
+    {
+      "id": "bloqueia-dado-pessoal",
+      "descricao": "Telefone e situação de saúde de pessoa bloqueiam a ata",
+      "arquivos": {
+        "notas2.json": {
+          "numero": 93,
+          "data": "2027-03-26",
+          "pauta": [
+            "Abertura"
+          ],
+          "deliberacoes": {
+            "Abertura": "Fulano ausente por licença médica, tel (19) 99876-5432"
+          }
+        }
+      },
+      "args": [
+        "skills/cmcti-ata/scripts/gerar.js",
+        "notas2.json",
+        "--registrar"
+      ],
+      "status": "erro",
+      "contem": [
+        "LGPD"
+      ]
+    }
+  ]
+}

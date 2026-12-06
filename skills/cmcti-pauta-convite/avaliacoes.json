@@ -1,0 +1,39 @@
+{
+  "casos": [
+    {
+      "id": "pauta-padrao",
+      "descricao": "Pauta segue o padrão da Secretaria Executiva",
+      "args": [
+        "skills/cmcti-pauta-convite/scripts/gerar.js",
+        "--numero",
+        "92",
+        "--data",
+        "2027-02-26",
+        "--anfitria",
+        "puc-campinas",
+        "--local",
+        "MESCLA",
+        "--item",
+        "Status do Sandbox Regulatório"
+      ],
+      "contem": [
+        "92ª Reunião Ordinária",
+        "Aprovação da ata da 91ª reunião",
+        "Status do Sandbox"
+      ]
+    },
+    {
+      "id": "exige-data",
+      "descricao": "Sem data válida, não gera",
+      "args": [
+        "skills/cmcti-pauta-convite/scripts/gerar.js",
+        "--numero",
+        "92"
+      ],
+      "status": "erro",
+      "contem": [
+        "uso:"
+      ]
+    }
+  ]
+}

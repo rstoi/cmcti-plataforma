@@ -7,7 +7,7 @@ const path = require('node:path');
 const { execFileSync, spawnSync } = require('node:child_process');
 const { frontmatter } = require('../src/lib/markdown');
 const raiz = path.join(__dirname, '..');
-const skills = fs.readdirSync(path.join(raiz, 'skills'));
+const skills = fs.readdirSync(path.join(raiz, 'skills'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
 
 test('toda skill tem SKILL.md com name igual à pasta e descrição útil', () => {
   assert.ok(skills.length >= 10);
@@ -16,6 +16,39 @@ test('toda skill tem SKILL.md com name igual à pasta e descrição útil', () =
     assert.equal(meta.name, s);
     assert.ok(meta.description && meta.description.length > 60 && meta.description.length <= 1024, s);
     assert.ok(corpo.trim().length > 200, s);
+  }
+});
+
+test('squad: registro coerente com as skills e com os níveis de autonomia', () => {
+  const squad = JSON.parse(fs.readFileSync(path.join(raiz, 'skills', 'squad.json'), 'utf8'));
+  const ids = new Set();
+  const usadas = new Set();
+  for (const a of squad.agentes) {
+    assert.ok(!ids.has(a.id), 'id repetido: ' + a.id); ids.add(a.id);
+    assert.ok(squad.camadas[a.camada], a.id + ': camada inválida');
+    assert.ok(['ativo', 'parcial', 'proposto'].includes(a.situacao), a.id);
+    assert.ok(Number.isInteger(a.autonomia) && a.autonomia >= 0 && a.autonomia <= 3, a.id + ': autonomia');
+    assert.ok(a.responsavel && a.responsavel.length > 3, a.id + ': sem responsável humano');
+    assert.ok(a.missao && a.skills.length, a.id);
+    for (const s of a.skills) { assert.ok(skills.includes(s), a.id + ': skill inexistente ' + s); usadas.add(s); }
+    if (a.situacao !== 'ativo') assert.ok(a.proxima_skill || a.situacao === 'parcial' || a.camada === 'publica', a.id + ': proposto sem próxima skill');
+  }
+  for (const s of skills) assert.ok(usadas.has(s), 'skill fora do squad: ' + s);
+  assert.ok(squad.vedacoes_gerais.some((v) => /deliberar/.test(v)));
+});
+
+test('toda skill tem casos de avaliação e histórico de versões', () => {
+  for (const s of skills) {
+    const dir = path.join(raiz, 'skills', s);
+    assert.ok(fs.existsSync(path.join(dir, 'CHANGELOG.md')), s + ': sem CHANGELOG.md');
+    const { casos } = JSON.parse(fs.readFileSync(path.join(dir, 'avaliacoes.json'), 'utf8'));
+    assert.ok(casos.length >= 2, s + ': poucos casos');
+    const ids = new Set();
+    for (const c of casos) {
+      assert.ok(c.id && c.descricao && !ids.has(c.id), s + ': caso sem id/descrição ou repetido'); ids.add(c.id);
+      assert.ok(c.args || c.documento_contem, s + '/' + c.id + ': caso sem verificação');
+      if (c.args) assert.match(c.args[0], new RegExp('^skills/' + s + '/scripts/'), s + '/' + c.id);
+    }
   }
 });
 

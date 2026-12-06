@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.5.0 — 06/12/2026 · Squad de agentes (fase 1)
+- **Proposta:** `docs/SQUAD-AGENTES.md` descreve o squad de agentes de IA para assessorar o CMCTI. São guardiões transversais, agentes organizacionais, assistentes por papel e uma camada pública. Cada agente tem nível de autonomia (0 a 3), responsável humano e vedações; a IA assessora e o conselho decide.
+- **Registro do squad:** `skills/squad.json`, com 26 agentes (status ativo, parcial ou proposto) e as skills de cada um. Página pública `/agentes` e API `/api/v1/agentes.json`.
+- **Nova skill `cmcti-fontes`:** verificador de fontes. Confere reuniões, datas, leis, decretos, portarias e identificadores citados num texto contra os dados abertos, aponta números sem fonte (`verificar`) e acha a fonte de um tema (`citar`).
+- **Skills padronizadas:** todas as 13 têm casos de avaliação (`avaliacoes.json`, 39 casos) e histórico (`CHANGELOG.md`). `npm run avaliar` roda os casos numa cópia isolada; o CI roda a cada push. Os testes conferem a coerência do registro (skills existentes, autonomia, responsável).
+
 ## 1.4.0 — 06/12/2026 · Endurecimento de segurança
 - **Corrigido (crítico):** uma única requisição com URL malformada derrubava o servidor. Agora toda requisição inválida recebe 400 e nenhuma falha encerra o processo.
 - **Corrigido:**

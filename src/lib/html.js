@@ -94,6 +94,7 @@ ${conteudo}
   <nav aria-label="Institucional">
     <a href="/lgpd">Central LGPD</a>
     <a href="/documentacao">Documentação e versões</a>
+    <a href="/agentes">Squad de agentes</a>
     <a href="/privacidade">Aviso de privacidade</a>
     <a href="/privacidade/titular">Seus direitos (LGPD)</a>
     <a href="/termos">Termos de uso</a>

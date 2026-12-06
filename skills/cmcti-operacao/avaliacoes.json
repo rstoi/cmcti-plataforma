@@ -1,0 +1,19 @@
+{
+  "casos": [
+    {
+      "id": "segregacao",
+      "descricao": "A operação mantém o serviço segregado e com backup",
+      "documento_contem": [
+        "backup",
+        "restaura"
+      ]
+    },
+    {
+      "id": "segredos",
+      "descricao": "Segredos nunca vão para o repositório",
+      "documento_contem": [
+        "segredo|chave"
+      ]
+    }
+  ]
+}

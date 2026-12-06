@@ -1,0 +1,38 @@
+{
+  "casos": [
+    {
+      "id": "inclui-instituicao",
+      "descricao": "Instituição com fonte é aceita",
+      "args": [
+        "skills/cmcti-ecossistema/scripts/ecossistema.js",
+        "incluir",
+        "--id",
+        "aval-ict",
+        "--nome",
+        "ICT de Avaliação",
+        "--tipo",
+        "ict",
+        "--fonte",
+        "teste"
+      ]
+    },
+    {
+      "id": "lista",
+      "descricao": "Lista as instituições do mapa",
+      "args": [
+        "skills/cmcti-ecossistema/scripts/ecossistema.js",
+        "listar"
+      ],
+      "contem": [
+        "unicamp|puc"
+      ]
+    },
+    {
+      "id": "entre-instituicoes",
+      "descricao": "O mapa é de instituições, não de pessoas",
+      "documento_contem": [
+        "instituições"
+      ]
+    }
+  ]
+}
