@@ -20,6 +20,9 @@ function h(partes, ...vals) {
   return seguro(out);
 }
 
+// Muda a cada alteração do CSS, para o navegador não usar cópia antiga em cache.
+const VERSAO_CSS = require('node:crypto').createHash('sha256').update(require('node:fs').readFileSync(require('node:path').join(__dirname, '../../public/estilo.css'))).digest('hex').slice(0, 10);
+
 const MENU = [
   ['/', 'Início'],
   ['/sobre', 'O CMCTI'],
@@ -48,7 +51,7 @@ function layout({ titulo, conteudo, caminho = '/', descricao, csrf }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titulo)} · CMCTI Campinas — plataforma aberta</title>
 <meta name="description" content="${esc(descricao || 'Plataforma aberta do Conselho Municipal de Ciência, Tecnologia e Inovação de Campinas: reuniões, atas, PECTI, agenda e dados abertos.')}">
-<link rel="stylesheet" href="/static/estilo.css">
+<link rel="stylesheet" href="/static/estilo.css?v=${VERSAO_CSS}">
 <meta name="theme-color" content="#121424">
 <meta property="og:image" content="/static/cmcti-logo.png">
 <link rel="apple-touch-icon" href="/static/cmcti-logo.png">
