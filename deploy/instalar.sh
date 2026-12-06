@@ -29,12 +29,21 @@ SITE=/etc/nginx/sites-available/cmcti.conf
 if [ ! -f /etc/letsencrypt/live/$DOMINIO/fullchain.pem ]; then
   mkdir -p /var/www/certbot
   printf 'server { listen 80; server_name %s; location /.well-known/acme-challenge/ { root /var/www/certbot; } location / { return 503; } }\n' "$DOMINIO" > "$SITE"
-  ln -sf "$SITE" /etc/nginx/sites-enabled/cmcti.conf && nginx -t && systemctl reload nginx
+  ln -sf "$SITE" /etc/nginx/sites-enabled/cmcti.conf
+  nginx -t || { rm -f /etc/nginx/sites-enabled/cmcti.conf; exit 1; }
+  systemctl reload nginx
   certbot certonly --webroot -w /var/www/certbot -d "$DOMINIO" --non-interactive --agree-tos --register-unsafely-without-email
 fi
+# Ativa o site só se a configuração do nginx inteira continuar válida (o nginx é compartilhado com outros sites do host).
+[ -f "$SITE" ] && cp "$SITE" "$SITE.anterior"
 sed "s/DOMINIO/$DOMINIO/g" "$BASE/app/deploy/nginx/cmcti.conf" > "$SITE"
 ln -sf "$SITE" /etc/nginx/sites-enabled/cmcti.conf
-nginx -t && systemctl reload nginx
+if ! nginx -t; then
+  echo "ERRO: configuração do nginx inválida; revertendo o site cmcti." >&2
+  if [ -f "$SITE.anterior" ]; then mv "$SITE.anterior" "$SITE"; else rm -f /etc/nginx/sites-enabled/cmcti.conf; fi
+  nginx -t && exit 1
+fi
+systemctl reload nginx
 # backup diário (03:17) do banco da plataforma, com rotação de 14 cópias
 cat > /etc/cron.d/cmcti-backup <<CRON
 17 3 * * * root cd $BASE/app/deploy && docker compose exec -T app node scripts/backup.js /dados/backups >> /var/log/cmcti-backup.log 2>&1
