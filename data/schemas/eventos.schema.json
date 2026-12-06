@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rstoi/cmcti-plataforma/data/schemas/eventos.schema.json",
+  "title": "Agenda do ecossistema de CT&I de Campinas",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "titulo",
+      "inicio",
+      "categoria"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{1,80}$"
+      },
+      "titulo": {
+        "type": "string",
+        "maxLength": 200
+      },
+      "inicio": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?([+-]\\d{2}:\\d{2}|Z)?)?$"
+      },
+      "fim": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?([+-]\\d{2}:\\d{2}|Z)?)?$"
+      },
+      "local": {
+        "type": "string",
+        "maxLength": 250
+      },
+      "organizador": {
+        "type": "string",
+        "maxLength": 200
+      },
+      "categoria": {
+        "type": "string",
+        "enum": [
+          "cmcti",
+          "gt",
+          "ecossistema",
+          "ciw",
+          "eli",
+          "capacitacao",
+          "pmc"
+        ]
+      },
+      "url": {
+        "type": "string",
+        "pattern": "^https?://[^\\s]+$"
+      },
+      "gratuito": {
+        "type": "boolean"
+      },
+      "descricao": {
+        "type": "string",
+        "maxLength": 2000
+      },
+      "fonte": {
+        "type": "string",
+        "maxLength": 300
+      }
+    }
+  }
+}

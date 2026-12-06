@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rstoi/cmcti-plataforma/data/schemas/instituicoes.schema.json",
+  "title": "Instituições do ecossistema de inovação de Campinas",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "nome",
+      "tipo"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{1,80}$"
+      },
+      "nome": {
+        "type": "string",
+        "maxLength": 200
+      },
+      "sigla": {
+        "type": "string",
+        "maxLength": 40
+      },
+      "tipo": {
+        "type": "string",
+        "enum": [
+          "orgao_publico",
+          "empresa_publica",
+          "ict",
+          "universidade",
+          "ensino_tecnico",
+          "empresa",
+          "startup",
+          "hub",
+          "parque_tecnologico",
+          "incubadora",
+          "aceleradora",
+          "associacao",
+          "sindicato",
+          "fomento",
+          "outro"
+        ]
+      },
+      "segmento_cmcti": {
+        "type": "string",
+        "enum": [
+          "poder_publico",
+          "ict_pesquisa",
+          "ensino",
+          "empresarial",
+          "sociedade_civil",
+          "convidado"
+        ]
+      },
+      "membro_cmcti": {
+        "type": "boolean"
+      },
+      "site": {
+        "type": "string",
+        "pattern": "^https?://[^\\s]+$"
+      },
+      "cidade": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "descricao": {
+        "type": "string",
+        "maxLength": 1000
+      },
+      "fonte": {
+        "type": "string",
+        "maxLength": 300
+      }
+    }
+  }
+}

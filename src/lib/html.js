@@ -1,0 +1,109 @@
+// Renderização HTML no servidor (sem framework, sem recursos de terceiros).
+'use strict';
+
+const esc = (v) =>
+  String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+/** Template tag: escapa interpolações, exceto valores marcados com seguro(). */
+class Seguro { constructor(s) { this.s = s; } toString() { return this.s; } }
+const seguro = (s) => new Seguro(String(s));
+function h(partes, ...vals) {
+  let out = '';
+  partes.forEach((p, i) => {
+    out += p;
+    if (i < vals.length) {
+      const v = vals[i];
+      if (Array.isArray(v)) out += v.map((x) => (x instanceof Seguro ? x.s : esc(x))).join('');
+      else out += v instanceof Seguro ? v.s : esc(v);
+    }
+  });
+  return seguro(out);
+}
+
+const MENU = [
+  ['/', 'Início'],
+  ['/sobre', 'O CMCTI'],
+  ['/reunioes', 'Reuniões'],
+  ['/documentos', 'Documentos'],
+  ['/pecti', 'PECTI e GTs'],
+  ['/agenda', 'Agenda'],
+  ['/ecossistema', 'Ecossistema'],
+  ['/dados', 'Dados abertos'],
+  ['/skills', 'Skills'],
+  ['/participar', 'Participar'],
+  ['/suporte', 'Suporte'],
+];
+
+function layout({ titulo, conteudo, caminho = '/', descricao, csrf }) {
+  const nav = MENU.map(([href, rotulo]) =>
+    h`<a href="${href}"${seguro(caminho === href || (href !== '/' && caminho.startsWith(href)) ? ' aria-current="page"' : '')}>${rotulo}</a>`
+  );
+  return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(titulo)} · CMCTI Campinas — plataforma aberta</title>
+<meta name="description" content="${esc(descricao || 'Plataforma aberta do Conselho Municipal de Ciência, Tecnologia e Inovação de Campinas: reuniões, atas, PECTI, agenda e dados abertos.')}">
+<link rel="stylesheet" href="/static/estilo.css">
+<link rel="icon" href="/static/icone.svg" type="image/svg+xml">
+${csrf ? `<meta name="csrf" content="${esc(csrf)}">` : ''}
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="aviso-publico" role="note">
+  <strong>Plataforma pública e aberta.</strong> Tudo o que é publicado aqui fica disponível para qualquer pessoa, sob licença aberta.
+  <strong>Não envie</strong> dados pessoais nem informações proprietárias, sigilosas ou protegidas.
+  <a href="/privacidade">Saiba mais</a>
+</div>
+<header class="topo">
+  <a class="marca" href="/"><span class="selo" aria-hidden="true">CT&amp;I</span><span>CMCTI Campinas<small>plataforma aberta do ecossistema de inovação</small></span></a>
+  <nav aria-label="Principal">${nav.join('')}</nav>
+</header>
+<main id="conteudo">
+${conteudo}
+</main>
+<footer class="rodape">
+  <div>
+    <p><strong>Conselho Municipal de Ciência, Tecnologia e Inovação de Campinas</strong>. Esta plataforma é uma contribuição pública e aberta da Baita Aceleradora no âmbito do CMCTI. Não é o portal oficial da Prefeitura Municipal de Campinas.</p>
+    <p>Código sob licença <a href="https://opensource.org/license/mit">MIT</a>. Dados e textos sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">CC BY 4.0</a>. Atos oficiais são de domínio público.
+    Código-fonte: <a href="https://github.com/rstoi/cmcti-plataforma">github.com/rstoi/cmcti-plataforma</a></p>
+  </div>
+  <nav aria-label="Institucional">
+    <a href="/privacidade">Privacidade e LGPD</a>
+    <a href="/privacidade/titular">Seus direitos (LGPD)</a>
+    <a href="/termos">Termos de uso</a>
+    <a href="/protocolo">Consultar protocolo</a>
+    <a href="/transparencia">Transparência da plataforma</a>
+    <a href="/admin">Área de curadoria</a>
+  </nav>
+</footer>
+</body>
+</html>`;
+}
+
+const fmtData = (iso) => {
+  if (!iso) return '';
+  const [a, m, d] = String(iso).slice(0, 10).split('-');
+  return `${d}/${m}/${a}`;
+};
+const fmtHora = (iso) => (String(iso).length > 10 ? String(iso).slice(11, 16) : '');
+
+const ROTULOS = {
+  ordinaria: 'Ordinária', extraordinaria: 'Extraordinária', workshop: 'Workshop', posse: 'Posse', gt: 'GT', outra: 'Outra',
+  prevista: 'Prevista', realizada: 'Realizada', cancelada: 'Cancelada', adiada: 'Adiada',
+  publicado: 'Arquivo no acervo', somente_link: 'Link para fonte oficial', nao_publicado: 'Não publicado',
+  ata: 'Ata', pauta: 'Pauta', plano: 'Plano', apresentacao: 'Apresentação', convite: 'Convite', oficio: 'Ofício', lei: 'Lei',
+  decreto: 'Decreto/Portaria', regimento: 'Regimento', relatorio: 'Relatório', formulario: 'Formulário', noticia: 'Notícia', outro: 'Outro',
+  cmcti: 'CMCTI', ecossistema: 'Ecossistema', ciw: 'Campinas Innovation Week', eli: 'Programa ELI', capacitacao: 'Capacitação', pmc: 'Prefeitura',
+  orgao_publico: 'Órgão público', empresa_publica: 'Empresa pública', ict: 'ICT / pesquisa', universidade: 'Universidade', ensino_tecnico: 'Ensino técnico',
+  empresa: 'Empresa', startup: 'Startup', hub: 'Hub de inovação', parque_tecnologico: 'Parque tecnológico', incubadora: 'Incubadora',
+  aceleradora: 'Aceleradora', associacao: 'Associação', sindicato: 'Sindicato', fomento: 'Fomento',
+  poder_publico: 'Poder público', ict_pesquisa: 'ICTs', ensino: 'Ensino', empresarial: 'Empresarial', sociedade_civil: 'Sociedade civil', convidado: 'Convidado especial',
+  proposto: 'Proposto', em_estruturacao: 'Em estruturação', em_execucao: 'Em execução', concluido: 'Concluído', suspenso: 'Suspenso',
+  pendente: 'Pendente', aprovada: 'Aprovada', recusada: 'Recusada', aberto: 'Aberto', em_andamento: 'Em andamento', resolvido: 'Resolvido',
+  recebida: 'Recebida', em_analise: 'Em análise', atendida: 'Atendida', negada: 'Negada',
+};
+const rotulo = (v) => ROTULOS[v] || v;
+
+module.exports = { esc, h, seguro, layout, fmtData, fmtHora, rotulo, MENU };

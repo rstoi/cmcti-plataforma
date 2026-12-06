@@ -1,0 +1,9 @@
+.git
+node_modules
+var
+deploy/.env
+deploy/dados
+*.db
+*.db-wal
+*.db-shm
+.env

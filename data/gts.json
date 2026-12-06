@@ -1,0 +1,8 @@
+[
+  {"id":"engajamento-pertencimento","nome":"Engajamento e Pertencimento","objetivo":"Engajar o ecossistema de CT&I de Campinas e aproximar a população do seu patrimônio científico e tecnológico.","escopo":["Agenda central de eventos do ecossistema","Comunicação do CMCTI e do PECTI","Campinas CT&I Experience"],"situacao":"ativo","fonte":"Atas da 84ª e 86ª reuniões"},
+  {"id":"visibilidade-global","nome":"Visibilidade Global","objetivo":"Projetar Campinas internacionalmente como polo de ciência, tecnologia e inovação.","escopo":["Hubs e polos tecnológicos estratégicos","Internacionalização, feiras e eventos globais"],"situacao":"ativo","fonte":"Ata da 86ª reunião"},
+  {"id":"talentos-futuro","nome":"Talentos do Futuro","objetivo":"Formar, atrair e fixar talentos no polo científico-tecnológico.","escopo":["Capacitação","Inclusão","Hackathons","Residência tecnológica"],"situacao":"ativo","fonte":"Ata da 86ª reunião"},
+  {"id":"governanca-eficaz","nome":"Governança Eficaz","objetivo":"Fortalecer a governança do ecossistema, do CMCTI e do plano, incluindo instrumentos de financiamento.","escopo":["Fundo Municipal de Inovação","Rede do ecossistema","Programa ELI"],"situacao":"ativo","fonte":"Ata da 86ª reunião"},
+  {"id":"integracao-rede","nome":"Integração em Rede","objetivo":"Conectar os atores do ecossistema e gerar negócios e cooperação.","escopo":["Matchmaking","Vitrine tecnológica","Observatório e indicadores","Geração de negócios"],"situacao":"ativo","fonte":"Ata da 86ª reunião"},
+  {"id":"empreendedorismo-deeptech","nome":"Empreendedorismo Deeptech","objetivo":"Estimular startups de base científica e tecnológica e o acesso a capital.","escopo":["Programa Campinas Deeptech Global"],"situacao":"ativo","fonte":"Ata da 86ª reunião"}
+]

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rstoi/cmcti-plataforma/data/schemas/projetos.schema.json",
+  "title": "Projetos estratégicos do PECTI 2026-2028",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "gt",
+      "titulo",
+      "situacao"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{1,80}$"
+      },
+      "gt": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "titulo": {
+        "type": "string",
+        "maxLength": 200
+      },
+      "problema": {
+        "type": "string",
+        "maxLength": 2000
+      },
+      "publico": {
+        "type": "string",
+        "maxLength": 500
+      },
+      "descricao": {
+        "type": "string",
+        "maxLength": 3000
+      },
+      "recursos": {
+        "type": "string",
+        "maxLength": 1000
+      },
+      "indicadores": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 300
+        }
+      },
+      "marcos": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 300
+        }
+      },
+      "situacao": {
+        "type": "string",
+        "enum": [
+          "proposto",
+          "em_estruturacao",
+          "em_execucao",
+          "concluido",
+          "suspenso"
+        ]
+      },
+      "atualizado": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "fonte": {
+        "type": "string",
+        "maxLength": 300
+      }
+    }
+  }
+}

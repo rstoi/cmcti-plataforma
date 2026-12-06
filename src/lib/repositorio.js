@@ -1,0 +1,331 @@
+// Camada de serviço: dados abertos, contribuições, chamados, direitos do titular,
+// retenção e auditoria. Toda regra LGPD estrutural passa por aqui.
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const { transacao } = require('./db');
+const { validar, COLECOES } = require('./esquemas');
+const lgpd = require('./lgpd');
+const cripto = require('./cripto');
+
+const VERSAO_CIENCIA = '2026-12-05';
+const DIAS = 24 * 60 * 60 * 1000;
+// Prazos de retenção de dados de contato (documentados em docs/lgpd/RETENCAO.md)
+const RETENCAO_DIAS = { contribuicao: 90, chamado: 180, titular: 365 * 5 };
+const PRAZO_TITULAR_DIAS = 15; // LGPD art. 19, II
+const DIREITOS = {
+  confirmacao: 'Confirmação da existência de tratamento (art. 18, I)',
+  acesso: 'Acesso aos dados (art. 18, II)',
+  correcao: 'Correção de dados incompletos, inexatos ou desatualizados (art. 18, III)',
+  anonimizacao: 'Anonimização, bloqueio ou eliminação (art. 18, IV)',
+  portabilidade: 'Portabilidade (art. 18, V)',
+  eliminacao: 'Eliminação dos dados tratados com consentimento (art. 18, VI)',
+  compartilhamento: 'Informação sobre compartilhamento (art. 18, VII)',
+  revogacao: 'Revogação do consentimento (art. 18, IX)',
+  oposicao: 'Oposição a tratamento (art. 18, § 2º)',
+};
+
+const agora = () => new Date().toISOString();
+
+class Repositorio {
+  constructor(db, { chaveDados, chaveHmac, raiz }) {
+    this.db = db;
+    this.chave = chaveDados; // Buffer(32)
+    this.chaveHmac = chaveHmac;
+    this.raiz = raiz;
+  }
+
+  // ---------- dados abertos ----------
+  carregarAcervo(dirDados) {
+    const resumo = {};
+    transacao(this.db, () => {
+      this.db.prepare("DELETE FROM registros WHERE origem = 'acervo'").run();
+      const ins = this.db.prepare(
+        "INSERT OR REPLACE INTO registros (colecao, id, dados, origem, atualizado) VALUES (?, ?, ?, 'acervo', ?)"
+      );
+      for (const col of COLECOES) {
+        const arq = path.join(dirDados, `${col}.json`);
+        if (!fs.existsSync(arq)) continue;
+        const itens = JSON.parse(fs.readFileSync(arq, 'utf8'));
+        for (const it of itens) {
+          const erros = validar(col, it);
+          if (erros.length) throw new Error(`${col}/${it.id}: ${erros.join('; ')}`);
+          ins.run(col, it.id, JSON.stringify(it), agora());
+        }
+        resumo[col] = itens.length;
+      }
+    });
+    return resumo;
+  }
+
+  listar(colecao, filtro = {}) {
+    if (!COLECOES.includes(colecao)) return null;
+    let itens = this.db
+      .prepare('SELECT dados, origem FROM registros WHERE colecao = ?')
+      .all(colecao)
+      .map((r) => JSON.parse(r.dados));
+    for (const [k, v] of Object.entries(filtro)) {
+      if (v === undefined || v === '') continue;
+      if (k === 'q') {
+        const q = String(v).toLowerCase();
+        itens = itens.filter((i) => JSON.stringify(i).toLowerCase().includes(q));
+      } else itens = itens.filter((i) => String(i[k]) === String(v));
+    }
+    const chave = { reunioes: 'data', eventos: 'inicio', documentos: 'data' }[colecao];
+    if (chave) itens.sort((a, b) => String(b[chave] || '').localeCompare(String(a[chave] || '')));
+    else itens.sort((a, b) => String(a.nome || a.titulo || a.id).localeCompare(String(b.nome || b.titulo || b.id), 'pt-BR'));
+    return itens;
+  }
+
+  obter(colecao, id) {
+    const r = this.db.prepare('SELECT dados FROM registros WHERE colecao = ? AND id = ?').get(colecao, id);
+    return r ? JSON.parse(r.dados) : null;
+  }
+
+  exportarTudo() {
+    const out = {};
+    for (const c of COLECOES) out[c] = this.listar(c);
+    return out;
+  }
+
+  // ---------- contatos (único dado pessoal; cifrado e com validade) ----------
+  _criarContato({ nome, email, finalidade, baseLegal }) {
+    if (!this.chave) throw new Error('CMCTI_CHAVE_DADOS não configurada: não é possível guardar contato.');
+    const criado = new Date();
+    const expira = new Date(criado.getTime() + RETENCAO_DIAS[finalidade] * DIAS);
+    const r = this.db
+      .prepare(
+        `INSERT INTO contatos (nome_cifrado, email_cifrado, email_hash, finalidade, base_legal, criado, expira)
+         VALUES (?, ?, ?, ?, ?, ?, ?)`
+      )
+      .run(
+        nome ? cripto.cifrar(this.chave, nome) : null,
+        cripto.cifrar(this.chave, email.trim().toLowerCase()),
+        cripto.hmac(this.chaveHmac, email.trim().toLowerCase()),
+        finalidade,
+        baseLegal,
+        criado.toISOString(),
+        expira.toISOString()
+      );
+    return Number(r.lastInsertRowid);
+  }
+
+  lerContato(id) {
+    const c = this.db.prepare('SELECT * FROM contatos WHERE id = ?').get(id);
+    if (!c) return null;
+    return {
+      id: c.id,
+      nome: c.nome_cifrado ? cripto.decifrar(this.chave, c.nome_cifrado) : null,
+      email: cripto.decifrar(this.chave, c.email_cifrado),
+      finalidade: c.finalidade,
+      base_legal: c.base_legal,
+      criado: c.criado,
+      expira: c.expira,
+    };
+  }
+
+  /** Dados de um titular (art. 18, II e V) — localizados por HMAC do e-mail. */
+  dadosDoTitular(email) {
+    const h = cripto.hmac(this.chaveHmac, String(email).trim().toLowerCase());
+    const contatos = this.db.prepare('SELECT id FROM contatos WHERE email_hash = ?').all(h).map((r) => this.lerContato(r.id));
+    const ids = contatos.map((c) => c.id);
+    const em = (tabela) =>
+      ids.length ? this.db.prepare(`SELECT protocolo FROM ${tabela} WHERE contato_id IN (${ids.map(() => '?').join(',')})`).all(...ids).map((r) => r.protocolo) : [];
+    return { contatos, contribuicoes: em('contribuicoes'), chamados: em('chamados'), solicitacoes: em('solicitacoes_titular') };
+  }
+
+  /** Eliminação a pedido do titular (art. 18, VI). Mantém o protocolo da solicitação em curso. */
+  eliminarTitular(email, manterContatoId = null) {
+    const h = cripto.hmac(this.chaveHmac, String(email).trim().toLowerCase());
+    const r = this.db.prepare('DELETE FROM contatos WHERE email_hash = ? AND id IS NOT ?').run(h, manterContatoId);
+    return Number(r.changes);
+  }
+
+  /** Expurgo por prazo de retenção (executado diariamente). */
+  expurgar(referencia = new Date()) {
+    const r = this.db.prepare('DELETE FROM contatos WHERE expira <= ?').run(referencia.toISOString());
+    const n = Number(r.changes);
+    if (n) this.auditar('sistema', 'retencao.expurgo', 'contatos', `${n} contato(s) eliminado(s) por prazo`);
+    return n;
+  }
+
+  // ---------- contribuições ----------
+  registrarContribuicao({ tipo, dados, ciente, contato }) {
+    if (!ciente) return { erro: 'É necessário declarar ciência de que o conteúdo será público e aberto.' };
+    const colecao = { evento: 'eventos', instituicao: 'instituicoes', documento: 'documentos', correcao: null }[tipo];
+    if (colecao === undefined) return { erro: 'Tipo de contribuição inválido.' };
+    if (colecao) {
+      const erros = validar(colecao, dados);
+      if (erros.length) return { erro: 'Dados inválidos: ' + erros.join('; ') };
+      if (colecao === 'documentos' && dados.situacao !== 'somente_link')
+        return { erro: 'Contribuições de documentos são aceitas apenas como link público (situacao = somente_link).' };
+    }
+    const v = lgpd.verificarObjeto(dados, ['id', 'url', 'site', 'arquivo', 'sha256', 'fonte_url']);
+    if (!v.ok) return { erro: lgpd.explicar(v.problemas), problemas: v.problemas.map((p) => ({ campo: p.campo, tipo: p.rotulo })) };
+    const protocolo = cripto.protocolo('CTB');
+    transacao(this.db, () => {
+      const contatoId = contato && contato.email
+        ? this._criarContato({ ...contato, finalidade: 'contribuicao', baseLegal: 'art. 7º, I (consentimento) — retorno sobre a contribuição' })
+        : null;
+      this.db
+        .prepare('INSERT INTO contribuicoes (protocolo, tipo, dados, ciencia, criado, contato_id) VALUES (?, ?, ?, ?, ?, ?)')
+        .run(protocolo, tipo, JSON.stringify(dados), VERSAO_CIENCIA, agora(), contatoId);
+    });
+    return { protocolo };
+  }
+
+  listarContribuicoes(estado = 'pendente') {
+    return this.db
+      .prepare('SELECT protocolo, tipo, dados, estado, motivo, criado, decidido, contato_id FROM contribuicoes WHERE estado = ? ORDER BY criado')
+      .all(estado)
+      .map((r) => ({ ...r, dados: JSON.parse(r.dados), tem_contato: r.contato_id != null, contato_id: undefined }));
+  }
+
+  decidirContribuicao(protocolo, { aprovar, motivo, ator }) {
+    const c = this.db.prepare('SELECT * FROM contribuicoes WHERE protocolo = ?').get(protocolo);
+    if (!c) return { erro: 'Contribuição não encontrada.' };
+    if (c.estado !== 'pendente') return { erro: 'Contribuição já decidida.' };
+    const dados = JSON.parse(c.dados);
+    transacao(this.db, () => {
+      if (aprovar) {
+        const colecao = { evento: 'eventos', instituicao: 'instituicoes', documento: 'documentos' }[c.tipo];
+        if (colecao) {
+          // Revalida no momento da publicação (defesa em profundidade).
+          const v = lgpd.verificarObjeto(dados, ['id', 'url', 'site', 'arquivo', 'sha256', 'fonte_url']);
+          if (!v.ok) throw new Error(lgpd.explicar(v.problemas));
+          this.db
+            .prepare("INSERT OR REPLACE INTO registros (colecao, id, dados, origem, atualizado) VALUES (?, ?, ?, 'contribuicao', ?)")
+            .run(colecao, dados.id, JSON.stringify(dados), agora());
+        }
+      }
+      this.db
+        .prepare('UPDATE contribuicoes SET estado = ?, motivo = ?, decidido = ? WHERE protocolo = ?')
+        .run(aprovar ? 'aprovada' : 'recusada', motivo || null, agora(), protocolo);
+      this.auditar(ator, aprovar ? 'contribuicao.aprovar' : 'contribuicao.recusar', protocolo, motivo || null);
+    });
+    return { ok: true };
+  }
+
+  consultarProtocolo(protocolo) {
+    const p = String(protocolo || '').trim().toUpperCase();
+    const c = this.db.prepare('SELECT protocolo, tipo, estado, motivo, criado, decidido FROM contribuicoes WHERE protocolo = ?').get(p);
+    if (c) return { natureza: 'contribuição', ...c };
+    const h = this.db.prepare('SELECT protocolo, categoria, assunto, estado, resposta, criado, atualizado FROM chamados WHERE protocolo = ?').get(p);
+    if (h) return { natureza: 'chamado de suporte', ...h };
+    const s = this.db.prepare('SELECT protocolo, direito, estado, resposta, criado, prazo, concluido FROM solicitacoes_titular WHERE protocolo = ?').get(p);
+    if (s) return { natureza: 'solicitação de titular (LGPD)', ...s };
+    return null;
+  }
+
+  // ---------- suporte e assistência ----------
+  abrirChamado({ categoria, assunto, descricao, contato }) {
+    const cats = ['suporte', 'duvida', 'acesso', 'sugestao', 'incidente'];
+    if (!cats.includes(categoria)) return { erro: 'Categoria inválida.' };
+    if (!assunto || !descricao) return { erro: 'Informe assunto e descrição.' };
+    if (!contato || !contato.email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contato.email))
+      return { erro: 'Informe um e-mail válido para receber a resposta (fica cifrado e é apagado após o prazo).' };
+    const protocolo = cripto.protocolo('SUP');
+    transacao(this.db, () => {
+      const contatoId = this._criarContato({ ...contato, finalidade: 'chamado', baseLegal: 'art. 7º, I e V — atendimento solicitado pelo titular' });
+      const t = agora();
+      this.db
+        .prepare('INSERT INTO chamados (protocolo, categoria, assunto, descricao, criado, atualizado, contato_id) VALUES (?, ?, ?, ?, ?, ?, ?)')
+        .run(protocolo, categoria, lgpd.mascarar(assunto).slice(0, 200), lgpd.mascarar(descricao).slice(0, 4000), t, t, contatoId);
+    });
+    return { protocolo };
+  }
+
+  listarChamados(estado) {
+    const sql = estado ? 'SELECT * FROM chamados WHERE estado = ? ORDER BY criado' : 'SELECT * FROM chamados ORDER BY criado DESC';
+    return (estado ? this.db.prepare(sql).all(estado) : this.db.prepare(sql).all()).map((r) => ({ ...r, contato_id: undefined, tem_contato: r.contato_id != null }));
+  }
+
+  responderChamado(protocolo, { estado, resposta, ator }) {
+    if (!['aberto', 'em_andamento', 'resolvido'].includes(estado)) return { erro: 'Estado inválido.' };
+    const r = this.db.prepare('UPDATE chamados SET estado = ?, resposta = ?, atualizado = ? WHERE protocolo = ?').run(estado, lgpd.mascarar(resposta || ''), agora(), protocolo);
+    if (!Number(r.changes)) return { erro: 'Chamado não encontrado.' };
+    this.auditar(ator, 'chamado.atualizar', protocolo, estado);
+    return { ok: true };
+  }
+
+  // ---------- direitos do titular (LGPD art. 18) ----------
+  registrarSolicitacaoTitular({ direito, detalhes, contato }) {
+    if (!DIREITOS[direito]) return { erro: 'Direito inválido.' };
+    if (!contato || !contato.email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contato.email))
+      return { erro: 'Informe o e-mail usado na plataforma para localizarmos seus dados.' };
+    const protocolo = cripto.protocolo('LGPD');
+    const criado = new Date();
+    const prazo = new Date(criado.getTime() + PRAZO_TITULAR_DIAS * DIAS);
+    transacao(this.db, () => {
+      const contatoId = this._criarContato({ ...contato, finalidade: 'titular', baseLegal: 'art. 7º, II — cumprimento de obrigação legal (art. 18 e 19)' });
+      this.db
+        .prepare('INSERT INTO solicitacoes_titular (protocolo, direito, detalhes, criado, prazo, contato_id) VALUES (?, ?, ?, ?, ?, ?)')
+        .run(protocolo, direito, lgpd.mascarar(detalhes || '').slice(0, 4000), criado.toISOString(), prazo.toISOString(), contatoId);
+    });
+    return { protocolo, prazo: prazo.toISOString() };
+  }
+
+  listarSolicitacoesTitular() {
+    return this.db
+      .prepare('SELECT * FROM solicitacoes_titular ORDER BY prazo')
+      .all()
+      .map((r) => ({ ...r, contato_id: undefined, vencida: !r.concluido && r.prazo < agora() }));
+  }
+
+  /** Atende uma solicitação. Para acesso/portabilidade devolve o pacote de dados; para eliminação, apaga. */
+  atenderSolicitacaoTitular(protocolo, { decisao, resposta, ator }) {
+    const s = this.db.prepare('SELECT * FROM solicitacoes_titular WHERE protocolo = ?').get(protocolo);
+    if (!s) return { erro: 'Solicitação não encontrada.' };
+    const contato = s.contato_id ? this.lerContato(s.contato_id) : null;
+    let pacote = null;
+    let eliminados = 0;
+    if (decisao === 'atendida' && contato) {
+      if (['acesso', 'portabilidade', 'confirmacao', 'compartilhamento'].includes(s.direito)) pacote = this.dadosDoTitular(contato.email);
+      if (['anonimizacao', 'eliminacao', 'revogacao', 'oposicao'].includes(s.direito)) eliminados = this.eliminarTitular(contato.email, s.contato_id);
+    }
+    this.db
+      .prepare('UPDATE solicitacoes_titular SET estado = ?, resposta = ?, concluido = ? WHERE protocolo = ?')
+      .run(decisao, lgpd.mascarar(resposta || ''), ['atendida', 'negada'].includes(decisao) ? agora() : null, protocolo);
+    this.auditar(ator, 'titular.' + decisao, protocolo, `${s.direito}${eliminados ? `; ${eliminados} registro(s) eliminado(s)` : ''}`);
+    return { ok: true, pacote, eliminados, contato };
+  }
+
+  // ---------- auditoria encadeada ----------
+  auditar(ator, acao, alvo, detalhe) {
+    const ult = this.db.prepare('SELECT hash FROM auditoria ORDER BY seq DESC LIMIT 1').get();
+    const hashAnt = ult ? ult.hash : '0'.repeat(64);
+    const quando = agora();
+    const hash = cripto.sha256([hashAnt, quando, ator, acao, alvo || '', detalhe || ''].join('|'));
+    this.db
+      .prepare('INSERT INTO auditoria (quando, ator, acao, alvo, detalhe, hash_ant, hash) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .run(quando, String(ator), acao, alvo || null, detalhe ? lgpd.mascarar(detalhe) : null, hashAnt, hash);
+  }
+
+  verificarAuditoria() {
+    let ant = '0'.repeat(64);
+    const linhas = this.db.prepare('SELECT * FROM auditoria ORDER BY seq').all();
+    for (const l of linhas) {
+      const h = cripto.sha256([ant, l.quando, l.ator, l.acao, l.alvo || '', l.detalhe || ''].join('|'));
+      if (l.hash_ant !== ant || l.hash !== h) return { integra: false, quebra_em: l.seq };
+      ant = l.hash;
+    }
+    return { integra: true, registros: linhas.length };
+  }
+
+  listarAuditoria(limite = 200) {
+    return this.db.prepare('SELECT * FROM auditoria ORDER BY seq DESC LIMIT ?').all(limite);
+  }
+
+  estatisticas() {
+    const n = (sql, ...a) => this.db.prepare(sql).get(...a).n;
+    const out = {};
+    for (const c of COLECOES) out[c] = n('SELECT COUNT(*) n FROM registros WHERE colecao = ?', c);
+    out.contribuicoes_pendentes = n("SELECT COUNT(*) n FROM contribuicoes WHERE estado = 'pendente'");
+    out.chamados_abertos = n("SELECT COUNT(*) n FROM chamados WHERE estado != 'resolvido'");
+    out.solicitacoes_titular_abertas = n("SELECT COUNT(*) n FROM solicitacoes_titular WHERE concluido IS NULL");
+    out.contatos_guardados = n('SELECT COUNT(*) n FROM contatos');
+    return out;
+  }
+}
+
+module.exports = { Repositorio, DIREITOS, VERSAO_CIENCIA, RETENCAO_DIAS, PRAZO_TITULAR_DIAS };

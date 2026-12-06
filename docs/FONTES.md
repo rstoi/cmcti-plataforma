@@ -1,0 +1,29 @@
+# Fontes e método do levantamento (Fase 0)
+
+Levantamento feito em 05/12/2026 pela operadora técnica (Baita Aceleradora), com regras LGPD:
+- Foram usados **somente** os canais institucionais do CMCTI de que um conselheiro titular participa: o grupo dos conselheiros do biênio 2026-2028, o grupo do GT Engajamento e Pertencimento e as comunicações oficiais da secretaria executiva (convites, atas e documentos de trabalho). Também foram usadas fontes públicas na web.
+- Desses canais saiu **apenas informação institucional**: datas, locais e pautas de reuniões, deliberações, estrutura do conselho e dos GTs, projetos estratégicos, eventos e documentos oficiais.
+- **Não** foram extraídos nem publicados: mensagens, telefones, e-mails, identificadores, opiniões pessoais, informações de saúde ou da vida privada, links privados (salas de reunião, formulários internos, convites de grupos) nem documentos de terceiros sem licença aberta.
+
+## Fontes públicas
+| Fonte | Uso |
+|---|---|
+| Portal da Prefeitura de Campinas, atas publicadas do CMCTI (10ª, 17ª, 28ª, 29ª, 62ª e 64ª reuniões) | acervo e histórico |
+| Diário Oficial do Município: Portaria nº 106075/2026 (27/02/2026) e Decreto nº 22.946/2023 (11/09/2023) | composição e marco legal (só link: contém CPF de terceiros) |
+| Lei nº 14.739/2013, Lei nº 16.420/2023, Lei nº 16.165/2021 | marco legal (só link) |
+| gov.br/CTI, notícia da posse do biênio 2026-2028 | composição (24 instituições, 49 integrantes) |
+| Plano Diretor Estratégico da SMDETI (portal PMC) | acervo |
+| Notícias da PMC (SNE 2026) e páginas públicas de eventos | agenda |
+| Imprensa e site da Campinas Innovation Week (2025 e 2026) | agenda e CIW |
+
+## Fontes institucionais do conselho (documentos oficiais republicados após verificação)
+- Atas das 83ª, 86ª, 87ª, 88ª e 89ª reuniões ordinárias (2026).
+- Material preparatório do Workshop do Plano Bienal (13/03/2026), um evento aberto ao ecossistema: Plano Estratégico Bienal 2023-2025, resumo da análise, apresentações.
+- Convite da cerimônia de posse 2026-2028.
+
+## Lacunas conhecidas (ver relatório da skill `cmcti-relatorio`)
+- Atas das 84ª, 85ª e 90ª reuniões; PECTI 2026-2028 (documento final); plano de ação do Programa ELI; regimento interno; textos integrais das leis.
+- Alguns anexos dos grupos não puderam ser baixados (mídia expirada no mensageiro). Devem ser pedidos à secretaria executiva do CMCTI (SMDETI) ou via Lei de Acesso à Informação.
+
+## Achado de LGPD durante o levantamento
+Os arquivos oficiais das atas de 2026 traziam **CPF e nome de servidor nos metadados** (campo "Author" de PDF e "creator/lastModifiedBy" de DOCX). Por isso a plataforma limpa e verifica metadados automaticamente antes de publicar qualquer documento. Recomendação à secretaria executiva: limpar os metadados ao exportar documentos oficiais (no Word: Arquivo › Informações › Inspecionar documento).

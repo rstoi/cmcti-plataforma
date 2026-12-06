@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rstoi/cmcti-plataforma/data/schemas/gts.schema.json",
+  "title": "Grupos de Trabalho do CMCTI (objetivos específicos do PECTI 2026-2028)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "nome"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{1,80}$"
+      },
+      "nome": {
+        "type": "string",
+        "maxLength": 120
+      },
+      "objetivo": {
+        "type": "string",
+        "maxLength": 1000
+      },
+      "escopo": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 300
+        }
+      },
+      "situacao": {
+        "type": "string",
+        "enum": [
+          "ativo",
+          "inativo",
+          "concluido"
+        ]
+      },
+      "fonte": {
+        "type": "string",
+        "maxLength": 300
+      }
+    }
+  }
+}

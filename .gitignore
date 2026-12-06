@@ -1,0 +1,11 @@
+node_modules/
+var/
+*.db
+*.db-wal
+*.db-shm
+.env
+deploy/.env
+deploy/dados/
+*.tar.gz
+.DS_Store
+Thumbs.db
