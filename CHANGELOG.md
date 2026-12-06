@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.3.1 — 06/12/2026 · Teste completo de navegação
+- **Verificado:** 178 endereços e 112 páginas, todos os itens de menu (desktop e celular, com e sem JavaScript), rodapé, trilhas, abas e seções expansíveis, todas as opções de cada filtro, a busca, o teclado, todos os formulários de envio (válidos, vazios, com dado pessoal e com armadilha anti-robô), a consulta de protocolo e a curadoria. Total de 749 verificações, sem erro de console nem de CSP.
+- **Corrigido:** Privacidade e Termos ganharam título principal (h1); o filtro da Memória mantém o termo como foi digitado; a consulta de protocolo mostra o número consultado; arquivos estáticos não contam mais no limite de requisições, que bloqueava quem navegava rápido.
+
 ## 1.3.0 — 06/12/2026 · Identidade visual unificada
 - **Visual:** sistema único baseado no azul-noite e no azul do logotipo do CMCTI. Saíram a faixa tricolor, a barra azul separada do menu, o aviso laranja, o degradê quadriculado e as cores de destaque concorrentes.
 - **Topo:** uma faixa só, com a assinatura do CMCTI (versão transparente, sem caixa preta), o nome do conselho, a busca e o menu. A assinatura da Prefeitura fica no rodapé.

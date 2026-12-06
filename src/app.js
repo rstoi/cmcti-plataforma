@@ -386,12 +386,13 @@ ${campoContato(true, 'chamado')}<button class="botao">Abrir chamado</button></fo
     pagina(res, ctx, 'Consultar protocolo', h`<section class="bloco"><h1>Consultar protocolo</h1>
 <form method="get" class="filtros"><label>Protocolo <input name="p" value="${p}" maxlength="40" required></label><button>Consultar</button></form>
 ${p && !r ? h`<p role="alert">Protocolo não encontrado.</p>` : ''}
-${r ? h`<dl class="ficha"><dt>Natureza</dt><dd>${r.natureza}</dd><dt>Situação</dt><dd>${rotulo(r.estado)}</dd><dt>Aberto em</dt><dd>${fmtData(r.criado)}</dd>${r.prazo ? h`<dt>Prazo legal</dt><dd>${fmtData(r.prazo)}</dd>` : ''}${r.motivo || r.resposta ? h`<dt>Resposta</dt><dd>${r.motivo || r.resposta}</dd>` : ''}</dl>` : ''}</section>`);
+${r ? h`<dl class="ficha"><dt>Protocolo</dt><dd>${p}</dd><dt>Natureza</dt><dd>${r.natureza}</dd><dt>Situação</dt><dd>${rotulo(r.estado)}</dd><dt>Aberto em</dt><dd>${fmtData(r.criado)}</dd>${r.prazo ? h`<dt>Prazo legal</dt><dd>${fmtData(r.prazo)}</dd>` : ''}${r.motivo || r.resposta ? h`<dt>Resposta</dt><dd>${r.motivo || r.resposta}</dd>` : ''}</dl>` : ''}</section>`);
   });
 
   // ------------------------------------------------------------ LGPD
-  get(/^\/privacidade$/, (req, res, ctx) => pagina(res, ctx, 'Privacidade e LGPD', h`<section class="bloco md">${seguro(markdown(docLgpd('AVISO_DE_PRIVACIDADE.md')))}</section>`));
-  get(/^\/termos$/, (req, res, ctx) => pagina(res, ctx, 'Termos de uso', h`<section class="bloco md">${seguro(markdown(docLgpd('TERMOS_DE_USO.md')))}</section>`));
+  const comTitulo = (html) => html.replace(/^\s*<h2( id="[^"]*")?>([\s\S]*?)<\/h2>/, '<h1$1>$2</h1>');
+  get(/^\/privacidade$/, (req, res, ctx) => pagina(res, ctx, 'Privacidade e LGPD', h`<section class="bloco md">${seguro(comTitulo(markdown(docLgpd('AVISO_DE_PRIVACIDADE.md'))))}</section>`));
+  get(/^\/termos$/, (req, res, ctx) => pagina(res, ctx, 'Termos de uso', h`<section class="bloco md">${seguro(comTitulo(markdown(docLgpd('TERMOS_DE_USO.md'))))}</section>`));
 
   const formTitular = (erro) => h`<section class="bloco"><h1>Seus direitos como titular de dados (LGPD)</h1>
 <p>A Lei nº 13.709/2018 (art. 18) garante a você confirmação, acesso, correção, anonimização, portabilidade, eliminação, informação sobre compartilhamento e revogação do consentimento. Respondemos em até <strong>${PRAZO_TITULAR_DIAS} dias</strong> (art. 19, II).</p>
@@ -613,7 +614,7 @@ ${r.pacote ? h`<h2>Pacote de dados do titular (enviar ao titular em formato leg�
     const ctx = { caminho: url.pathname, q: url.searchParams, ip, sessao: web.lerSessao(cfg.segredo, req) };
     if (ctx.caminho.startsWith('/admin')) res.setHeader('Cache-Control', 'no-store');
     try {
-      if (!limGeral.permitir(ip)) return web.enviar(res, 429, 'Muitas requisições.', 'text/plain; charset=utf-8', { 'Retry-After': '60' });
+      if (!ctx.caminho.startsWith('/static/') && !limGeral.permitir(ip)) return web.enviar(res, 429, 'Muitas requisições.', 'text/plain; charset=utf-8', { 'Retry-After': '60' });
       if (req.method === 'POST') {
         const origem = req.headers.origin;
         if (origem && origem !== 'null' && new URL(origem).host !== req.headers.host && origem !== cfg.urlPublica)

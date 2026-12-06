@@ -82,6 +82,23 @@ test('cabeçalho tem menu recolhível e documentação tem título principal', a
   assert.equal((await get('/static/menu.js')).status, 200);
 });
 
+test('navegação: todas as páginas têm um título principal, filtros mantêm o termo e o protocolo aparece na consulta', async () => {
+  for (const p of ['/privacidade', '/termos', '/documentacao', '/lgpd', '/memoria', '/busca']) {
+    const t = await (await get(p)).text();
+    assert.equal((t.match(/<h1[\s>]/g) || []).length, 1, `${p} deve ter exatamente um h1`);
+  }
+  const m = await (await get('/memoria?q=PECTI')).text();
+  assert.match(m, /name="q" value="PECTI"/);
+  const p = await (await get('/protocolo?p=XX-0000-NAOEXISTE')).text();
+  assert.match(p, /Protocolo não encontrado/);
+  // arquivos estáticos não consomem o limite de requisições
+  for (let lote = 0; lote < 8; lote++) {
+    const r = await Promise.all(Array.from({ length: 40 }, () => get('/static/estilo.css').then(async (x) => { await x.arrayBuffer(); return x.status; })));
+    assert.ok(r.every((s) => s === 200));
+  }
+  assert.equal((await get('/')).status, 200);
+});
+
 test('fichas do PECTI mostram marcos, recursos e indicadores do levantamento', async () => {
   const t = await (await get('/pecti')).text();
   assert.match(t, /Marcos e andamento \(\d+\)/);

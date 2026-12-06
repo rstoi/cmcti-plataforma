@@ -162,7 +162,8 @@ ${rel.length ? h`<h2>Deliberações relacionadas</h2><ul class="lista">${rel.map
 
   get(/^\/memoria$/, (req, res, ctx) => {
     const cat = ctx.q.get('categoria') || '';
-    const q = (ctx.q.get('q') || '').toLowerCase().slice(0, 100);
+    const termo = (ctx.q.get('q') || '').trim().slice(0, 100);
+    const q = termo.toLowerCase();
     let itens = memoria(repo);
     if (cat) itens = itens.filter((i) => i.categoria === cat);
     if (q) itens = itens.filter((i) => `${i.titulo} ${i.detalhe || ''}`.toLowerCase().includes(q));
@@ -175,7 +176,7 @@ ${rel.length ? h`<h2>Deliberações relacionadas</h2><ul class="lista">${rel.map
 <section class="bloco"><h1>Memória institucional</h1>
 <p>Linha do tempo do CMCTI montada automaticamente a partir das reuniões, decisões, documentos, marcos das propostas e eventos do conselho. Cada item leva à sua fonte.</p>
 <form class="filtros" method="get"><label>Categoria <select name="categoria"><option value="">Todas</option>${Object.entries(CAT_MEMORIA).map(([k, t]) => h`<option value="${k}"${seguro(k === cat ? ' selected' : '')}>${t}</option>`)}</select></label>
-<label>Buscar <input name="q" value="${q}" maxlength="100"></label><button>Filtrar</button></form>
+<label>Buscar <input name="q" value="${termo}" maxlength="100"></label><button>Filtrar</button></form>
 <p class="meta">${itens.length} registro(s)</p>
 <div class="linha-tempo">${Object.keys(anos).sort().reverse().map((a) => h`<details${seguro(a === Object.keys(anos).sort().reverse()[0] ? ' open' : '')}><summary>${a}</summary>
 ${Object.entries(anos[a]).map(([m, lista]) => h`<h3>${m}</h3><ul>${lista.map((i) => h`<li class="mem-${i.categoria}"><time datetime="${i.data}">${fmtData(i.data)}</time> <span class="tag-mem">${CAT_MEMORIA[i.categoria]}</span> <a href="${i.href}">${i.titulo}</a>${i.detalhe ? h`<span class="meta"> · ${i.detalhe}</span>` : ''}</li>`)}</ul>`)}</details>`)}</div>
