@@ -44,6 +44,7 @@ Cada fase só termina quando seus **critérios de aceite** passam. A verificaç�
 - **Aceite contínuo:** CI verde; relatório mensal (`skills/cmcti-relatorio`); SLA de suporte e de titulares (`skills/cmcti-suporte`).
 
 ## Fase 7: Migração (sob decisão da PMC ou do CMCTI)
+- Pronta para executar: roteiro em `docs/OPERACAO_E_MIGRACAO.md` e ensaio de exportação e restauração validado em 06/12/2026.
 - Procedimento pronto em [OPERACAO_E_MIGRACAO.md](OPERACAO_E_MIGRACAO.md): exportar, transferir, importar e validar, depois desligar a origem.
 - Domínio institucional (ex.: subdomínio de `campinas.sp.gov.br`) e mudança de controladora no aviso de privacidade.
 - **Aceite:** checklist de migração completo, auditoria íntegra no destino, origem desligada e dados apagados com registro.

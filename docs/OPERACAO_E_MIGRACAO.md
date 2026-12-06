@@ -41,6 +41,8 @@ Pré-requisitos no destino: Linux com Docker e nginx, certbot e DNS do novo dom�
 5. Atualize `CMCTI_URL_PUBLICA` e, em `docs/lgpd/AVISO_DE_PRIVACIDADE.md`, a controladora e o encarregado. Faça commit.
 6. **Origem:** `cd /srv/cmcti/app/deploy && docker compose down`; apague `deploy/dados`, os backups e o pacote; remova o site nginx e o cron. Registre a eliminação.
 
+**Ensaio de migração (06/12/2026):** `migrar.sh exportar` gerou o pacote (banco e `.env`). O banco foi restaurado num contêiner isolado `node:24-alpine`, na porta 8799. Resultados no destino: `/saude` ok (versão 1.3.0), auditoria íntegra e a mesma carga da origem (16 reuniões, 39 documentos, 17 projetos, 28 deliberações, 6 propostas, 36 instituições). O pacote e a cópia foram apagados em seguida. Sem o `.env`, o destino sobe com a chave de desenvolvimento e sem curadores, por isso o passo 3 sempre instala o `.env` do pacote.
+
 Alternativas sem Docker: `node src/server.js` com as mesmas variáveis de ambiente (systemd), ou qualquer plataforma de contêiner (Kubernetes, Cloud Run com volume persistente). O app só precisa de um diretório gravável em `CMCTI_DADOS_DIR`.
 
 ## Variáveis de ambiente
