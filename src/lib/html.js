@@ -44,12 +44,12 @@ const MENU = [
   ['/participar', 'Participar'],
   ['/suporte', 'Suporte'],
   ['/lgpd', 'LGPD'],
-  ['/busca', 'Buscar'],
+  ['/busca', 'Buscar', 'so-celular'],
 ];
 
 function layout({ titulo, conteudo, caminho = '/', descricao, csrf }) {
-  const nav = MENU.map(([href, rotulo]) =>
-    h`<a href="${href}"${seguro(caminho === href || (href !== '/' && caminho.startsWith(href)) ? ' aria-current="page"' : '')}>${rotulo}</a>`
+  const nav = MENU.map(([href, rotulo, classe]) =>
+    h`<a href="${href}"${seguro(classe ? ` class="${classe}"` : '')}${seguro(caminho === href || (href !== '/' && caminho.startsWith(href)) ? ' aria-current="page"' : '')}>${rotulo}</a>`
   );
   return `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -70,24 +70,23 @@ ${csrf ? `<meta name="csrf" content="${esc(csrf)}">` : ''}
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
   <div class="topo-interno">
-  <a class="marca" href="/"><img class="selo" src="/static/cmcti-marca.png" alt="CMCTI" width="120" height="34"><span>Conselho Municipal de Ciência, Tecnologia e Inovação<small>Campinas · protótipo de uso interno do CMCTI</small></span></a>
-  <a class="assinatura-pmc" href="https://portal.campinas.sp.gov.br/" title="Portal da Prefeitura de Campinas"><img src="/static/pmc-smdeti.png" alt="Secretaria de Desenvolvimento Econômico, Tecnologia e Inovação · Prefeitura de Campinas" width="359" height="63"></a>
-  <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu-principal">☰ Menu</button>
+    <a class="marca" href="/"><img class="marca-logo" src="/static/cmcti-assinatura.png" alt="CMCTI Campinas" width="200" height="70"><span class="marca-texto">Conselho Municipal de Ciência, Tecnologia e Inovação<small>Prefeitura de Campinas · protótipo de uso interno</small></span></a>
+    <form class="busca-topo" method="get" action="/busca" role="search"><label for="busca-topo" class="so-leitor">Buscar na plataforma</label><input id="busca-topo" type="search" name="q" maxlength="100" placeholder="Buscar"></form>
+    <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
   </div>
+  <nav class="menu" id="menu-principal" aria-label="Principal"><div class="menu-interno">${nav.join('')}</div></nav>
 </header>
-<div class="faixa" aria-hidden="true"><i></i><i></i><i></i></div>
-<nav class="menu" id="menu-principal" aria-label="Principal">${nav.join('')}</nav>
-<div class="aviso-publico" role="note">
+<div class="aviso-publico" role="note"><div>
   <strong>Plataforma pública e aberta.</strong> Tudo o que é publicado aqui fica disponível para qualquer pessoa, sob licença aberta.
   <strong>Não envie</strong> dados pessoais nem informações proprietárias, sigilosas ou protegidas.
   <a href="/privacidade">Saiba mais</a>
-</div>
+</div></div>
 <main id="conteudo">
 ${conteudo}
 </main>
 <footer class="rodape">
   <div>
-    <p class="assinaturas"><img src="/static/cmcti-logo-transparente.png" alt="CMCTI Campinas" width="96" height="85"><img src="/static/pmc-smdeti.png" alt="Secretaria de Desenvolvimento Econômico, Tecnologia e Inovação · Prefeitura de Campinas" width="300" height="53"></p>
+    <p class="assinaturas"><img src="/static/cmcti-assinatura.png" alt="CMCTI Campinas" width="200" height="70"><a href="https://portal.campinas.sp.gov.br/" title="Portal da Prefeitura de Campinas"><img src="/static/pmc-smdeti.png" alt="Secretaria de Desenvolvimento Econômico, Tecnologia e Inovação · Prefeitura de Campinas" width="300" height="53"></a></p>
     <p><strong>Conselho Municipal de Ciência, Tecnologia e Inovação de Campinas</strong>. Protótipo de uso interno do CMCTI, com acesso aberto, desenvolvido pela Baita Aceleradora como contribuição ao conselho. Não é o portal oficial da Prefeitura Municipal de Campinas.</p>
     <p>Código sob licença <a href="https://opensource.org/license/mit">MIT</a>. Dados e textos sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">CC BY 4.0</a>. Atos oficiais são de domínio público.
     Código-fonte: <a href="https://github.com/rstoi/cmcti-plataforma">github.com/rstoi/cmcti-plataforma</a></p>

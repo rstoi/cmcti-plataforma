@@ -104,7 +104,7 @@ function criarApp(opcoes = {}) {
     const proximos = repo.listar('eventos').filter((e) => e.inicio.slice(0, 10) >= hoje).reverse().slice(0, 4);
     pagina(res, ctx, 'Início', h`
 <section class="heroi">
-  <img class="heroi-logo" src="/static/cmcti-logo.png" alt="CMCTI Campinas: Conselho Municipal de Ciência, Tecnologia e Inovação" width="132" height="132">
+
   <p class="sobretitulo">PECTI 2026–2028 · Plataforma aberta</p>
   <h1>Ecossistema de inovação de Campinas, em aberto</h1>
   <p>Reuniões, atas, o Plano Estratégico de CT&amp;I (PECTI 2026-2028), a agenda e o mapa do ecossistema, com dados abertos e código livre.
