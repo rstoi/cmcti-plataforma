@@ -45,7 +45,8 @@ Este documento descreve o modelo de ameaças, as defesas em cada camada, como te
 ### Borda (nginx, `deploy/nginx/cmcti.conf` e `cmcti-proxy.inc`)
 - **TLS:** só 1.2 e 1.3, cifras modernas, sem *session tickets*. HSTS de 2 anos. A porta 80 só redireciona.
 - **Limites por IP** (as chaves ficam só na memória):
-  - 10 req/s com rajada de 40;
+  - páginas: 20 req/s com rajada de 80 (folga para redes compartilhadas, como o NAT da Prefeitura);
+  - arquivos estáticos: zona própria, 50 req/s com rajada de 300;
   - envios: 6 por minuto;
   - login: 4 por minuto.
   - Envios e login só contam `POST`.
@@ -57,6 +58,7 @@ Este documento descreve o modelo de ameaças, as defesas em cada camada, como te
   - corpo de até 128 KB;
   - cabeçalhos de até 16 KB;
   - só `GET`, `HEAD` e `POST`.
+- **HTTP/2:** até 64 streams simultâneos por conexão e 200 requisições por conexão; com os limites por IP, isso mitiga o *Rapid Reset* (CVE-2023-44487), que o nginx 1.18 do Ubuntu não corrige no código.
 - **Arquivos ocultos:** `.env`, `.git` e afins nunca são servidos.
 - **IP real:** `X-Real-IP` e `X-Forwarded-For` são sempre sobrescritos pelo nginx. O cliente não consegue forjar o próprio IP.
 - **Registros de acesso:** sem IP (minimização, LGPD).
