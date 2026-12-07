@@ -1,0 +1,38 @@
+# Agendador do squad de agentes (rotinas periódicas de leitura: sentinela, coordenador, suporte, articulação, indicadores).
+# Fica só na rede própria (cmcti_rede) e lê o banco da plataforma SOMENTE LEITURA; as entregas vão para deploy/dados/agentes.
+# Não envia mensagens nem publica: o responsável humano de cada agente revisa as entregas.
+# Uso: cd deploy && docker compose -f compose.yml -f compose.agentes.yml up -d agentes
+services:
+  agentes:
+    image: cmcti-plataforma:latest
+    command: ["node", "scripts/agentes-agendados.js"]
+    restart: unless-stopped
+    environment:
+      CMCTI_AGENTES_SAIDA: /saida
+      CMCTI_APP: http://app:8700
+      CMCTI_BANCO: /dados/cmcti.db
+      CMCTI_URL_PUBLICA: ${CMCTI_URL_PUBLICA:-} # interpolado do deploy/.env; as chaves NÃO entram neste serviço
+    volumes:
+      - ./dados:/dados:ro
+      - ./dados/agentes:/saida
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    user: "10001:10001"
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    cpus: 0.25
+    pids_limit: 50
+    healthcheck: # o laço marca .vivo a cada minuto
+      test: ["CMD", "node", "-e", "process.exit(Date.now()-require('node:fs').statSync('/saida/.vivo').mtimeMs<300000?0:1)"]
+      interval: 60s
+      timeout: 10s
+      start_period: 120s
+      retries: 3
+    networks: [cmcti]
+    depends_on: [app]
+    logging:
+      driver: json-file
+      options: { max-size: "2m", max-file: "3" }

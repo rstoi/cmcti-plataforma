@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 1.7.0 — 07/12/2026 · Agentes executando na nuvem
+- **Agendador do squad na VM do Google Cloud** (`scripts/agentes-agendados.js`, serviço `agentes` em `deploy/compose.agentes.yml`). Roda, em horário de Brasília, as rotinas periódicas que antes dependiam de alguém disparar a skill:
+  - diárias: saúde da plataforma e trilha de auditoria (06:00) e sonda de segurança em modo seguro (06:10), pelo agente sentinela; situação do ciclo da reunião (07:00) e encaminhamentos (07:05), pelo coordenador; prazos de chamados e de pedidos de titulares (07:10), pelo suporte;
+  - semanal (segunda, 07:15): boletim de fomento, pelo agente de articulação;
+  - mensal (dia 1, 07:30): relatório de situação, pelo agente de indicadores.
+- Só leitura: o agendador não publica, não envia mensagens e não grava nos dados abertos. As entregas ficam em `deploy/dados/agentes/AAAA-MM-DD/` e o resumo em `situacao.json`, para o responsável humano revisar. Contêiner isolado na `cmcti_rede`, somente leitura, sem as chaves da plataforma e com o banco montado só leitura.
+- `instalar.sh` sobe o agendador em toda atualização. Novos testes em `test/agendador.test.js`.
+
 ## 1.6.0 — 06/12/2026 · Squad de agentes completo
 - **Todos os 26 agentes do squad ativos** (registro 2.0.0 em `skills/squad.json`).
 - **Sete skills novas:**

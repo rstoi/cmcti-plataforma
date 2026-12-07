@@ -2,7 +2,7 @@
 
 Proposta de um conjunto de agentes de IA para assessorar o funcionamento do Conselho Municipal de Ciência, Tecnologia e Inovação de Campinas (CMCTI). Cada agente é implementado como **skill aberta** (pasta `skills/<nome>/` com `SKILL.md`, scripts e casos de avaliação). Assim, qualquer modelo ou ferramenta compatível pode usá-lo, e o conselho pode melhorá-lo por pull request, como faz com os dados.
 
-> Status: **squad completo implantado** (plataforma 1.6.0, registro 2.0.0). Os 26 agentes estão ativos. O squad tem 20 skills com casos de avaliação, guardiões que revisam toda entrega, pacotes de instruções por papel e o assistente do cidadão em `/perguntar`. Continua sendo uma proposta para o GT Governança Eficaz levar ao Plenário (seção 9): o conselho decide se adota e como.
+> Status: **squad completo implantado** (plataforma 1.7.0, registro 2.0.0). Os 26 agentes estão ativos e executam na nuvem (seção 12). O squad tem 20 skills com casos de avaliação, guardiões que revisam toda entrega, pacotes de instruções por papel e o assistente do cidadão em `/perguntar`. Continua sendo uma proposta para o GT Governança Eficaz levar ao Plenário (seção 9): o conselho decide se adota e como.
 
 ## 1. Princípios
 
@@ -240,3 +240,27 @@ skills/
 - Toda entrega dos agentes de ciclo, normas, comunicação, articulação, briefing e onboarding termina com o rodapé da revisão automática. O rodapé informa: LGPD ok, quantas referências foram conferidas e quem responde pela versão final. Entrega reprovada sai com código 1 e sem texto.
 
 Dependências externas: regimento interno e atas faltantes (pedidos à Secretaria Executiva), designação do Encarregado LGPD, decisão sobre a hospedagem definitiva (PMC).
+
+## 12. Onde os agentes executam
+
+Todos os agentes rodam na VM do Google Cloud que hospeda a plataforma, dentro da mesma imagem (`cmcti-plataforma`), em contêineres isolados do projeto compose `cmcti`:
+
+| Contêiner | Agentes | Como é acionado |
+|---|---|---|
+| `cmcti-app-1` | Assistente do cidadão (`/perguntar`), guardiões LGPD e de fontes, registro `/agentes` | pelo site e pela API |
+| `cmcti-wa-1` | Agentes de consulta pelo comando `/cmcti` (briefing, ciclo, pendências, normas, articulação, agenda, glossário, perguntas com fonte) | mensagem nos grupos autorizados do WhatsApp |
+| `cmcti-agentes-1` | Sentinela, coordenador, suporte, articulação e indicadores | agendador (`scripts/agentes-agendados.js`) em horário de Brasília |
+
+| Rotina | Agente | Quando |
+|---|---|---|
+| Saúde da plataforma e trilha de auditoria | sentinela | diário, 06:00 |
+| Sonda de segurança (modo seguro) | sentinela | diário, 06:10 |
+| Situação do ciclo (última reunião até D+30 e a próxima registrada) | coordenador | diário, 07:00 |
+| Encaminhamentos e propostas em aberto | coordenador | diário, 07:05 |
+| Prazos de chamados e pedidos de titulares | suporte | diário, 07:10 |
+| Boletim de fomento | articulação | segunda, 07:15 |
+| Relatório de situação | indicadores | dia 1, 07:30 |
+
+As entregas ficam em `deploy/dados/agentes/AAAA-MM-DD/<rotina>.md` e o resumo em `deploy/dados/agentes/situacao.json` (estado `ok`, `alerta` ou `falha`), guardados por 90 dias. Para conferir: `docker compose -f compose.yml -f compose.agentes.yml exec agentes node scripts/agentes-agendados.js --uma-vez`.
+
+Os agentes de autonomia 2 que gravam no repositório (acervo, curadoria, agenda, operação) e os de rascunho que dependem de insumo humano (pauta, ata, comunicação, normas) também rodam a partir da mesma imagem na VM, mas só quando a pessoa responsável os aciona. Nenhum deles publica ou envia sozinho (seção 1). Os assistentes individuais continuam podendo rodar no ambiente de quem usa, carregando o pacote do papel.
