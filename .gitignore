@@ -9,3 +9,5 @@ deploy/dados/
 *.tar.gz
 .DS_Store
 Thumbs.db
+deploy/wa.env
+deploy/dados/

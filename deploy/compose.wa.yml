@@ -1,0 +1,38 @@
+# Worker opcional do comando /cmcti no WhatsApp (usa a ponte whatsmeow já existente no host).
+# Só este serviço entra na rede da ponte; o app da plataforma continua isolado em cmcti_rede.
+# Monta SOMENTE os arquivos do banco de mensagens, só leitura (nunca a sessão do WhatsApp).
+# Uso: cd deploy && docker compose -f compose.yml -f compose.wa.yml up -d   (exige deploy/wa.env, fora do git)
+services:
+  wa:
+    image: cmcti-plataforma:latest
+    command: ["node", "scripts/wa-cmcti.js"]
+    restart: unless-stopped
+    env_file: wa.env
+    environment:
+      CMCTI_WA_DB: /wa/messages.db
+      CMCTI_WA_ESTADO: /estado/wa-cmcti.json
+      CMCTI_WA_PONTE: http://whatsapp-bridge:8080/api
+    volumes:
+      - /data/whatsapp-store/store/messages.db:/wa/messages.db:ro
+      - /data/whatsapp-store/store/messages.db-wal:/wa/messages.db-wal:ro
+      - /data/whatsapp-store/store/messages.db-shm:/wa/messages.db-shm:ro
+      - ./dados/wa:/estado
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    user: "10001:10001"
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    cpus: 0.25
+    pids_limit: 50
+    networks: [ponte]
+    depends_on: [app]
+    logging:
+      driver: json-file
+      options: { max-size: "2m", max-file: "3" }
+networks:
+  ponte:
+    name: data_baita-net
+    external: true
