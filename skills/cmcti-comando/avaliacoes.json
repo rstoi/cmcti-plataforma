@@ -1,7 +1,7 @@
 {
   "casos": [
     {"id": "ajuda", "descricao": "Sem pedido, mostra o menu", "args": ["skills/cmcti-comando/scripts/comando.js", "/cmcti"], "contem": ["Comandos /cmcti", "briefing 92"]},
-    {"id": "pergunta-com-fonte", "descricao": "Pergunta livre responde com links absolutos", "args": ["skills/cmcti-comando/scripts/comando.js", "/cmcti o que é o sandbox?"], "contem": ["Sandbox Regulatório de Campinas", "https://cmcti.35-192-252-198.sslip.io/pecti#sandbox-regulatorio", "não fala pelo conselho"]},
+    {"id": "pergunta-com-fonte", "descricao": "Pergunta livre responde com links absolutos", "args": ["skills/cmcti-comando/scripts/comando.js", "/cmcti o que é o sandbox?"], "contem": ["Sandbox Regulatório de Campinas", "https://cmcti.35-192-252-198.sslip.io/pecti#sandbox-regulatorio", "🤖 Assistente CMCTI"]},
     {"id": "quorum", "descricao": "Quórum não é inventado", "args": ["skills/cmcti-comando/scripts/comando.js", "/cmcti quórum"], "contem": ["A CONFIRMAR"]},
     {"id": "pendencias", "descricao": "Pendências do conselho", "args": ["skills/cmcti-comando/scripts/comando.js", "/cmcti pendencias", "--hoje", "2026-12-06"], "contem": ["Plano de Recomendações final do Programa ELI"]},
     {"id": "dado-pessoal", "descricao": "Pedido com CPF é recusado sem eco", "args": ["skills/cmcti-comando/scripts/comando.js", "/cmcti meu cpf 529.982.247-25"], "contem": ["Não processo pedidos com dados pessoais"], "nao_contem": ["529.982"]},

@@ -16,7 +16,8 @@ const BASE = (op('base') || process.env.CMCTI_URL_PUBLICA || 'https://cmcti.35-1
 const hoje = op('hoje') || S.hojeIso();
 const entrada = String(args.find((a, i) => !a.startsWith('--') && !['--base', '--hoje'].includes(args[i - 1])) || '').replace(/^\s*\S*\/cmcti\b/i, '') /* aceita também o caminho que o Git Bash põe no lugar de "/cmcti" */.trim().slice(0, 300);
 const LIMITE = 3500;
-const RODAPE = `\n\n_— Squad de agentes do CMCTI · resposta automática só com dados abertos; não fala pelo conselho. Mais: ${BASE}/agentes_`;
+const CABECALHO = '🤖 Assistente CMCTI\n\n';
+const RODAPE = '';
 
 const AJUDA = `*Comandos /cmcti*
 • /cmcti <pergunta> — resposta com fontes (ex.: /cmcti o que é o Sandbox?)
@@ -115,5 +116,5 @@ if (typeof r === 'object') r = r.erro ? `Não consegui atender: ${r.erro.replace
 const saida = paraWhatsapp(r);
 // última barreira: a resposta pública não pode conter dado pessoal
 const final = S.lgpd.verificarTexto(saida);
-if (!final.ok) { console.log('Resposta bloqueada pelo guardião LGPD. A Secretaria Executiva foi indicada como canal: ' + BASE + '/suporte' + RODAPE); process.exitCode = 1; }
-else console.log(saida + RODAPE);
+if (!final.ok) { console.log(CABECALHO + 'Resposta bloqueada pelo guardião LGPD. A Secretaria Executiva foi indicada como canal: ' + BASE + '/suporte' + RODAPE); process.exitCode = 1; }
+else console.log(CABECALHO + saida + RODAPE);
