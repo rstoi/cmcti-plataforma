@@ -1,5 +1,5 @@
 {
-  "versao": "2.0.0",
+  "versao": "2.1.0",
   "documento": "docs/SQUAD-AGENTES.md",
   "autonomia": {
     "0": "Consulta: responde com fontes",
@@ -67,7 +67,8 @@
         "cmcti-ciclo-reuniao",
         "cmcti-relatorio",
         "cmcti-deliberacoes",
-        "cmcti-assistente"
+        "cmcti-assistente",
+        "cmcti-comando"
       ],
       "responsavel": "Secretaria Executiva",
       "missao": "Orquestrar o ciclo de cada reunião, cobrar prazos e distribuir pedidos aos agentes."
@@ -375,7 +376,8 @@
       "situacao": "ativo",
       "autonomia": 0,
       "skills": [
-        "cmcti-fontes"
+        "cmcti-fontes",
+        "cmcti-comando"
       ],
       "responsavel": "Curadoria",
       "missao": "Responder no site só com a API aberta e o acervo, sempre com link; encaminhar pedidos para /participar ou /suporte.",
