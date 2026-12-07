@@ -64,9 +64,19 @@ function dentroDaTaxa(jid) {
   if (l.length >= MAX_POR_MIN) return false; l.push(agora); taxa.set(jid, l); return true;
 }
 
+// Os arquivos messages.db* são montados um a um (para não expor a sessão do WhatsApp). Quando a ponte recria o
+// -wal/-shm (reinício, checkpoint), o container continua vendo os inodes antigos e o SQLite acusa "malformed".
+// Após erros seguidos, sair: o Docker reinicia o container e remonta os arquivos atuais.
+const MAX_ERROS = 3;
+let errosSeguidos = 0;
+function falhou(msg) {
+  errosSeguidos++; log(msg, `(${errosSeguidos}/${MAX_ERROS})`);
+  if (errosSeguidos >= MAX_ERROS) { log('saindo para o Docker remontar o banco da ponte'); process.exit(2); }
+}
+
 async function ciclo(estado) {
   let db;
-  try { db = abrir(); } catch (e) { log('erro ao abrir banco:', e.code || e.message); return; }
+  try { db = abrir(); } catch (e) { falhou('erro ao abrir banco: ' + (e.code || e.message)); return; }
   try {
     if (estado.ultimo == null) { estado.ultimo = maxRowid(db); salvarEstado(estado); log('linha de base em', estado.ultimo); return; }
     for (const m of novos(db, estado.ultimo)) {
@@ -82,7 +92,8 @@ async function ciclo(estado) {
       const r = await enviar(m.chat, resposta).catch((e) => ({ ok: false, msg: e.message }));
       log(apelido, verbo, r.seco ? 'seco (não enviado)' : r.ok ? 'enviado' : `falha no envio: ${r.status || ''} ${r.msg || ''}`);
     }
-  } catch (e) { log('erro no ciclo:', e.message); }
+    errosSeguidos = 0;
+  } catch (e) { falhou('erro no ciclo: ' + e.message); }
   finally { try { db.close(); } catch {} }
 }
 
