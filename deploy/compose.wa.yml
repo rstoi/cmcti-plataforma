@@ -29,7 +29,7 @@ services:
     pids_limit: 50
     healthcheck: # o do app (porta 8700) não vale aqui: confere que o banco da ponte segue legível
       test: ["CMD", "node", "-e", "new (require('node:sqlite').DatabaseSync)('/wa/messages.db',{readOnly:true}).prepare('SELECT 1').get()"]
-      interval: 60s
+      interval: 300s # inicia um node: espaçado para poupar CPU da VM compartilhada
       timeout: 20s
       retries: 3
     networks: [ponte]

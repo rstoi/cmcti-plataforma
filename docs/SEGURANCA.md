@@ -46,6 +46,7 @@ Este documento descreve o modelo de ameaças, as defesas em cada camada, como te
 - **TLS:** só 1.2 e 1.3, cifras modernas, sem *session tickets*. HSTS de 2 anos. A porta 80 só redireciona.
 - **Limites por IP** (as chaves ficam só na memória):
   - páginas: 20 req/s com rajada de 80 (folga para redes compartilhadas, como o NAT da Prefeitura);
+  - busca, `/perguntar` e API (consultam o banco a cada pedido): 3 req/s com rajada de 15, além do limite das páginas;
   - arquivos estáticos: zona própria, 50 req/s com rajada de 300;
   - envios: 6 por minuto;
   - login: 4 por minuto.

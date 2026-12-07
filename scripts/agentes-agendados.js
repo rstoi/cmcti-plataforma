@@ -30,7 +30,8 @@ const iso = (d) => d.toISOString().slice(0, 10);
 // quando: { hora, min, dia_semana? (0=dom), dia_mes? }
 const ROTINAS = [
   { id: 'sentinela-saude', agente: 'sentinela', quando: { hora: 6, min: 0 }, fn: saude },
-  { id: 'sentinela-sonda', agente: 'sentinela', quando: { hora: 6, min: 10 }, fn: sonda },
+  // a sonda dispara rajadas e conexões lentas: semanal (domingo de madrugada), para não pesar na VM compartilhada
+  { id: 'sentinela-sonda', agente: 'sentinela', quando: { hora: 4, min: 30, dia_semana: 0 }, fn: sonda },
   { id: 'coordenador-ciclo', agente: 'coordenador', quando: { hora: 7, min: 0 }, fn: ciclo },
   { id: 'coordenador-pendencias', agente: 'coordenador', quando: { hora: 7, min: 5 },
     fn: () => skill('cmcti-deliberacoes/scripts/deliberacoes.js', ['pendencias']) },

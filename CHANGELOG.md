@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.7.1 — 07/12/2026 · Menos CPU e proteção das rotas pesadas
+- **Proteção:** busca, `/perguntar` e API ganharam cota própria no nginx (3 req/s por IP, rajada de 15), além do limite das páginas. A sonda acusava que uma rajada de 100 buscas passava sem nenhum 429.
+- **Menos CPU na VM compartilhada:** healthchecks do app e do agendador usam `wget`/`find` do busybox em vez de iniciar um `node` a cada teste; o do worker do WhatsApp passou para 5 min. A sonda de segurança do sentinela passou de diária para semanal (domingo, 04:30).
+
 ## 1.7.0 — 07/12/2026 · Agentes executando na nuvem
 - **Agendador do squad na VM do Google Cloud** (`scripts/agentes-agendados.js`, serviço `agentes` em `deploy/compose.agentes.yml`). Roda, em horário de Brasília, as rotinas periódicas que antes dependiam de alguém disparar a skill:
   - diárias: saúde da plataforma e trilha de auditoria (06:00) e sonda de segurança em modo seguro (06:10), pelo agente sentinela; situação do ciclo da reunião (07:00) e encaminhamentos (07:05), pelo coordenador; prazos de chamados e de pedidos de titulares (07:10), pelo suporte;

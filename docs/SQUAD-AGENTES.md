@@ -254,7 +254,7 @@ Todos os agentes rodam na VM do Google Cloud que hospeda a plataforma, dentro da
 | Rotina | Agente | Quando |
 |---|---|---|
 | Saúde da plataforma e trilha de auditoria | sentinela | diário, 06:00 |
-| Sonda de segurança (modo seguro) | sentinela | diário, 06:10 |
+| Sonda de segurança (modo seguro) | sentinela | domingo, 04:30 |
 | Situação do ciclo (última reunião até D+30 e a próxima registrada) | coordenador | diário, 07:00 |
 | Encaminhamentos e propostas em aberto | coordenador | diário, 07:05 |
 | Prazos de chamados e pedidos de titulares | suporte | diário, 07:10 |
