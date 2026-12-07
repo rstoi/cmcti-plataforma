@@ -22,6 +22,8 @@ fi
 chmod 600 "$BASE/app/deploy/.env"
 cd "$BASE/app/deploy"
 docker compose up -d --build
+# worker opcional do /cmcti no WhatsApp: só sobe se deploy/wa.env existir (fora do git)
+if [ -f wa.env ]; then chmod 600 wa.env; mkdir -p dados/wa && chown 10001:10001 dados/wa; docker compose -f compose.yml -f compose.wa.yml up -d wa; fi
 for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8700/saude >/dev/null && break; sleep 2; done
 curl -fsS http://127.0.0.1:8700/saude
 # nginx + TLS
